@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çakra &amp; Element Haritası · Sinan YILDIRIM</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f6f2;--white:#fff;--text:#18130e;--muted:#8a7e72;--border:#e6dfd6;
+  --serif:'Playfair Display',Georgia,serif;--sans:'Outfit',sans-serif;--r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 15% 10%,rgba(192,57,43,.05),transparent 45%),
+  radial-gradient(circle at 85% 50%,rgba(46,139,87,.04),transparent 45%),
+  radial-gradient(circle at 20% 95%,rgba(142,68,173,.06),transparent 45%)}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:2rem 1.25rem 5rem}
+.hidden{display:none!important}
+
+/* hero */
+.hero{text-align:center;padding:3.5rem 0 2.5rem}
+.eyebrow{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1.75rem;padding:6px 18px;border:1px solid var(--border);border-radius:100px;background:var(--white)}
+.hero h1{font-family:var(--serif);font-size:clamp(2.3rem,7vw,3.5rem);font-weight:400;line-height:1.12;margin-bottom:1.1rem}
+.hero h1 em{font-style:italic}
+.hero p{font-size:15px;color:var(--muted);line-height:1.75;max-width:400px;margin:0 auto 2rem}
+.dots{display:flex;justify-content:center;gap:10px;margin-bottom:2.25rem}
+.dots span{width:16px;height:16px;border-radius:50%;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 36px;border-radius:100px;background:var(--text);color:#fff;
+  font:500 16px var(--sans);border:none;cursor:pointer;transition:transform .2s,opacity .2s;box-shadow:0 4px 24px rgba(24,19,14,.15)}
+.btn:hover{transform:translateY(-2px);opacity:.92}
+.btn:disabled{opacity:.3;cursor:default;transform:none}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border);box-shadow:none}
+.meta{font-size:12px;color:var(--muted);margin-top:1rem}
+
+/* quiz */
+.prog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.prog-lbl{font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--muted)}
+.badge{font-size:12px;font-weight:500;padding:4px 13px;border-radius:100px;border:1px solid}
+.track{height:3px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:2rem}
+.fill{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.4,0,.2,1),background .3s}
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:2rem;margin-bottom:1.25rem;
+  box-shadow:0 2px 24px rgba(24,19,14,.05);animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.q-sym{font-size:2.8rem;display:block;margin-bottom:1rem;animation:bob 3.5s ease-in-out infinite}
+.q-text{font-family:var(--serif);font-size:1.4rem;line-height:1.35;margin-bottom:1.75rem}
+.when{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.5rem}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+.opt{padding:14px;border-radius:14px;border:1.5px solid var(--border);background:#fff;font:15px var(--sans);color:var(--text);cursor:pointer;text-align:left}
+.opt small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.opt.on{border-color:var(--text);background:rgba(24,19,14,.04)}
+.ends{display:flex;justify-content:space-between;gap:1rem;font-size:12px;color:var(--muted);line-height:1.4;margin-bottom:.9rem}
+.ends span:last-child{text-align:right}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--text);
+  border:3px solid #fff;box-shadow:0 2px 8px rgba(24,19,14,.25)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--text);border:3px solid #fff}
+.ticks{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);padding:6px 3px 0}
+.read{text-align:center;font-size:13px;color:var(--muted);font-style:italic;margin-top:1rem;min-height:20px}
+.nav{display:flex;gap:10px}
+.nav .btn{flex:1;justify-content:center;padding:14px}
+.nav .back{flex:0 0 auto;padding:14px 22px}
+
+/* result */
+.res-hero{text-align:center;padding:2rem 0 1.5rem;animation:rise .5s ease}
+.res-sym{font-size:4.5rem;display:block;margin-bottom:.75rem;animation:pulse 2.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.res-eyebrow{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.res-title{font-family:var(--serif);font-size:clamp(1.8rem,6vw,2.6rem);font-weight:400;line-height:1.15;margin-bottom:.5rem}
+.res-sub{font-size:14px;color:var(--muted)}
+.score{text-align:center}
+.score b{font-family:var(--serif);font-size:3.6rem;font-weight:400;display:block;line-height:1}
+.score small{font-size:13px;color:var(--muted)}
+.score p{font-size:14px;color:var(--muted);line-height:1.65;max-width:400px;margin:.9rem auto 0}
+.label{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.focus h3{font-family:var(--serif);font-size:1.15rem;font-weight:500;margin:1.1rem 0 .4rem}
+.focus h3:first-of-type{margin-top:0}
+.focus p{font-size:14px;line-height:1.7;opacity:.9}
+.focus ul{list-style:none;margin-top:.3rem}
+.focus li{font-size:14px;line-height:1.6;padding:3px 0 3px 18px;position:relative}
+.focus li::before{content:'•';position:absolute;left:4px}
+.mantra{font-family:var(--serif);font-style:italic;font-size:1.3rem;padding-top:1rem;margin-top:1.1rem;border-top:1px solid rgba(0,0,0,.08)}
+.second{font-size:13px;color:var(--muted);line-height:1.6;margin-top:1rem}
+.note{font-size:12px;color:var(--muted);text-align:center;line-height:1.6;margin:1rem 0}
+
+/* form */
+.form-card h3{font-family:var(--serif);font-size:1.4rem;font-weight:400;margin-bottom:.5rem}
+.form-card>p{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:1.4rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+label.f{display:block;margin-bottom:12px}
+label.f span{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+label.f input{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font:15px var(--sans);color:var(--text)}
+label.f input:focus{outline:none;border-color:var(--text)}
+.hint{font-size:12px;color:var(--muted);margin:2px 0 12px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.55;margin:6px 0 16px}
+.consent input{margin-top:3px;accent-color:var(--text)}
+.err{color:#b03a2e;font-size:13px;margin-bottom:12px;min-height:18px}
+.thanks{text-align:center;padding:2rem 1rem}
+.thanks h3{font-family:var(--serif);font-size:1.6rem;font-weight:400;margin:.8rem 0 .6rem}
+.thanks p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:1.25rem}
+.sig{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:1.5rem;margin-top:1.5rem;border-top:1px solid var(--border)}
+.sig i{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#C0392B,#8E44AD);display:flex;align-items:center;justify-content:center;
+  font:normal 15px var(--serif);color:#fff}
+.sig b{display:block;font-size:14px;font-weight:500}
+.sig small{font-size:12px;color:var(--muted)}
+
+.chips{display:flex;flex-direction:column;gap:8px;margin:0 0 1rem}
+.chip{text-align:left;padding:10px 14px;border-radius:14px;border:1px dashed var(--border);background:#fff;font:14px var(--sans);color:var(--muted);cursor:pointer}
+.chip:hover{border-color:var(--text);color:var(--text)}
+textarea.ny{width:100%;min-height:96px;padding:14px;border-radius:14px;border:1.5px solid var(--border);font:16px/1.5 var(--serif);color:var(--text);resize:vertical}
+textarea.ny:focus{outline:none;border-color:var(--text)}
+.radio{display:flex;gap:16px;font-size:13px;color:var(--muted);margin:2px 0 14px;flex-wrap:wrap}
+.radio label{display:flex;gap:6px;align-items:center}
+.teacher{border:2px dashed #8E44AD;border-radius:22px;padding:1.25rem 1rem .5rem;margin-bottom:2rem;background:rgba(142,68,173,.04)}
+.teacher .tag{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8E44AD;margin-bottom:1rem}
+.bar{height:8px;border-radius:4px;background:var(--border);position:relative;margin-top:6px}
+.bar i{position:absolute;top:-3px;width:3px;height:14px;background:var(--text);left:50%}
+.bar b{position:absolute;top:0;height:8px;border-radius:4px}
+.trow{padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+.trow:last-child{border:none}
+.trow .top{display:flex;justify-content:space-between;gap:10px}
+.pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:100px;border:1px solid var(--border);margin:2px 4px 2px 0}
+.mini{font-size:13px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <div class="eyebrow">✦ Sinan YILDIRIM · Online Yoga</div>
+  <h1>Çakraların<br><em>bugün ne söylüyor?</em></h1>
+  <p>14 kısa soru ve bir niyet cümlesi. Cevapların Sinan'a ulaşır; ona göre sana özel bir ders hazırlanır.</p>
+  <div class="dots" id="hero-dots"></div>
+  <button class="btn" onclick="startQuiz()">Başlayalım →</button>
+  <p class="meta">14 soru + 1 cümle · yaklaşık 3 dakika · doğru ya da yanlış cevap yok</p>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="hidden">
+  <div class="prog-top"><span class="prog-lbl" id="plbl"></span><span class="badge" id="pbadge"></span></div>
+  <div class="track"><div class="fill" id="pfill"></div></div>
+  <div id="qarea"></div>
+  <div class="nav">
+    <button class="btn ghost back" id="back" onclick="goBack()">← Geri</button>
+    <button class="btn" id="next" onclick="goNext()" disabled>İleri →</button>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="hidden"></section>
+
+</div>
+
+<script>
+/* ───────── AYARLAR (Sinan burayı doldurur) ───────── */
+const CONFIG = {
+  WEB3FORMS_KEY: "",   // web3forms.com'dan e-posta ile alınan anahtar → sonuçlar e-postana düşer
+  NTFY_TOPIC: "sinan-cakra-2f5d40",      // ntfy uygulamasında seçtiğin tahmin edilmesi zor bir ad → telefona bildirim düşer
+  INSTAGRAM: "sinan.yildirimmm",
+  HOCA_PIN: "om108",   // sonuç linkini açarken sorulan şifre. İstediğin gibi değiştir ("" yaparsan sorulmaz)
+  WHATSAPP: "905451399998"         // örn: "905321234567" (başında + ve boşluk olmadan). Boşsa WhatsApp düğmesi çıkmaz
+};
+
+/* ───────── VERİ ───────── */
+const CH = [
+ {n:'Muladhara',renk:"Kırmızı",pr:["Moola Bandha", "Guruttva (yer çekimi) Pranayama", "Parikrama Pranayama"],tr:'Kök',col:'#C0392B',sym:'🔴',el:'Toprak',bija:'LAM',
+  low:'Zemin ve güven hissi zayıf: tedirginlik, dağınıklık, "yerim yok" duygusu.',
+  high:'Fazla yapışma: değişime direnç, ağırlık, kaybetme korkusuyla tutunma.',
+  asLow:['Tadasana (Dağ) · ayak tabanlarını hisset','Malasana (Çömelme)','Balasana (Çocuk)','Virabhadrasana I (Savaşçı 1)','Uttanasana (Öne eğilme)'],
+  asHigh:['Surya Namaskar · akıcı tempo','Cat-Cow (Marjaryasana-Bitilasana)','Kalça daireleri','Parivrtta Trikonasana (dönüşlü üçgen)'],
+  niyetLow:'Ben buradayım, güvendeyim.',niyetHigh:'Değişime izin veriyorum.'},
+ {n:'Svadhisthana',renk:"Turuncu",pr:["Prana Mudra", "Setu Kriya", "Chandra Bhedana"],tr:'Sakral',col:'#E67E22',sym:'🟠',el:'Su',bija:'VAM',
+  low:'Duygusal donukluk, keyif almakta zorlanma, kalça ve belde sıkışma.',
+  high:'Duygu taşması: sınırların eriyor, kolayca aşırıya kaçıyorsun.',
+  asLow:['Baddha Konasana (Kelebek)','Virasana','Utthan Pristhasana (Kertenkele)','Eka Pada Rajakapotasana (Güvercin)','Skandasana (Yan çömelme)','Kalça daireleri'],
+  asHigh:['Virabhadrasana II (Savaşçı 2)','Utkatasana (Sandalye)','Phalakasana (Plank)','Navasana (Tekne)'],
+  niyetLow:'Akıyorum, direnmeyi bırakıyorum.',niyetHigh:'Hissediyorum ama yutulmuyorum.'},
+ {n:'Manipura',renk:"Sarı",pr:["Kali Mudra", "Surya Bhedana", "Kumbhaka (içeride)", "Kapalabhati", "Bhastrika", "Uddiyana Bandha"],tr:'Güneş Ağı',col:'#D4A017',sym:'🟡',el:'Ateş',bija:'RAM',
+  low:'İrade ve özgüven zayıf: başlayamama, "hayır" diyememe, enerjinin düşük olması.',
+  high:'Fazla ateş: kontrolcülük, sabırsızlık, öfke, durmadan zorlama.',
+  asLow:['Navasana (Tekne)','Phalakasana (Plank)','Virabhadrasana II (Savaşçı 2)','Surya Namaskar B','Ardha Matsyendrasana (Yarım spinal büküm)'],
+  asHigh:['Supta Matsyendrasana (Sırtüstü büküm)','Balasana (Çocuk)','Paschimottanasana (Oturarak öne eğilme)','Sheetali nefesi (serinletici)'],
+  niyetLow:'Bu güç zaten bendeydi.',niyetHigh:'Bırakıyorum. Kontrol etmek zorunda değilim.'},
+ {n:'Anahata',renk:"Yeşil / Pembe",pr:["Anuloma Viloma", "Bhastrika", "Markata", "Prana Mudra"],tr:'Kalp',col:'#2E8B57',sym:'🟢',el:'Hava',bija:'YAM',
+  low:'Kalp kapalı: yakınlaşmakta zorlanma, kırgınlıkları taşıma, göğüste daralma.',
+  high:'Fazla açıklık: çok vermek, kendini unutmak, sınır koyamamak.',
+  asLow:['Ustrasana (Deve)','Bhujangasana (Kobra)','Anjaneyasana (Alçak hamle, geri bükülüm)','Setu Bandhasana (Köprü)','Matsyasana (Balık)'],
+  asHigh:['Garudasana (Kartal) · kendine sarılma','Vrksasana (Ağaç)','Sukhasana, ellerin kendi kalbinde','Balasana (Çocuk)'],
+  niyetLow:'Açıyorum, genişliyorum.',niyetHigh:'Önce kendi kalbime de yer açıyorum.'},
+ {n:'Vishuddha',renk:"Mavi",pr:["Kali Mudra", "Prana Mudra", "Anuloma Viloma", "Kechari Mudra", "Nadi Pranayama + mantra", "Chandra Bhedana", "Surya Bhedana", "Ujjayi", "Jalandhara Bandha", "Simha Pranayama"],tr:'Boğaz',col:'#2980B9',sym:'🔵',el:'Akasha',bija:'HAM',
+  low:'Söylemek istediğini yutma, ses ve ifade tıkanıklığı, boğazda düğüm.',
+  high:'Fazla ifade: filtresiz konuşma, susamama, dinlemekte zorlanma.',
+  asLow:['Matsyasana (Balık)','Sarvangasana (Omuz duruşu, deneyimliysen)','Simhasana (Aslan)','Bhramari (arı vızıltısı) nefesi','Yüksek sesle OM / şarkı söyleme'],
+  asHigh:['Viparita Karani (Bacaklar duvarda)','Nadi Shodhana (nefes dengeleme)','Balasana (Çocuk)','5 dakika sessizlik (Mauna)'],
+  niyetLow:'Gerçeğimi nazikçe söylüyorum.',niyetHigh:'Önce dinliyorum.'},
+ {n:'Ajna',renk:"İndigo",pr:["Rudra Bandha", "Maha Bandha", "Prana Mudra", "Chandra Bhedana", "Surya Bhedana", "Anuloma Viloma", "Simha Pranayama", "Ujjayi", "Sambhavi Mudra"],tr:'Üçüncü Göz',col:'#4B3F9E',sym:'🟣',el:'Zihin',bija:'OM',
+  low:'Sezgi ve netlik zayıf: kafa karışıklığı, iç sesi duyamama, hayal kurmakta zorlanma.',
+  high:'Zihin fazla çalışıyor: aşırı analiz, durmayan düşünce filmi, huzursuzluk.',
+  asLow:['Balasana, alın yere yaslı (alın yerde)','Prasarita Padottanasana (baş aşağı, geniş bacak)','Trataka (mum bakışı)','Nadi Shodhana (nefes dengeleme)'],
+  asHigh:['Malasana (Çömelme)','Tadasana (Dağ)','Vrksasana (Ağaç)','Beden taraması · dikkati ayaklara indir'],
+  niyetLow:'İç sesime kulak veriyorum.',niyetHigh:'Zihnim dinleniyor, bedenime dönüyorum.'},
+ {n:'Sahasrara',renk:"Mor / beyaz",pr:["Meditasyon (sessiz oturuş)"],tr:'Taç',col:'#8E44AD',sym:'🟪',el:'Saf bilinç',bija:'OM / sessizlik',
+  low:'Anlam ve bağlantı hissi uzak: kopukluk, huzursuz zihin, sessizlikte kalamama.',
+  high:'Gerçeklikten kopuş: hep başka yerde olma, bedeni unutma, yere basamama.',
+  asLow:['Sukhasana ya da Padmasana · sessiz oturuş','Yoga Nidra','Savasana (uzun)','Viparita Karani (Bacaklar duvarda)'],
+  asHigh:['Balasana (Çocuk)','Malasana (Çömelme)','Virabhadrasana I (Savaşçı 1)','Ayak tabanlarına odaklanan yürüyüş meditasyonu'],
+  niyetLow:'Sadece varım. Bu yeterli.',niyetHigh:'Buradayım, bedenimde yaşıyorum.'}
+];
+
+const Q = [
+ {c:0,s:'🦶',t:'Gün boyunca ayakların yere ne kadar basıyor?',lo:'Havada gibiyim, dağınık ve tedirgin',hi:'Yerime çakılmışım, kıpırdamak zor'},
+ {c:0,s:'🏠',t:'Ev, düzen, para gibi temel konularda içindeki güven hissi?',lo:'Güvende değilim, her şey kayabilir',hi:'Kaybetmekten korkuyorum, sıkı sıkı tutunuyorum'},
+ {c:1,s:'🌊',t:'Hissettiğin duygular bu günlerde nasıl akıyor?',lo:'Donuk, neredeyse hiçbir şey hissetmiyorum',hi:'Dalga dalga, taşıyor'},
+ {c:1,s:'🎨',t:'Keyif, oyun, yaratıcılık ve bedenden haz almak?',lo:'Keyif almak zor, kendime izin vermiyorum',hi:'Kendimi tutamıyorum, aşırıya kaçıyorum'},
+ {c:2,s:'🔥',t:'Bir şeye karar verip harekete geçme gücün?',lo:'Başlayamıyorum, irade zayıf',hi:'Durmadan zorluyorum, duramıyorum'},
+ {c:2,s:'🛡️',t:'Kendine güvenin ve sınır koyabilmen?',lo:'"Hayır" diyemiyorum, eziliyorum',hi:'Kontrolcü ve sert oluyorum, çabuk öfkeleniyorum'},
+ {c:3,s:'💚',t:'Sevgiyi alma ve verme dengen?',lo:'Kapanmışım, yakınlaşmak zor',hi:'Çok veriyorum, kendimi unutuyorum'},
+ {c:3,s:'🕊️',t:'Kırgınlıkları bırakma ve affetme halin?',lo:'Taşıyorum, bırakamıyorum',hi:'Hemen affediyorum, sınırım kalmıyor'},
+ {c:4,s:'🗣️',t:'İçinden geleni söyleyebiliyor musun?',lo:'Yutuyorum, boğazım düğümleniyor',hi:'Çok konuşuyorum, filtrem yok'},
+ {c:4,s:'🎤',t:'Gerçeğini ifade etme biçimin?',lo:'Gerçeklerimi saklıyorum',hi:'Düşünmeden sertçe söylüyorum'},
+ {c:5,s:'🔮',t:'Sezgilerin ve iç sesin?',lo:'Duyamıyorum, kafam karışık',hi:'Her şeyde işaret arıyorum, aşırı analiz yapıyorum'},
+ {c:5,s:'🎞️',t:'Zihnindeki netlik ve hayal gücü?',lo:'Net göremiyorum, hayal kuramıyorum',hi:'Zihnim film gibi, bir türlü durmuyor'},
+ {c:6,s:'🌌',t:'Hayatın büyük resmiyle, anlamla bağın?',lo:'Anlamsız ve kopuk hissediyorum',hi:'Hep başka bir yerdeyim, gerçeklikten uzağım'},
+ {c:6,s:'🧘',t:'Sessizlikte ve meditasyonda kalabilmek?',lo:'Hiç duramıyorum, huzursuzum',hi:'Bedenimi unutup dalıp gidiyorum'}
+];
+
+/* ───────── DURUM ───────── */
+let cur = 0, ans = Array(Q.length).fill(null), lastResult = null;
+const $ = id => document.getElementById(id);
+const MEAN = {1:'Çok az',2:'Az',3:'Biraz az',4:'Dengede',5:'Biraz fazla',6:'Fazla',7:'Çok fazla'};
+
+$('hero-dots').innerHTML = CH.map((c,i)=>`<span style="background:${c.col};animation-delay:${i*.15}s"></span>`).join('');
+
+function startQuiz(){ $('hero').classList.add('hidden'); $('quiz').classList.remove('hidden'); render(); }
+
+function render(){
+  const q = Q[cur], c = CH[q.c];
+  $('plbl').textContent = `${cur+1} / ${Q.length}`;
+  $('pfill').style.width = ((cur)/Q.length*100)+'%';
+  $('pfill').style.background = c.col;
+  const b = $('pbadge'); b.textContent = `${c.sym} ${c.n} · ${c.tr}`;
+  b.style.cssText = `border-color:${c.col}55;color:${c.col};background:${c.col}14`;
+  $('back').style.visibility = cur===0 ? 'hidden' : 'visible';
+  $('next').textContent = cur===Q.length-1 ? 'Devam →' : 'İleri →';
+  const v = ans[cur] ?? 4;
+  $('qarea').innerHTML = `<div class="card">
+    <span class="q-sym">${q.s}</span>
+    <p class="q-text">${q.t}</p>
+    <div class="ends"><span>1 · ${q.lo}</span><span>${q.hi} · 7</span></div>
+    <input type="range" id="sl" min="1" max="7" step="1" value="${v}" aria-label="${q.t}">
+    <div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+    <div class="read" id="read">${ans[cur]===null ? 'Kaydırarak ya da dokunarak seç' : MEAN[v]}</div>
+  </div>`;
+  const sl = $('sl');
+  paint(sl, c.col);
+  const mark = () => { ans[cur] = +sl.value; paint(sl, c.col); $('read').textContent = MEAN[ans[cur]]; $('next').disabled = false; };
+  sl.addEventListener('input', mark);
+  sl.addEventListener('pointerup', mark);
+  sl.addEventListener('keyup', mark);
+  $('next').disabled = ans[cur]===null;
+}
+function paint(sl,col){ const p=(sl.value-1)/6*100; sl.style.background=`linear-gradient(to right,${col} ${p}%,#e6dfd6 ${p}%)`; }
+function goBack(){ if(cur>0){cur--;render();} }
+function goNext(){ if(ans[cur]===null) return; if(cur<Q.length-1){cur++;render();} else showBreath(); }
+
+/* ───────── NEFES YOKLAMASI (isteğe bağlı · svara yoga'dan esinli) ─────────
+   Svara geleneğinde nefesin gün içinde bir burun deliğinden ötekine geçtiği; sol akışın ay (ida, serinletici),
+   sağ akışın güneş (pingala, ısıtıcı), ikisinin birlikte akmasının sushumna ile ilişkilendirildiği anlatılır.
+   Burada yalnızca o anın kaydıdır; hüküm çıkarılmaz. (Kaynak: Shiva Svarodaya geleneği — öğretmen doğrulaması.) */
+const SVARA = {
+  sol:{t:'Sol',d:'ay · ida · serinletici'},
+  sag:{t:'Sağ',d:'güneş · pingala · ısıtıcı'},
+  esit:{t:'İkisi de eşit',d:'sushumna · denge anı'},
+  bilmiyorum:{t:'Fark edemedim',d:'sorun değil'}
+};
+let svara=null;
+function showBreath(){
+  $('quiz').classList.add('hidden');
+  const r=$('result'); r.classList.remove('hidden');
+  r.innerHTML=`<div class="card" style="margin-top:1rem">
+    <span class="q-sym">🌬️</span>
+    <p class="when">Şu an · isteğe bağlı</p>
+    <p class="q-text">Bir an dur. Nefes şu anda hangi burun deliğinden daha rahat akıyor?</p>
+    <p class="mini" style="margin-bottom:1rem">Bir parmağınla önce bir burun deliğini, sonra ötekini hafifçe kapat; hangi taraftan nefes daha kolay geçiyor? Nefes gün içinde taraf değiştirir; bu yalnızca bu anın kaydı.</p>
+    <div class="opts">${Object.entries(SVARA).map(([k,v])=>`<button type="button" class="opt${svara===k?' on':''}" data-k="${k}">${v.t}<small>${v.d}</small></button>`).join('')}</div>
+  </div>
+  <div class="nav"><button class="btn ghost back" onclick="breathBack()">← Geri</button>
+  <button class="btn" onclick="showNiyet()">${svara?'Devam →':'Geç →'}</button></div>`;
+  r.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ svara=b.dataset.k; showBreath(); });
+  window.scrollTo(0,0);
+}
+function breathBack(){ $('result').classList.add('hidden'); $('result').innerHTML=''; $('quiz').classList.remove('hidden'); render(); }
+
+
+/* ───────── NİYET CÜMLESİ → ÇAKRA ───────── */
+// Kelime köklerini kendi derslerine göre düzenleyebilirsin. Sıra: Muladhara … Sahasrara
+const KW = [
+ ['aile','kök','güven','yerim','toprak','aidiyet','sağlam','temel','bolluk','maddi'],
+ ['duygu','keyif','haz','yaratıc','akış','akıyor','akmak','yaşadık','deneyim','neşe','oyun','arzu','istek','tutku','sevinç'],
+ ['irade','güç','cesaret','karar','özgüven','kontrol','eğlen','hayır','başla','harekete','amaç'],
+ ['sevgi','kalp','şefkat','affet','kapsay','merhamet','nezaket','kabul','şükran','kırgın','paylaş'],
+ ['söyle','ifade','sesim','konuş','gerçeğ','dürüst','teslim','dinle','şarkı','anlat'],
+ ['fark','sezgi','netlik','görebil','vizyon','bilgelik','anlayış','katkı','sınırlarım','hayal','kavra'],
+ ['bütün','birlik','evren','boşluk','ışık','ilahi','bilinç','varlık','sonsuz','anlam','sessizlik','huzur']
+];
+function analyzeNiyet(text){
+  const tokens=(text||'').toLocaleLowerCase('tr').split(/[^a-zçğıöşüâîû]+/).filter(Boolean);
+  const hits=[];
+  KW.forEach((stems,i)=>{
+    const w=[...new Set(tokens.filter(t=>stems.some(s=>t.includes(s))))];
+    if(w.length) hits.push({i,c:CH[i],words:w});
+  });
+  return hits;
+}
+const EXAMPLES=['Aile kültüründe yerimi bulmak.','Teslimiyet ile sınırlarımı fark etmek.','Eğlenceli ve kapsayıcı olmak.'];
+const TEACHER = false; // öğrenci kendi sonucunu görmez; rapor yalnızca sana giden linkte açılır
+let niyetText='';
+
+/* ───────── HESAP ───────── */
+function compute(){
+  const rows = CH.map((c,i)=>{
+    const a=ans[i*2], b=ans[i*2+1], dev=+(((a+b)/2)-4).toFixed(2);
+    // iki cevap zıt kutuplardaysa (örn. 1 ve 7) ortalama dengeyi gizler: "karışık" say
+    const mixed=(a-4)*(b-4)<0 && Math.abs(a-b)>=5;
+    const abs=mixed?Math.abs(a-b)/2:Math.abs(dev);
+    return {i,c,dev,abs,mixed,st: mixed?'mix':dev<-0.75?'low':dev>0.75?'high':'bal'};
+  });
+  const total = rows.reduce((a,r)=>a+r.abs,0);
+  const balance = Math.max(0,Math.round(100-total/(CH.length*3)*100));
+  const sorted = [...rows].sort((a,b)=>b.abs-a.abs);
+  return {rows,balance,focus:sorted[0],second:sorted[1]};
+}
+const stTxt = {low:'İçe çekilmiş',high:'Taşkın',bal:'Dengede',mix:'Karışık'};
+
+function map(rows){
+  const pos = rows.slice().reverse(); // üstte Sahasrara
+  let s = `<svg viewBox="0 0 320 ${pos.length*72+20}" style="width:100%;max-width:340px" role="img" aria-label="Çakra haritası">
+  <defs><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <line x1="62" y1="46" x2="62" y2="${(pos.length-1)*72+46}" stroke="#d9d0c4" stroke-width="2"/>`;
+  pos.forEach((r,k)=>{
+    const y=46+k*72, rad=Math.max(9,Math.min(32,17+r.dev*5));
+    const fill = r.st==='mix' ? `fill="${r.c.col}" fill-opacity=".5" stroke="${r.c.col}" stroke-dasharray="2 2" stroke-width="2"`
+               : r.st==='low' ? `fill="${r.c.col}" fill-opacity=".3" stroke="${r.c.col}" stroke-dasharray="4 3" stroke-width="2"`
+               : r.st==='high'? `fill="${r.c.col}" fill-opacity=".9" filter="url(#glow)"`
+               : `fill="${r.c.col}" fill-opacity=".75"`;
+    s += `<circle cx="62" cy="${y}" r="17" fill="none" stroke="#c4b8a8" stroke-width="1" stroke-dasharray="3 3"/>
+      <circle cx="62" cy="${y}" r="${rad}" ${fill}/>
+      <text x="115" y="${y-3}" font-size="14" font-weight="500" fill="#18130e" font-family="Outfit,sans-serif">${r.c.n}</text>
+      <text x="115" y="${y+15}" font-size="12" fill="${r.c.col}" font-family="Outfit,sans-serif">${stTxt[r.st]} · ${r.c.tr}</text>`;
+  });
+  return s+'</svg>';
+}
+
+/* ───────── NİYET ADIMI (öğrenci görür) ───────── */
+function showNiyet(){
+  $('quiz').classList.add('hidden');
+  const r=$('result'); r.classList.remove('hidden');
+  r.innerHTML=`<div class="card" style="margin-top:1rem">
+    <span class="q-sym">🌱</span>
+    <p class="q-text">Bu dönem için kendine bir niyet cümlesi yaz.</p>
+    <p class="mini" style="margin-bottom:1rem">Tek bir cümle yeter. Ne yaşamak, neyi fark etmek, nasıl olmak istiyorsun? İstersen aşağıdaki örneklerden birine dokun, sonra kendine göre değiştir.</p>
+    <div class="chips">${EXAMPLES.map(e=>`<button type="button" class="chip">${e}</button>`).join('')}</div>
+    <textarea class="ny" id="niyet" maxlength="140" placeholder="Niyetim…"></textarea>
+  </div>
+  <div class="nav"><button class="btn ghost back" onclick="backToBreath()">← Geri</button>
+  <button class="btn" onclick="finish()">Devam →</button></div>
+  <p class="note">Boş bırakabilirsin.</p>`;
+  r.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ $('niyet').value=b.textContent; $('niyet').focus(); });
+  $('niyet').value=niyetText;
+  window.scrollTo(0,0);
+}
+function backToBreath(){ niyetText=$('niyet').value.trim(); showBreath(); }
+
+/* ───────── RÜYALARDA FARK EDİLEBİLECEK İMGELER ─────────
+   Kehanet ya da anlam değil: bu dönem rüyalarda dikkat edilebilecek imge aileleri. Anlamı öğrenci kendisi verir.
+   Yalnızca hoca raporunda görünür. (Svapna ile ortak dil; Sinan kendi deneyimine göre düzenler.) */
+const RUYA = [
+ {low:['düşmek, zemin kayması','evsiz kalmak, kaybolmak','yolda kalmak, bavulunu kaybetmek'],
+  high:['ağır eşyalar, kapalı odalar','yerinden kıpırdayamamak','para, mülk, kaybetme kaygısı']},
+ {low:['kuru topraklar, susuzluk','renksiz, soğuk sahneler','dokunamamak, hissedememek'],
+  high:['sel, taşkın, dalgalar','boğulma hissi, derin su','yoğun duygusal ya da tensel sahneler']},
+ {low:['koşamamak, yetişememek','sınav, eksik kalmak','başkasının kararıyla sürüklenmek'],
+  high:['yangın, kavga, yarış','bir şeyi kontrol etme çabası','öfke ve güç sahneleri']},
+ {low:['kapalı kapılar, uzaklaşan sevdikler','yalnızlık, cam arkasından izlemek','eski kırgınlıkların sahneleri'],
+  high:['herkese yetişmeye çalışmak','kendini unutup başkasına koşmak','sınırsız verme sahneleri']},
+ {low:['sesin çıkmaması, konuşamamak','boğazda düğüm, susturulmak','mesaj gönderememek, telefon çekmemek'],
+  high:['bağırmak, tartışmak','durmadan konuşan kalabalıklar','söylenip geri alınamayan sözler']},
+ {low:['sis, karanlık, yolunu bulamamak','gözlerin açılmaması','harita ya da yön arayışı'],
+  high:['her yerde işaret ve semboller','aynalar, hızlı değişen sahneler','çözülemeyen bilmeceler']},
+ {low:['anlamsız tekrar eden sahneler','boşlukta asılı kalmak','sessizlikten kaçmak'],
+  high:['uçmak, bedenden ayrılmak','sınırsız ışık, yere inememek','bedenin unutulduğu sahneler']}
+];
+function dreamHints(r){
+  const d=RUYA[r.i]; if(!d) return [];
+  return r.st==='high'?d.high:r.st==='low'?d.low:r.st==='mix'?[...d.low.slice(0,2),...d.high.slice(0,2)]:[];
+}
+function svaraLine(){ return svara&&SVARA[svara]?`${SVARA[svara].t} (${SVARA[svara].d})`:'(atlandı)'; }
+
+/* ───────── HOCA RAPORU ───────── */
+const EL_ADV={
+ Toprak:{low:'yer çekimiyle, ayak tabanıyla ve rutinle bağ kur',high:'hafiflet, hareket ve akış kat'},
+ Su:{low:'kalçayı, akışı ve duyguyu aç',high:'yapı ve sınır ver, toparla'},
+ Ateş:{low:'ısıt, iradeyi ve harekete geçişi uyandır',high:'serinlet, yavaşlat, bırakmayı öğret'},
+ Hava:{low:'göğsü ve nefesi aç',high:'kendine dön, yere indir'},
+ Akasha:{low:'ses, boşluk ve sessizlikle aç',high:'bedene ve yere indir'}
+};
+function elAdvice(r){ const a=EL_ADV[r.c.el]; return r.st==='high'?a.high:r.st==='low'?a.low:r.st==='mix'?a.low+' / '+a.high:''; }
+function elementSentence(R){
+  const g=s=>R.rows.slice(0,5).filter(r=>r.st===s).map(r=>r.c.el).join(', ');
+  const p=[['Eksik','low'],['Fazla','high'],['Karışık','mix']].map(([t,s])=>g(s)&&`${t}: ${g(s)}`).filter(Boolean);
+  return p.length ? p.join(' · ')+(g('bal')?` · Dengede: ${g('bal')}`:'') : 'Elementler dengeye yakın.';
+}
+function plan(r){
+  const c=r.c;
+  if(r.st==='mix') return {why:`İki kutup bir arada. Bir yanda: ${c.low} Öte yanda: ${c.high}`,how:'önce dengele: hem aç hem yere indir',asana:[...c.asLow.slice(0,2),...c.asHigh.slice(0,2)],niyet:`${c.niyetLow} ${c.niyetHigh}`};
+  const hi=r.st==='high';
+  return {why:hi?c.high:c.low,how:hi?'yatıştır, yere indir, yavaşlat':'uyandır, güçlendir, aç',asana:hi?c.asHigh:c.asLow,niyet:hi?c.niyetHigh:c.niyetLow};
+}
+function focusPlan(R,hits){
+  const act=R.rows.filter(r=>r.st!=='bal').sort((a,b)=>b.abs-a.abs);
+  const idx=hits.map(h=>h.i), ov=act.find(r=>idx.includes(r.i));
+  const best=hits.length?[...hits].sort((a,b)=>b.words.length-a.words.length)[0]:null;
+  let primary=act[0]||null, secondary=act[1]||null, note='';
+  if(ov){ primary=ov; secondary=act.find(r=>r!==ov)||null; note='Niyet ve test aynı merkezi gösteriyor: ders odağı net.'; }
+  else if(best) note='Niyet testten farklı bir merkezden konuşuyor: derste ikisine de dokun.';
+  else if(!primary) note='Belirgin sapma yok. Genel denge çalışması uygun.';
+  return {primary,secondary,best,note,act};
+}
+function reportText(R,hits){
+  const L=[], P=focusPlan(R,hits);
+  L.push(`Denge skoru: ${R.balance}/100`,'','ÇAKRA DURUMU (4 = denge, − içe çekilmiş, + taşkın, karışık = hem eksik hem taşkın)');
+  R.rows.forEach(r=>L.push(`  ${r.i+1}. ${r.c.n} (${r.c.tr}): ${r.dev>0?'+':''}${r.dev} · ${stTxt[r.st]}`));
+  L.push('','ELEMENT DAĞILIMI (çakra 1-5 = Toprak, Su, Ateş, Hava, Akasha)');
+  L.push('  '+elementSentence(R));
+  R.rows.slice(0,5).filter(r=>r.st!=='bal').forEach(r=>L.push(`  ${r.c.el}: ${elAdvice(r)}`));
+  L.push(`  Zihin (Ajna): ${stTxt[R.rows[5].st]} · Bilinç (Sahasrara): ${stTxt[R.rows[6].st]}`);
+  L.push('','DERS ODAĞI: '+(P.primary?`${P.primary.c.n}${P.secondary?' + '+P.secondary.c.n:''}`:'genel denge')+' · '+P.note);
+  [P.primary,P.secondary].filter(Boolean).forEach((r,k)=>{
+    const p=plan(r), c=r.c;
+    L.push('',`${k?'İKİNCİ':'ÖNCELİKLİ'}: ${c.n} (${c.tr}) · ${c.el} · ${stTxt[r.st]}`);
+    L.push(`  Ne var: ${p.why}`,`  Ne yapılmalı: ${p.how}`);
+    L.push(`  Bija: ${c.bija} · Renk: ${c.renk}`,`  Asanalar: ${p.asana.join('; ')}`,`  Pranayama / mudra / bandha: ${c.pr.join(', ')}`,`  Önerilen niyet: ${p.niyet}`);
+    const dh=dreamHints(r); if(dh.length) L.push(`  Rüyalarda fark edilebilecek: ${dh.join('; ')}`);
+  });
+  L.push('',`NEFES YOKLAMASI (o an): ${svaraLine()}`);
+  L.push('',`ÖĞRENCİNİN NİYET CÜMLESİ: ${niyetText?'“'+niyetText+'”':'(yazmadı)'}`);
+  if(niyetText){
+    if(hits.length) hits.forEach(h=>L.push(`  ${h.i+1}. ${h.c.n} · ${h.c.bija} sesi ← ${h.words.join(', ')}`));
+    else L.push('  Çakra eşleşmesi bulunamadı, cümleyi elle değerlendir.');
+  }
+  L.push('','Ders iskeleti: açılış niyeti + bija sesi · 2-3 hareket · 1 pranayama · mantra · meditasyon');
+  return L.join('\n');
+}
+function radar(rows){
+  const cx=150,cy=140,R0=95,pt=(k,v)=>{const a=-Math.PI/2+k*2*Math.PI/5;return [+(cx+Math.cos(a)*v).toFixed(1),+(cy+Math.sin(a)*v).toFixed(1)];};
+  const ring=f=>`<polygon points="${[0,1,2,3,4].map(k=>pt(k,R0*f).join(',')).join(' ')}" fill="none" stroke="#d9d0c4" stroke-width="1"${f<1?' stroke-dasharray="3 3"':''}/>`;
+  const axes=[0,1,2,3,4].map(k=>{const p=pt(k,R0);return `<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="#e6dfd6"/>`;}).join('');
+  const vals=rows.slice(0,5).map((r,k)=>pt(k,Math.min(1,r.abs/3)*R0));
+  const dots=rows.slice(0,5).map((r,k)=>{const p=vals[k],l=pt(k,R0+26),sg=r.st==='mix'?'±':r.st==='high'?'+':r.st==='low'?'−':'';
+    return `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${r.c.col}"/><text x="${l[0]}" y="${l[1]}" text-anchor="middle" font-size="12" font-family="Outfit,sans-serif" fill="#18130e">${r.c.el} ${sg}</text>`;}).join('');
+  return `<svg viewBox="0 0 300 290" style="width:100%;max-width:320px" role="img" aria-label="Element dağılımı">${ring(1/3)}${ring(2/3)}${ring(1)}${axes}<polygon points="${vals.map(p=>p.join(',')).join(' ')}" fill="#8E44AD" fill-opacity=".15" stroke="#8E44AD" stroke-width="2"/>${dots}</svg>`;
+}
+function reportHTML(R,hits){
+  const P=focusPlan(R,hits);
+  const rowsH=R.rows.map(r=>{
+    const w=Math.min(50,Math.abs(r.dev)/3*50), left=r.dev<0?50-w:50;
+    const bar=r.st==='mix'?`<b style="left:15%;width:70%;background:${r.c.col};opacity:.35"></b>`:`<b style="left:${left}%;width:${w}%;background:${r.c.col}"></b>`;
+    return `<div class="trow"><div class="top"><span><b>${r.i+1}. ${r.c.n}</b> <span class="mini">${r.c.tr} · ${r.c.el}</span></span><span style="color:${r.c.col};font-weight:500">${stTxt[r.st]}${r.st==='mix'?'':' · '+(r.dev>0?'+':'')+r.dev}</span></div>
+    <div class="bar">${bar}<i></i></div></div>`;}).join('');
+  const elRows=R.rows.slice(0,5).filter(r=>r.st!=='bal').map(r=>`<div class="trow"><span class="pill" style="border-color:${r.c.col};color:${r.c.col}">${r.c.el} · ${stTxt[r.st]}</span> <span class="mini">${elAdvice(r)}</span></div>`).join('');
+  const detail=[P.primary,P.secondary].filter(Boolean).map((r,k)=>{const p=plan(r),c=r.c;return `<div class="card focus" style="background:${c.col}0d;border-color:${c.col}44;color:${c.col}">
+    <div class="label">${k?'İkinci odak':'Öncelikli odak'}</div>
+    <h3 style="margin-top:0">${c.sym} ${c.n} · ${c.tr} · ${stTxt[r.st]}</h3>
+    <p>${p.why}</p>
+    <h3>Ne yapılmalı</h3><p>${p.how}</p>
+    <h3>Ses ve renk</h3><p><b>${c.bija}</b> · ${c.renk} · element: ${c.el}</p>
+    <h3>Asanalar</h3><ul>${p.asana.map(a=>`<li>${a}</li>`).join('')}</ul>
+    <h3>Pranayama · mudra · bandha</h3><p>${c.pr.join(' · ')}</p>
+    ${dreamHints(r).length?`<h3>Rüyalarda fark edilebilecek</h3><ul>${dreamHints(r).map(x=>`<li>${x}</li>`).join('')}</ul><p class="mini" style="margin-top:.3rem">Anlam değil, dikkat: imgeyi görürse anlamını öğrenci verir.</p>`:''}
+    <div class="mantra">${p.niyet}</div></div>`;}).join('') || '';
+  const ny = niyetText ? `<div class="card"><div class="label">Öğrencinin niyet cümlesi</div>
+    <p class="q-text" style="font-size:1.15rem;margin-bottom:1rem">“${niyetText.replace(/</g,'&lt;')}”</p>
+    ${hits.length? hits.map(h=>`<div class="trow"><span class="pill" style="border-color:${h.c.col};color:${h.c.col}">${h.i+1}. ${h.c.n} · ${h.c.bija}</span> <span class="mini">← ${h.words.join(', ')}</span></div>`).join('')
+      : '<p class="mini">Çakra eşleşmesi bulunamadı, cümleyi elle değerlendir.</p>'}</div>` : `<div class="card"><div class="label">Niyet cümlesi</div><p class="mini">Yazmadı.</p></div>`;
+  return `<div class="teacher"><div class="tag">Hoca görünümü · öğrenci bunu görmez</div>
+    <div class="card" style="background:#18130e;color:#fff;border:none"><div class="label" style="color:#cbbfae">Ders odağı</div>
+      <p class="q-text" style="margin-bottom:.6rem">${P.primary?P.primary.c.n+(P.secondary?' + '+P.secondary.c.n:''):'Genel denge'}</p><p style="font-size:14px;line-height:1.6;color:#e6dfd6">${P.note}</p></div>
+    <div class="card score"><b>${R.balance}</b><small>denge skoru / 100</small></div>
+    <div class="card" style="text-align:center"><div class="label" style="text-align:left">Element dağılımı (merkeze yakın = dengeli)</div>${radar(R.rows)}
+      <p class="mini" style="margin:.4rem 0 .8rem">${elementSentence(R)}</p><div style="text-align:left">${elRows}</div>
+      <p class="mini" style="text-align:left;margin-top:.6rem">Zihin (Ajna): ${stTxt[R.rows[5].st]} · Bilinç (Sahasrara): ${stTxt[R.rows[6].st]}</p></div>
+    <div class="card" style="text-align:center"><div class="label" style="text-align:left">Çakra haritası</div>${map(R.rows)}</div>
+    <div class="card"><div class="label">Nefes yoklaması (o an)</div><p class="mini">${svaraLine()}</p></div>
+    <div class="card"><div class="label">Çakra çakra sapma (ortadaki çizgi = denge)</div>${rowsH}</div>
+    ${detail}${ny}
+    <p class="mini" style="text-align:center;margin-bottom:1rem">Ders iskeleti: açılış niyeti + bija sesi · 2-3 hareket · 1 pranayama · mantra · meditasyon</p></div>`;
+}
+
+/* ───────── BİTİŞ: öğrenci yalnızca iletişim formunu görür ───────── */
+function finish(){
+  niyetText=$('niyet').value.trim();
+  const R=compute(); lastResult=R;
+  const hits=analyzeNiyet(niyetText);
+  const r=$('result');
+  r.innerHTML=`${TEACHER?reportHTML(R,hits):''}
+  <div class="card form-card" id="formcard" style="margin-top:1rem">
+    <h3>Cevapların hazır 🤍</h3>
+    <p>Bilgilerini bırak. Sinan cevaplarına göre sana özel bir ders hazırlayıp seninle iletişime geçsin.</p>
+    <form id="form" novalidate>
+      <input type="text" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <div class="row">
+        <label class="f"><span>Ad *</span><input id="ad" autocomplete="given-name"></label>
+        <label class="f"><span>Soyad *</span><input id="soyad" autocomplete="family-name"></label>
+      </div>
+      <p class="hint">Aşağıdakilerden en az birini yaz:</p>
+      <label class="f"><span>Telefon</span><input id="tel" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
+      <label class="f"><span>Instagram</span><input id="ig" placeholder="@kullaniciadi"></label>
+      <label class="f"><span>E-posta</span><input id="mail" type="email" autocomplete="email"></label>
+      <div class="radio"><label><input type="radio" name="tur" value="İlk test" checked> İlk kez çözüyorum</label><label><input type="radio" name="tur" value="Tekrar test"> Pratik sonrası tekrar çözüyorum</label></div>
+      <label class="consent"><input type="checkbox" id="ok"><span>Bilgilerimin Sinan tarafından benimle iletişime geçmek amacıyla kullanılmasını kabul ediyorum.</span></label>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" type="submit" id="send" style="width:100%;justify-content:center">Gönder 🤍</button>
+    </form>
+  </div>
+  <p class="note">Bu test tıbbi bir değerlendirme değildir, bir farkındalık aracıdır.</p>
+  <div style="text-align:center"><button class="btn ghost" onclick="again()">Baştan başla</button></div>
+  <div class="sig"><i>SY</i><div><b>Sinan YILDIRIM</b><small>Yoga Öğretmeni · Reiki Practitioner · Flamenco</small></div></div>`;
+  $('form').addEventListener('submit', submitForm);
+  window.scrollTo(0,0);
+}
+
+function again(){ cur=0; ans=Array(Q.length).fill(null); lastResult=null; niyetText=''; svara=null; $('result').classList.add('hidden'); $('result').innerHTML=''; $('quiz').classList.remove('hidden'); render(); window.scrollTo(0,0); }
+
+/* ───────── SONUÇ LİNKİ (yalnızca Sinan'a gider) ───────── */
+const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
+function reportLink(v){ return location.href.split('#')[0].split('?')[0]+'#r='+b64e({a:ans.join(''),n:niyetText,s:svara,p:[v.ad,v.soyad,v.tur]}); }
+function openReport(){
+  let d; try{ d=b64d(location.hash.slice(3)); }catch(e){ return; }
+  if(!d||!/^[1-7]{14}$/.test(d.a||'')) return;
+  const w=document.querySelector('.wrap');
+  const show=()=>{
+    ans=d.a.split('').map(Number); niyetText=String(d.n||'').slice(0,140); svara=Object.prototype.hasOwnProperty.call(SVARA,d.s)?d.s:null;
+    const R=compute(), hits=analyzeNiyet(niyetText), p=d.p||[];
+    w.innerHTML=`<div class="card" style="margin-top:1rem"><div class="label">Test sahibi</div><p class="q-text" style="font-size:1.4rem;margin:0 0 .3rem">${esc(p[0]||'')} ${esc(p[1]||'')}</p><p class="mini">${esc(p[2]||'')}</p></div>`+reportHTML(R,hits);
+    window.scrollTo(0,0);
+  };
+  if(!CONFIG.HOCA_PIN){ show(); return; }
+  w.innerHTML=`<div class="card" style="margin-top:3rem;text-align:center"><div class="label">Hoca görünümü</div>
+    <p class="mini" style="margin-bottom:1rem">Sonucu görmek için şifreyi gir.</p>
+    <input id="pin" type="password" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--border);font:16px var(--sans);text-align:center;margin-bottom:12px" autocomplete="off">
+    <div class="err" id="perr"></div><button class="btn" id="pgo" style="width:100%;justify-content:center">Aç</button></div>`;
+  const go=()=>{ if(document.getElementById('pin').value===CONFIG.HOCA_PIN) show(); else document.getElementById('perr').textContent='Şifre yanlış.'; };
+  document.getElementById('pgo').onclick=go;
+  document.getElementById('pin').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+}
+
+/* ───────── GÖNDERİM ───────── */
+function summary(v){
+  const R=lastResult, hits=analyzeNiyet(niyetText);
+  return [
+    `${v.tur.toUpperCase()} · yeni çakra testi`,
+    `Ad Soyad: ${v.ad} ${v.soyad}`,
+    `Telefon: ${v.tel||'-'}`,`Instagram: ${v.ig||'-'}`,`E-posta: ${v.mail||'-'}`,
+    `Sonuç linki (şifre gerekir): ${reportLink(v)}`,
+    '', reportText(R,hits)
+  ].join('\n');
+}
+
+async function submitForm(e){
+  e.preventDefault();
+  const v={ad:$('ad').value.trim(),soyad:$('soyad').value.trim(),tel:$('tel').value.trim(),ig:$('ig').value.trim(),mail:$('mail').value.trim(),
+    tur:(document.querySelector('input[name=tur]:checked')||{}).value||'İlk test'};
+  const err=$('err');
+  if(e.target.botcheck.value) return;
+  if(!v.ad||!v.soyad){err.textContent='Lütfen ad ve soyadını yaz.';return;}
+  if(!v.tel&&!v.ig&&!v.mail){err.textContent='Telefon, Instagram ya da e-postadan en az birini yaz.';return;}
+  if(v.mail&&!/^\S+@\S+\.\S+$/.test(v.mail)){err.textContent='E-posta adresi geçerli görünmüyor.';return;}
+  if(!$('ok').checked){err.textContent='Devam etmek için onay kutusunu işaretle.';return;}
+  err.textContent='';
+  const btn=$('send'); btn.disabled=true; btn.textContent='Gönderiliyor…';
+  const text=summary(v), f=lastResult.focus, jobs=[];
+
+  if(CONFIG.WEB3FORMS_KEY){
+    jobs.push(fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:CONFIG.WEB3FORMS_KEY,subject:`${v.tur}: ${v.ad} ${v.soyad} · ${f.c.n}`,from_name:'Çakra Testi',
+        name:`${v.ad} ${v.soyad}`,email:v.mail||undefined,message:text})}).then(r=>r.json()).then(j=>{if(!j.success)throw new Error('form');}));
+  }
+  if(CONFIG.NTFY_TOPIC){
+    // Telefona kısa uyarı gider; bildirime dokununca sonuç linki açılır. Basit GET: tarayıcı ön kontrolü (CORS) gerektirmez.
+    const u=`https://ntfy.sh/${encodeURIComponent(CONFIG.NTFY_TOPIC)}/publish?title=${encodeURIComponent('Yeni cakra testi')}&click=${encodeURIComponent(reportLink(v))}&message=${encodeURIComponent(v.ad+' '+v.soyad+' · '+v.tur)}`;
+    jobs.push(fetch(u,{mode:'no-cors'}));
+  }
+  let ok=false;
+  if(jobs.length){ const res=await Promise.allSettled(jobs); ok=res.some(x=>x.status==='fulfilled'); }
+  done(v,text,ok);
+}
+
+function shortText(v){
+  let t=`Çakra testi (${v.tur}) · ${v.ad} ${v.soyad}`;
+  if(niyetText) t+=` · niyet: ${niyetText.slice(0,140)}`;
+  const c=[v.tel&&`tel ${v.tel}`,v.ig&&`ig ${v.ig}`,v.mail].filter(Boolean).join(' / ');
+  return t+(c?` · ${c}`:'')+`\nSonuç: ${reportLink(v)}`;
+}
+function done(v,text,ok){
+  const dm=`https://ig.me/m/${CONFIG.INSTAGRAM}`, short=shortText(v);
+  const card=$('formcard');
+  if(ok){
+    card.innerHTML=`<div class="thanks"><span style="font-size:3rem">🤍</span><h3></h3><p>Cevapların Sinan'a ulaştı. Sana özel hazırlanan ders önerisiyle en kısa sürede iletişime geçecek.</p>
+      <a class="btn" href="${dm}" target="_blank" rel="noopener">Instagram'dan da yaz →</a></div>`;
+    card.querySelector('h3').textContent=`Teşekkürler ${v.ad}`;
+  } else {
+    const wa=CONFIG.WHATSAPP?`<a class="btn" style="margin-bottom:10px;width:100%;justify-content:center" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(short)}" target="_blank" rel="noopener">WhatsApp ile gönder →</a>`:'';
+    card.innerHTML=`<div class="thanks"><span style="font-size:3rem">🌿</span><h3>Son bir adım</h3>
+      <p>Cevapların otomatik iletilemedi. Aşağıdan kısa mesajla Sinan'a ulaştırabilirsin.</p>${wa}
+      <button class="btn ${wa?'ghost':''}" id="cp" style="width:100%;justify-content:center">Kopyala ve Instagram'a git →</button>
+      <p class="mini" style="margin-top:1rem">Düğme mesajı otomatik kopyalar. Açılan kutuya yapıştırıp gönder.</p></div>`;
+    $('cp').onclick=async()=>{ try{await navigator.clipboard.writeText(short);}catch(_){} window.open(dm,'_blank','noopener'); };
+  }
+}
+if(location.hash.startsWith('#r=')) openReport();
+</script>
+</body>
+</html>
