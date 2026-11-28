@@ -134,16 +134,88 @@ textarea.ny:focus{outline:none;border-color:var(--text)}
 .sm{font:12px var(--sans);padding:3px 10px;border-radius:100px;border:1px solid var(--border);background:#fff;cursor:pointer}
 .warn{font-size:13px;color:#b03a2e;line-height:1.5;margin:6px 0}
 .pb{border-left:4px solid var(--c);padding:2px 0 2px 12px;margin:14px 0}
+
+/* ───── Sahne: elementlerin dengede olduğu sakin vadi (toprak tepeler, su göl, ateş güneş, hava sis, akasha gök) ───── */
+body{background:#e9ecf1}
+body::before{display:none}
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.scene svg{width:100%;height:100%;display:block}
+.scene .mist{animation:drift 46s ease-in-out infinite alternate}
+.scene .mist2{animation:drift 62s ease-in-out infinite alternate-reverse}
+.scene .glow{animation:breathe 9s ease-in-out infinite;transform-origin:800px 560px}
+@keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
+@keyframes breathe{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.scene .mist,.scene .mist2,.scene .glow{animation:none}}
+.card{background:rgba(255,255,255,.80);border-color:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 40px rgba(40,52,70,.10)}
+.eyebrow{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero p,.meta{color:#4f5868}
+.hero{position:relative}
+.hero::before{content:'';position:absolute;inset:-1rem -1.25rem;z-index:-1;background:radial-gradient(ellipse at 50% 55%,rgba(244,241,236,.75),rgba(244,241,236,0) 70%);pointer-events:none}
+.btn.ghost{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.teacher{background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.note{color:#5d6675}
 </style>
 </head>
 <body>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfcadf"/><stop offset=".38" stop-color="#dde2ec"/><stop offset=".62" stop-color="#f1ece6"/><stop offset=".76" stop-color="#f7eee2"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="800" cy="560" r="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff7e8"/><stop offset=".18" stop-color="#fbe9cf" stop-opacity=".9"/><stop offset=".55" stop-color="#f3dcc6" stop-opacity=".35"/><stop offset="1" stop-color="#f3dcc6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c2d4"/><stop offset="1" stop-color="#d9dde6"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93a2b8"/><stop offset="1" stop-color="#b6c0ce"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74897f"/><stop offset="1" stop-color="#8c9c92"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55695f"/><stop offset="1" stop-color="#46584f"/></linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6dbe3"/><stop offset=".35" stop-color="#b3c0cd"/><stop offset="1" stop-color="#8197a8"/></linearGradient>
+    <filter id="soft" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <filter id="haze" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <!-- Akasha: açık gök -->
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <!-- Ateş: doğan güneşin sakin ışığı -->
+  <circle class="glow" cx="800" cy="560" r="330" fill="url(#sun)"/>
+  <circle cx="800" cy="560" r="52" fill="#fff4e2" opacity=".92"/>
+  <!-- Hava: kuşlar -->
+  <g fill="none" stroke="#6f7c90" stroke-width="2" stroke-linecap="round" opacity=".45">
+    <path d="M1060 190 q9 -8 18 0 q9 -8 18 0"/><path d="M1104 214 q7 -6 14 0 q7 -6 14 0"/><path d="M520 160 q8 -7 16 0 q8 -7 16 0"/>
+  </g>
+  <!-- Toprak: uzak ve orta dağlar -->
+  <path filter="url(#soft)" fill="url(#far)" d="M0 610 L110 548 L215 584 L350 478 L470 548 L566 506 L684 438 L796 530 L902 474 L1016 552 L1134 446 L1252 524 L1366 484 L1484 550 L1600 506 L1600 720 L0 720Z"/>
+  <ellipse class="mist2" cx="800" cy="640" rx="980" ry="40" fill="#fff" opacity=".55" filter="url(#haze)"/>
+  <path fill="url(#mid)" d="M0 668 C120 610 220 650 322 600 C424 552 522 636 640 608 C724 588 766 628 822 646 C904 606 984 568 1084 606 C1184 646 1262 590 1382 616 C1482 640 1542 626 1600 606 L1600 780 L0 780Z"/>
+  <!-- Hava: vadideki sis -->
+  <ellipse class="mist" cx="780" cy="712" rx="1000" ry="46" fill="#fff" opacity=".6" filter="url(#haze)"/>
+  <path fill="url(#hill)" d="M0 712 C140 674 262 708 382 736 C462 754 522 770 566 782 L0 782Z"/>
+  <path fill="url(#hill)" d="M1600 702 C1462 672 1332 708 1222 740 C1142 762 1082 776 1040 784 L1600 784Z"/>
+  <!-- Su: göl ve güneşin yansıması -->
+  <rect y="776" width="1600" height="224" fill="url(#lake)"/>
+  <g fill="#fff3df">
+    <ellipse cx="800" cy="790" rx="70" ry="3.5" opacity=".75"/><ellipse cx="800" cy="806" rx="54" ry="3" opacity=".6"/>
+    <ellipse cx="800" cy="824" rx="40" ry="2.6" opacity=".5"/><ellipse cx="800" cy="846" rx="30" ry="2.2" opacity=".38"/>
+    <ellipse cx="800" cy="872" rx="22" ry="2" opacity=".28"/><ellipse cx="800" cy="902" rx="14" ry="1.8" opacity=".2"/>
+  </g>
+  <g stroke="#fff" stroke-width="1.5" opacity=".28" fill="none">
+    <path d="M520 840 h120"/><path d="M980 858 h150"/><path d="M380 900 h90"/><path d="M1120 930 h110"/><path d="M640 950 h80"/>
+  </g>
+  <!-- Toprak: ön kıyılar -->
+  <path fill="url(#near)" d="M0 1000 L0 884 C170 868 330 902 470 946 C548 970 600 990 628 1000Z"/>
+  <path fill="url(#near)" d="M1600 1000 L1600 872 C1440 860 1290 896 1160 940 C1084 966 1028 988 1000 1000Z"/>
+  <g stroke="#3f5048" stroke-width="2" stroke-linecap="round" opacity=".55">
+    <path d="M120 960 l-6 -46"/><path d="M134 962 l4 -58"/><path d="M148 964 l10 -40"/><path d="M1452 952 l-8 -50"/><path d="M1468 954 l2 -62"/><path d="M1482 956 l9 -42"/>
+  </g>
+</svg>
+</div>
 <div class="wrap">
 
 <!-- HERO -->
 <section id="hero" class="hero">
   <div class="eyebrow">✦ Sinan YILDIRIM · Online Yoga</div>
   <h1>Çakraların<br><em>bugün ne söylüyor?</em></h1>
-  <p>14 kısa soru, bir nefes anı ve bir niyet cümlesi. Son günlerde nasılsın, onu soruyoruz; çünkü insan değişir. Cevapların Sinan'a ulaşır, ona göre sana özel bir ders hazırlanır.</p>
+  <p>14 kısa soru, bir nefes anı, pratiğine dair bir soru ve bir niyet cümlesi. Son günlerde nasılsın, onu soruyoruz; çünkü insan değişir. Cevapların Sinan'a ulaşır, ona göre sana özel bir ders hazırlanır.</p>
   <div class="dots" id="hero-dots"></div>
   <button class="btn" onclick="startQuiz()">Başlayalım →</button>
   <p class="meta">yaklaşık 3 dakika · doğru ya da yanlış cevap yok · ilk aklına gelen en doğrusu</p>
@@ -207,7 +279,7 @@ const CH = [
   asLow:['Matsyasana (Balık)','Sarvangasana (Omuz duruşu, deneyimliysen)','Simhasana (Aslan)','Bhramari (arı vızıltısı) nefesi','Yüksek sesle OM / şarkı söyleme'],
   asHigh:['Viparita Karani (Bacaklar duvarda)','Nadi Shodhana (nefes dengeleme)','Balasana (Çocuk)','5 dakika sessizlik (Mauna)'],
   niyetLow:'Gerçeğimi nazikçe söylüyorum.',niyetHigh:'Önce dinliyorum.'},
- {n:'Ajna',renk:"İndigo",pr:["Rudra Bandha", "Maha Bandha", "Prana Mudra", "Chandra Bhedana", "Surya Bhedana", "Anuloma Viloma", "Simha Pranayama", "Ujjayi", "Sambhavi Mudra"],tr:'Üçüncü Göz',col:'#4B3F9E',sym:'🟣',el:'Zihin',bija:'UM',
+ {n:'Ajna',renk:"İndigo",pr:["Rudra Bandha", "Maha Bandha", "Prana Mudra", "Chandra Bhedana", "Surya Bhedana", "Anuloma Viloma", "Simha Pranayama", "Ujjayi", "Sambhavi Mudra"],tr:'Üçüncü Göz',col:'#4B3F9E',sym:'🟣',el:'Zihin',bija:'OM',
   low:'Sezgi ve netlik zayıf: kafa karışıklığı, iç sesi duyamama, hayal kurmakta zorlanma.',
   high:'Zihin fazla çalışıyor: aşırı analiz, durmayan düşünce filmi, huzursuzluk.',
   asLow:['Balasana, alın yere yaslı (alın yerde)','Prasarita Padottanasana (baş aşağı, geniş bacak)','Trataka (mum bakışı)','Nadi Shodhana (nefes dengeleme)'],
@@ -304,8 +376,34 @@ function showBreath(){
     <div class="opts">${Object.entries(SVARA).map(([k,v])=>`<button type="button" class="opt${svara===k?' on':''}" data-k="${k}">${v.t}<small>${v.d}</small></button>`).join('')}</div>
   </div>
   <div class="nav"><button class="btn ghost back" onclick="breathBack()">← Geri</button>
-  <button class="btn" onclick="showNiyet()">${svara?'Devam →':'Geç →'}</button></div>`;
+  <button class="btn" onclick="showPractice()">${svara?'Devam →':'Geç →'}</button></div>`;
   r.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ svara=b.dataset.k; showBreath(); });
+  window.scrollTo(0,0);
+}
+
+/* ───────── PRATİK DENEYİMİ ─────────
+   Derste (Çetin Çetintaş): çakra çalışması için yaklaşık 6 aylık yoga / beden farkındalığı gerekir;
+   yeni başlayana element çalışması verilir. Rapor buna göre "element akışı" ya da "çakra çalışması" önerir. */
+const DENEYIM = {
+  yeni:{t:'Yeni başlıyorum',d:'ya da hiç pratiğim olmadı',el:true},
+  az:{t:'6 aydan az',d:'ara ara ya da yeni yeni',el:true},
+  orta:{t:'6 ay – 2 yıl',d:'düzenli bir pratiğim var',el:false},
+  cok:{t:'2 yıldan fazla',d:'uzun süredir pratik yapıyorum',el:false}
+};
+let deneyim=null;
+function showPractice(){
+  $('quiz').classList.add('hidden');
+  const r=$('result'); r.classList.remove('hidden');
+  r.innerHTML=`<div class="card" style="margin-top:1rem">
+    <span class="q-sym">🌿</span>
+    <p class="when">Pratiğin</p>
+    <p class="q-text">Ne zamandır yoga yapıyorsun?</p>
+    <p class="mini" style="margin-bottom:1rem">Ders senin yerinden başlasın diye soruyoruz. Her başlangıç güzel bir başlangıç.</p>
+    <div class="opts">${Object.entries(DENEYIM).map(([k,v])=>`<button type="button" class="opt${deneyim===k?' on':''}" data-k="${k}">${v.t}<small>${v.d}</small></button>`).join('')}</div>
+  </div>
+  <div class="nav"><button class="btn ghost back" onclick="showBreath()">← Geri</button>
+  <button class="btn" onclick="showNiyet()"${deneyim?'':' disabled'}>Devam →</button></div>`;
+  r.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ deneyim=b.dataset.k; showPractice(); });
   window.scrollTo(0,0);
 }
 function breathBack(){ $('result').classList.add('hidden'); $('result').innerHTML=''; $('quiz').classList.remove('hidden'); render(); }
@@ -456,7 +554,7 @@ function showNiyet(){
   $('niyet').value=niyetText;
   window.scrollTo(0,0);
 }
-function backToBreath(){ niyetText=$('niyet').value.trim(); showBreath(); }
+function backToBreath(){ niyetText=$('niyet').value.trim(); showPractice(); }
 
 /* ───────── RÜYALARDA FARK EDİLEBİLECEK İMGELER ─────────
    Kehanet ya da anlam değil: bu dönem rüyalarda dikkat edilebilecek imge aileleri. Anlamı öğrenci kendisi verir.
@@ -491,6 +589,47 @@ const EL_ADV={
  Hava:{low:'göğsü ve nefesi aç',high:'kendine dön, yere indir'},
  Akasha:{low:'ses, boşluk ve sessizlikle aç',high:'bedene ve yere indir'}
 };
+/* Element akışları: Sinan'ın "Elementler Üzerine Akışlar" (45 dk) ders planlarından özet */
+const ELFLOW={
+ Toprak:{sk:'Prithvi',tema:'köklenme · güven · sabır',niyet:'Ben buradayım, güvendeyim.',akis:[
+  ['Açılış · 5 dk','Tadasana, ayak tabanlarını hisset · ayak masajı'],['Isıtma · 8 dk','Cat-Cow · Balasana (alın yerde)'],
+  ['Güçlenme · 20 dk','Malasana · Uttanasana · Virabhadrasana I · Vrksasana · Prasarita Padottanasana'],
+  ['Soğuma · 8 dk','Baddha Konasana · Balasana · Bacaklar duvarda'],['Kapanış · 4 dk','Savasana, her nefeste biraz daha ağırlaş']]},
+ Su:{sk:'Apas',tema:'akış · kabul · duygular · esneklik',niyet:'Akıyorum, direnmeyi bırakıyorum.',akis:[
+  ['Açılış · 5 dk','Oturarak kalça daireleri · Yin kelebek'],['Isıtma · 8 dk','Akışkan Surya Namaskar (3 yavaş tur, duraksız)'],
+  ['Güçlenme · 20 dk','Kertenkele · Kertenkele bükülme · Skandasana · Gomukhasana · Güvercin'],
+  ['Soğuma · 7 dk','Sırtüstü bükülme · Ananda Balasana'],['Kapanış · 3 dk','Savasana, nehrin denize ulaşması gibi']]},
+ Ateş:{sk:'Agni',tema:'güç · irade · dönüşüm',niyet:'Bu güç zaten bendeydi.',akis:[
+  ['Açılış · 5 dk','Sukhasana\'da Kapalabhati · oturarak bükülme'],['Isıtma · 10 dk','Surya Namaskar A (3 tur) · B (2 tur)'],
+  ['Güçlenme · 20 dk','Virabhadrasana II · Utthita Parsvakonasana · Navasana · Phalakasana · Vasisthasana'],
+  ['Soğuma · 7 dk','Setu Bandhasana · Supta Matsyendrasana'],['Kapanış · 3 dk','Savasana, ısının bedene yayılması']]},
+ Hava:{sk:'Vayu',tema:'nefes · hafiflik · genişleme',niyet:'Açıyorum, genişliyorum.',akis:[
+  ['Açılış · 5 dk','Nadi Shodhana · oturarak yan esneme'],['Isıtma · 8 dk','Nefesle Cat-Cow · İğne deliği (omuz)'],
+  ['Güçlenme · 20 dk','Vrksasana · Garudasana · Trikonasana · Viparita Virabhadrasana · Ustrasana'],
+  ['Soğuma · 7 dk','Matsyasana · Supta Baddha Konasana · Viparita Karani'],['Kapanış · 3 dk','Savasana, her nefeste hafifle']]},
+ Akasha:{sk:'Akasha',tema:'boşluk · sessizlik · alan',niyet:'Niyet yok; sadece sessizlik.',akis:[
+  ['Açılış · 7 dk','Sessiz oturuş · Trataka'],['Isıtma · 8 dk','Çok yavaş Surya Namaskar (her pozda 3-5 nefes)'],
+  ['Farkındalık · 20 dk','Tadasana · Virabhadrasana III · Padmasana/Sukhasana, Chin Mudra (baş aşağı duruşlar yeni başlayanda yok; yerine Viparita Karani)'],
+  ['Soğuma · 5 dk','Supta Baddha Konasana · Yoga Nidra başlangıcı'],['Kapanış · 5 dk','Uzun Savasana']]}
+};
+// Taşkın element o elementin akışıyla değil, dengeleyen elementin akışıyla yatıştırılır (EL_ADV yönlerine göre)
+const EL_BAL={Toprak:'Su',Su:'Toprak',Ateş:'Su',Hava:'Toprak',Akasha:'Toprak'};
+function studyMode(){ return deneyim?(DENEYIM[deneyim].el?'element':'cakra'):null; }
+function elementPlan(R){
+  const act=R.rows.slice(0,5).filter(r=>r.st!=='bal').sort((a,b)=>b.abs-a.abs).slice(0,2);
+  return act.map(r=>{
+    const el=r.c.el, flow=r.st==='high'?EL_BAL[el]:el;
+    const why=r.st==='high'?`${el} taşkın: ${EL_ADV[el].high}. Bu yüzden ${flow} akışı.`
+            :r.st==='low'?`${el} içe çekilmiş: ${EL_ADV[el].low}. ${el} akışı.`
+            :`${el} karışık (hem eksik hem taşkın): ${el} akışını yumuşak tempoda yap, sonunda yere indir.`;
+    return {r,el,flow,why,F:ELFLOW[flow]};
+  });
+}
+function modeLine(){
+  const m=studyMode(); if(!m) return 'Pratik deneyimi bilinmiyor (eski link). Öğrenciye sor: 6 aydan azsa element akışı, fazlaysa çakra çalışması.';
+  return m==='element'?`${DENEYIM[deneyim].t}: önce element akışı. Çakra çalışması için yaklaşık 6 aylık pratik önerilir.`
+    :`${DENEYIM[deneyim].t}: çakra çalışmasına hazır. Element akışı ısınma ya da ara ders olarak kullanılabilir.`;
+}
 function elAdvice(r){ const a=EL_ADV[r.c.el]; return r.st==='high'?a.high:r.st==='low'?a.low:r.st==='mix'?a.low+' / '+a.high:''; }
 function elementSentence(R){
   const g=s=>R.rows.slice(0,5).filter(r=>r.st===s).map(r=>r.c.el).join(', ');
@@ -515,6 +654,7 @@ function focusPlan(R,hits){
 }
 function reportText(R,hits){
   const L=[], P=focusPlan(R,hits);
+  L.push(`ÇALIŞMA TÜRÜ: ${studyMode()==='element'?'ELEMENT AKIŞI':studyMode()==='cakra'?'ÇAKRA ÇALIŞMASI':'? (sor)'}`,`  ${modeLine()}`,'');
   L.push(`Denge skoru: ${R.balance}/100`,'','ÇAKRA DURUMU (4 = denge, − içe çekilmiş, + taşkın, karışık = hem eksik hem taşkın)');
   R.rows.forEach(r=>L.push(`  ${r.i+1}. ${r.c.n} (${r.c.tr}): ${r.dev>0?'+':''}${r.dev} · ${stTxt[r.st]}`));
   L.push('','ELEMENT DAĞILIMI (çakra 1-5 = Toprak, Su, Ateş, Hava, Akasha)');
@@ -536,7 +676,14 @@ function reportText(R,hits){
     else L.push('  Çakra eşleşmesi bulunamadı, cümleyi elle değerlendir.');
   }
   niyetNotes(niyetText).forEach(x=>L.push('  Not: '+x));
-  L.push('','DERS PLANI'+(niyetText&&hits.length?' (niyet cümlesinden)':' (testin odağından)'));
+  if(studyMode()!=='cakra'){
+    const EP=elementPlan(R);
+    L.push('','ELEMENT AKIŞI (45 dk, Elementler Üzerine Akışlar)');
+    if(!EP.length) L.push('  Elementler dengede: niyet cümlesine en yakın elementin akışı ya da genel denge akışı.');
+    EP.forEach((e,k)=>{ L.push(`  ${k?'İkinci':'Önerilen'}: ${e.flow} akışı (${e.F.sk}) · ${e.why}`);
+      if(!k){ e.F.akis.forEach(a=>L.push(`     ${a[0]}: ${a[1]}`)); L.push(`     Kapanış niyeti: ${e.F.niyet}`); } });
+  }
+  L.push('',studyMode()==='element'?'ÇAKRA DERS PLANI (ileride, ~6 aylık pratikten sonra)':'DERS PLANI'+(niyetText&&hits.length?' (niyet cümlesinden)':' (testin odağından)'));
   planText((niyetText&&hits.length)?initialAssign(niyetText):testWords(R),R).forEach(x=>L.push(x));
   return L.join('\n');
 }
@@ -570,9 +717,19 @@ function reportHTML(R,hits){
     <div class="mantra">${p.niyet}</div></div>`;}).join('') || '';
   const ny = (niyetText ? `<div class="card"><div class="label">Öğrencinin niyet cümlesi</div>
     <p class="q-text" style="font-size:1.15rem;margin-bottom:.6rem">“${esc(niyetText)}”</p>${niyetQuality(niyetText).map(x=>`<p class="warn">${esc(x)}</p>`).join('')}</div>` : '') + '<div id="np"></div>';
+  const mode=studyMode(), EP=elementPlan(R);
+  const modeCard=`<div class="card"><div class="label">Çalışma türü</div>
+    <p class="q-text" style="font-size:1.4rem;margin-bottom:.4rem">${mode==='element'?'🌿 Element akışı':mode==='cakra'?'🪷 Çakra çalışması':'Pratik deneyimi bilinmiyor'}</p>
+    <p class="mini">${esc(modeLine())}</p></div>`;
+  const elCard=mode==='cakra'?'':`<div class="card"><div class="label">Element akışı · 45 dk</div>
+    ${EP.length?EP.map((e,k)=>`<div class="trow"><div class="top"><b>${k?'İkinci':'Önerilen'}: ${e.flow} akışı <span class="mini">(${e.F.sk} · ${e.F.tema})</span></b></div><p class="mini">${e.why}</p>
+      ${k?'':`<ul style="list-style:none;margin-top:.5rem">${e.F.akis.map(a=>`<li style="font-size:14px;line-height:1.6;padding:3px 0"><b>${a[0]}</b> · ${a[1]}</li>`).join('')}</ul><div class="mantra" style="font-size:1.1rem">${e.F.niyet}</div>`}</div>`).join('')
+      :'<p class="mini">Elementler dengede. Niyet cümlesine en yakın elementin akışı ya da genel bir denge akışı uygun.</p>'}</div>`;
   return `<div class="teacher"><div class="tag">Hoca görünümü · öğrenci bunu görmez</div>
+    ${modeCard}
     <div class="card" style="background:#18130e;color:#fff;border:none"><div class="label" style="color:#cbbfae">Ders odağı</div>
       <p class="q-text" style="margin-bottom:.6rem">${P.primary?P.primary.c.n+(P.secondary?' + '+P.secondary.c.n:''):'Genel denge'}</p><p style="font-size:14px;line-height:1.6;color:#e6dfd6">${P.note}</p></div>
+    ${elCard}
     <div class="card score"><b>${R.balance}</b><small>denge skoru / 100</small></div>
     <div class="card" style="text-align:center"><div class="label" style="text-align:left">Element dağılımı (merkeze yakın = dengeli)</div>${radar(R.rows)}
       <p class="mini" style="margin:.4rem 0 .8rem">${elementSentence(R)}</p><div style="text-align:left">${elRows}</div>
@@ -617,7 +774,7 @@ function finish(){
   window.scrollTo(0,0);
 }
 
-function again(){ cur=0; ans=Array(Q.length).fill(null); lastResult=null; niyetText=''; svara=null; $('result').classList.add('hidden'); $('result').innerHTML=''; $('quiz').classList.remove('hidden'); render(); window.scrollTo(0,0); }
+function again(){ cur=0; ans=Array(Q.length).fill(null); lastResult=null; niyetText=''; svara=null; deneyim=null; $('result').classList.add('hidden'); $('result').innerHTML=''; $('quiz').classList.remove('hidden'); render(); window.scrollTo(0,0); }
 
 /* ───────── PLANLAYICI (hoca raporunda: kelime başına çakra seç, dakikaları ayarla) ───────── */
 let NP={words:[],emph:null,min:{},R:null,fromTest:false};
@@ -640,7 +797,7 @@ function renderNP(){
     ${NP.words.map((x,wi)=>`<div class="trow"><div class="top"><b>${esc(x.w)}</b><span class="mini">${x.cf==='g'?'tahmini':x.ch.length?'':'eşleşmedi'}</span></div>
     <div class="cps">${CH.map((c,ci)=>`<button class="cp${x.ch.includes(ci+1)?' on':''}" style="--c:${c.col}" onclick="npToggle(${wi},${ci+1})">${ci+1}</button>`).join('')}</div></div>`).join('')}</div>`;
   if(!P){ el.innerHTML=h+'<div class="card"><p class="mini">Hiçbir çakra seçilmedi.</p></div>'; return; }
-  h+=`<div class="card"><div class="label">Ders planı${NP.fromTest?' (testin odağından, niyet yok)':''}</div>
+  h+=`<div class="card"><div class="label">${studyMode()==='element'?'Çakra ders planı · ileride, ~6 aylık pratikten sonra':'Ders planı'}${NP.fromTest?' (testin odağından, niyet yok)':''}</div>
     <p class="q-text" style="font-size:1.5rem;margin-bottom:.3rem">${P.total} dk</p>${P.warn?`<p class="warn">${P.warn}</p>`:''}
     <p class="mini">En alttan başla, bir üst çakrada bırak. Her çakra en az 6 dk (3'ün katları). ${P.emph?'':'Vurgu seçilmedi: niyet çakraları eşit süre. Cümledeki anahtar kelimenin çakrasına "Vurgu yap" de.'}</p>`;
   P.rows.forEach(r=>{
@@ -663,13 +820,13 @@ function renderNP(){
 const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
-function reportLink(v){ return location.href.split('#')[0].split('?')[0]+'#r='+b64e({a:ans.join(''),n:niyetText,s:svara,p:[v.ad,v.soyad,v.tur]}); }
+function reportLink(v){ return location.href.split('#')[0].split('?')[0]+'#r='+b64e({a:ans.join(''),n:niyetText,s:svara,x:deneyim,p:[v.ad,v.soyad,v.tur]}); }
 function openReport(){
   let d; try{ d=b64d(location.hash.slice(3)); }catch(e){ return; }
   if(!d||!/^[1-7]{14}$/.test(d.a||'')) return;
   const w=document.querySelector('.wrap');
   const show=()=>{
-    ans=d.a.split('').map(Number); niyetText=String(d.n||'').slice(0,140); svara=Object.prototype.hasOwnProperty.call(SVARA,d.s)?d.s:null;
+    ans=d.a.split('').map(Number); niyetText=String(d.n||'').slice(0,140); svara=Object.prototype.hasOwnProperty.call(SVARA,d.s)?d.s:null; deneyim=Object.prototype.hasOwnProperty.call(DENEYIM,d.x)?d.x:null;
     const R=compute(), hits=analyzeNiyet(niyetText), p=d.p||[];
     w.innerHTML=`<div class="card" style="margin-top:1rem"><div class="label">Test sahibi</div><p class="q-text" style="font-size:1.4rem;margin:0 0 .3rem">${esc(p[0]||'')} ${esc(p[1]||'')}</p><p class="mini">${esc(p[2]||'')}</p></div>`+reportHTML(R,hits);
     initNiyetPlan(R); window.scrollTo(0,0);
@@ -691,6 +848,7 @@ function summary(v){
     `${v.tur.toUpperCase()} · yeni çakra testi`,
     `Ad Soyad: ${v.ad} ${v.soyad}`,
     `Telefon: ${v.tel||'-'}`,`Instagram: ${v.ig||'-'}`,`E-posta: ${v.mail||'-'}`,
+    `Pratik: ${deneyim?DENEYIM[deneyim].t:'-'}`,
     `Sonuç linki (şifre gerekir): ${reportLink(v)}`,
     '', reportText(R,hits)
   ].join('\n');
@@ -726,7 +884,7 @@ async function submitForm(e){
 }
 
 function shortText(v){
-  let t=`Çakra testi (${v.tur}) · ${v.ad} ${v.soyad}`;
+  let t=`Çakra testi (${v.tur}) · ${v.ad} ${v.soyad}`+(deneyim?` · pratik: ${DENEYIM[deneyim].t}`:'');
   if(niyetText) t+=` · niyet: ${niyetText.slice(0,140)}`;
   const c=[v.tel&&`tel ${v.tel}`,v.ig&&`ig ${v.ig}`,v.mail].filter(Boolean).join(' / ');
   return t+(c?` · ${c}`:'')+`\nSonuç: ${reportLink(v)}`;
