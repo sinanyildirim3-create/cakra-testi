@@ -143,10 +143,10 @@ textarea.ny:focus{outline:none;border-color:var(--text)}
 <section id="hero" class="hero">
   <div class="eyebrow">✦ Sinan YILDIRIM · Online Yoga</div>
   <h1>Çakraların<br><em>bugün ne söylüyor?</em></h1>
-  <p>14 kısa soru ve bir niyet cümlesi. Cevapların Sinan'a ulaşır; ona göre sana özel bir ders hazırlanır.</p>
+  <p>14 kısa soru, bir nefes anı ve bir niyet cümlesi. Son günlerde nasılsın, onu soruyoruz; çünkü insan değişir. Cevapların Sinan'a ulaşır, ona göre sana özel bir ders hazırlanır.</p>
   <div class="dots" id="hero-dots"></div>
   <button class="btn" onclick="startQuiz()">Başlayalım →</button>
-  <p class="meta">14 soru + 1 cümle · yaklaşık 3 dakika · doğru ya da yanlış cevap yok</p>
+  <p class="meta">yaklaşık 3 dakika · doğru ya da yanlış cevap yok · ilk aklına gelen en doğrusu</p>
 </section>
 
 <!-- QUIZ -->
@@ -213,7 +213,8 @@ const CH = [
   asLow:['Balasana, alın yere yaslı (alın yerde)','Prasarita Padottanasana (baş aşağı, geniş bacak)','Trataka (mum bakışı)','Nadi Shodhana (nefes dengeleme)'],
   asHigh:['Malasana (Çömelme)','Tadasana (Dağ)','Vrksasana (Ağaç)','Beden taraması · dikkati ayaklara indir'],
   niyetLow:'İç sesime kulak veriyorum.',niyetHigh:'Zihnim dinleniyor, bedenime dönüyorum.'},
- {n:'Sahasrara',renk:"Mor / beyaz",pr:["Meditasyon (sessiz oturuş)"],tr:'Taç',col:'#8E44AD',sym:'🟪',el:'Saf bilinç',bija:'OM / sessizlik',
+ {n:'Sahasrara',renk:"Mor",pr:["Meditasyon (sessiz oturuş, en az 15 dk)"],tr:'Taç',col:'#8E44AD',sym:'🟪',el:'Saf bilinç',bija:'Sessizlik',
+  // Ṣaṭ-Cakra-Nirūpaṇa (Purnananda, Woodroffe çevirisi): bin yapraklı lotus, kendine ait bija sesi yok, sesin ötesi. Renk Sinan'ın tercihiyle mor.
   low:'Anlam ve bağlantı hissi uzak: kopukluk, huzursuz zihin, sessizlikte kalamama.',
   high:'Gerçeklikten kopuş: hep başka yerde olma, bedeni unutma, yere basamama.',
   asLow:['Sukhasana ya da Padmasana · sessiz oturuş','Yoga Nidra','Savasana (uzun)','Viparita Karani (Bacaklar duvarda)'],
@@ -222,26 +223,29 @@ const CH = [
 ];
 
 const Q = [
- {c:0,s:'🦶',t:'Gün boyunca ayakların yere ne kadar basıyor?',lo:'Havada gibiyim, dağınık ve tedirgin',hi:'Yerime çakılmışım, kıpırdamak zor'},
- {c:0,s:'🏠',t:'Ev, düzen, para gibi temel konularda içindeki güven hissi?',lo:'Güvende değilim, her şey kayabilir',hi:'Kaybetmekten korkuyorum, sıkı sıkı tutunuyorum'},
- {c:1,s:'🌊',t:'Hissettiğin duygular bu günlerde nasıl akıyor?',lo:'Donuk, neredeyse hiçbir şey hissetmiyorum',hi:'Dalga dalga, taşıyor'},
- {c:1,s:'🎨',t:'Keyif, oyun, yaratıcılık ve bedenden haz almak?',lo:'Keyif almak zor, kendime izin vermiyorum',hi:'Kendimi tutamıyorum, aşırıya kaçıyorum'},
- {c:2,s:'🔥',t:'Bir şeye karar verip harekete geçme gücün?',lo:'Başlayamıyorum, irade zayıf',hi:'Durmadan zorluyorum, duramıyorum'},
- {c:2,s:'🛡️',t:'Kendine güvenin ve sınır koyabilmen?',lo:'"Hayır" diyemiyorum, eziliyorum',hi:'Kontrolcü ve sert oluyorum, çabuk öfkeleniyorum'},
- {c:3,s:'💚',t:'Sevgiyi alma ve verme dengen?',lo:'Kapanmışım, yakınlaşmak zor',hi:'Çok veriyorum, kendimi unutuyorum'},
- {c:3,s:'🕊️',t:'Kırgınlıkları bırakma ve affetme halin?',lo:'Taşıyorum, bırakamıyorum',hi:'Hemen affediyorum, sınırım kalmıyor'},
- {c:4,s:'🗣️',t:'İçinden geleni söyleyebiliyor musun?',lo:'Yutuyorum, boğazım düğümleniyor',hi:'Çok konuşuyorum, filtrem yok'},
- {c:4,s:'🎤',t:'Gerçeğini ifade etme biçimin?',lo:'Gerçeklerimi saklıyorum',hi:'Düşünmeden sertçe söylüyorum'},
- {c:5,s:'🔮',t:'Sezgilerin ve iç sesin?',lo:'Duyamıyorum, kafam karışık',hi:'Her şeyde işaret arıyorum, aşırı analiz yapıyorum'},
- {c:5,s:'🎞️',t:'Zihnindeki netlik ve hayal gücü?',lo:'Net göremiyorum, hayal kuramıyorum',hi:'Zihnim film gibi, bir türlü durmuyor'},
- {c:6,s:'🌌',t:'Hayatın büyük resmiyle, anlamla bağın?',lo:'Anlamsız ve kopuk hissediyorum',hi:'Hep başka bir yerdeyim, gerçeklikten uzağım'},
- {c:6,s:'🧘',t:'Sessizlikte ve meditasyonda kalabilmek?',lo:'Hiç duramıyorum, huzursuzum',hi:'Bedenimi unutup dalıp gidiyorum'}
+ // Her çakra için iki soru: biri bedende/elementte nasıl hissettiği, biri hayatta nasıl yaşadığı.
+ // Sol uç (1) = içe çekilmiş, sağ uç (7) = taşkın, orta (4) = denge. İki uç da "kötü" değil; yargısız, gündelik dille.
+ {c:0,s:'🦶',t:'Yürürken, otururken bedeninin ağırlığını, ayaklarının yere bastığını ne kadar hissediyorsun?',lo:'Hissetmiyorum, havada gibiyim',hi:'Çok ağır, yerimden kıpırdamak zor'},
+ {c:0,s:'🏠',t:'Evin, düzenin, geçimin… Hayatının temeli sana nasıl geliyor?',lo:'Kaygan, güvende hissetmiyorum',hi:'Sıkı tutuyorum, hiçbir şey değişmesin istiyorum'},
+ {c:1,s:'🌊',t:'Duyguların bu aralar nasıl akıyor?',lo:'Durgun, bir şey hissetmiyorum',hi:'Dalga dalga, bazen beni de alıp götürüyor'},
+ {c:1,s:'🎨',t:'Keyfe, oyuna, bir şey yaratmaya kendine ne kadar yer açıyorsun?',lo:'Yer açamıyorum, kendime izin vermiyorum',hi:'Kendimi bırakıyorum, ölçüyü kaçırıyorum'},
+ {c:2,s:'🔥',t:'Bir şeye karar verip başlamak için içindeki ateş nasıl?',lo:'Kıvılcım az, başlamak zor geliyor',hi:'Hep yanıyor, durmak zor geliyor'},
+ {c:2,s:'🛡️',t:'Kendi isteğinle başkalarınınki karşılaştığında ne oluyor?',lo:'Geri çekiliyorum, "hayır" diyemiyorum',hi:'Benim dediğim olsun istiyorum, çabuk kızıyorum'},
+ {c:3,s:'💚',t:'Sevgi verip alırken kalbin nasıl?',lo:'Kapalı, yakınlaşmak zor',hi:'Ardına kadar açık, kendimi unutuyorum'},
+ {c:3,s:'🕊️',t:'Seni kıran bir şeyle aranda bu aralar ne var?',lo:'Hâlâ taşıyorum, bırakamıyorum',hi:'Hemen geçiyorum, kırıldığımı bile fark etmiyorum'},
+ {c:4,s:'🗣️',t:'İçinden geçeni söyleyebiliyor musun?',lo:'Yutuyorum, boğazımda kalıyor',hi:'Hemen söylüyorum, sonra "keşke demeseydim" oluyor'},
+ {c:4,s:'🫧',t:'Kendi alanınla başkalarınınki arasındaki sınır nasıl?',lo:'Başkaları alanıma kolayca giriyor',hi:'Ben başkalarının alanına taşıyorum, her işe yetişiyorum'},
+ {c:5,s:'🔮',t:'İç sesini, sezgini duyabiliyor musun?',lo:'Duyamıyorum, kafam karışık',hi:'Her şeyde bir anlam, bir işaret arıyorum'},
+ {c:5,s:'🎞️',t:'Zihnin bu aralar nasıl?',lo:'Bulanık, net göremiyorum',hi:'Hiç durmuyor, film gibi akıyor'},
+ {c:6,s:'🌌',t:'Hayatın büyük resmiyle, bir anlamla bağın nasıl?',lo:'Kopuk, anlamını göremiyorum',hi:'Hep yukarılardayım, gündelik hayata inmek zor'},
+ {c:6,s:'🧘',t:'Sessizlikte, hiçbir şey yapmadan kalabiliyor musun?',lo:'Hemen kıpırdanıyorum, duramıyorum',hi:'Dalıp gidiyorum, bedenimi unutuyorum'}
 ];
 
 /* ───────── DURUM ───────── */
 let cur = 0, ans = Array(Q.length).fill(null), lastResult = null;
 const $ = id => document.getElementById(id);
-const MEAN = {1:'Çok az',2:'Az',3:'Biraz az',4:'Dengede',5:'Biraz fazla',6:'Fazla',7:'Çok fazla'};
+// Seçilen değeri, o sorunun kendi uç cümlesiyle okur (1-3 sol uç, 4 orta, 5-7 sağ uç)
+const MEAN = (q,v) => v===4 ? 'Tam ortası: ikisi de değil, dengede' : (v===1||v===7?'Tam olarak: ':v===2||v===6?'Çoğunlukla: ':'Biraz: ')+(v<4?q.lo:q.hi);
 
 $('hero-dots').innerHTML = CH.map((c,i)=>`<span style="background:${c.col};animation-delay:${i*.15}s"></span>`).join('');
 
@@ -259,15 +263,16 @@ function render(){
   const v = ans[cur] ?? 4;
   $('qarea').innerHTML = `<div class="card">
     <span class="q-sym">${q.s}</span>
+    <p class="when">Son günlerde</p>
     <p class="q-text">${q.t}</p>
     <div class="ends"><span>1 · ${q.lo}</span><span>${q.hi} · 7</span></div>
     <input type="range" id="sl" min="1" max="7" step="1" value="${v}" aria-label="${q.t}">
     <div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
-    <div class="read" id="read">${ans[cur]===null ? 'Kaydırarak ya da dokunarak seç' : MEAN[v]}</div>
+    <div class="read" id="read">${ans[cur]===null ? 'Kaydırarak ya da dokunarak seç. Ortası (4) dengede demek.' : MEAN(q,v)}</div>
   </div>`;
   const sl = $('sl');
   paint(sl, c.col);
-  const mark = () => { ans[cur] = +sl.value; paint(sl, c.col); $('read').textContent = MEAN[ans[cur]]; $('next').disabled = false; };
+  const mark = () => { ans[cur] = +sl.value; paint(sl, c.col); $('read').textContent = MEAN(q,ans[cur]); $('next').disabled = false; };
   sl.addEventListener('input', mark);
   sl.addEventListener('pointerup', mark);
   sl.addEventListener('keyup', mark);
@@ -315,7 +320,7 @@ const LEX = [
  ['güven',[1],'g'],['temel',[1],'g'],['sağlam',[1],'g'],['bolluk',[1],'g'],['maddi',[1],'g'],['yol',[1],'g'],
  ['ilişki',[2],'s'],['arzu',[2],'s'],['niyet',[2],'s'],['iste',[2],'s'],['yük',[2],'s'],['olay',[2],'s'],['yaşadık',[2],'s'],['deneyim',[2],'s'],['bağlantı',[2],'s'],['hafıza',[2],'s'],['hatıra',[2],'s'],['anılar',[2],'s'],['zihin',[2],'s'],['doğru',[2],'s'],['yanlış',[2],'s'],
  ['duygu',[2],'g'],['keyif',[2],'g'],['haz',[2],'g'],['yaratıc',[2],'g'],['akış',[2],'g'],['neşe',[2],'g'],['oyun',[2],'g'],['tutku',[2],'g'],
- ['kendi',[3],'s'],['ego',[3],'s'],['benlik',[3],'s'],['enerji',[3],'s'],['aktar',[3],'s'],['eylem',[3],'s'],['kurtul',[3],'s'],['disiplin',[3],'s'],['sahip',[3],'s'],['karın',[3],'s'],['eğlen',[3],'g'],
+ ['kendi',[3],'s'],['ego',[3],'s'],['benlik',[3],'s'],['enerji',[3],'s'],['aktar',[3],'s'],['eylem',[3],'s'],['kurtul',[3],'s'],['disiplin',[3],'s'],['sahip',[3],'s'],['karın',[3],'s'],['eğlen',[3],'s'],
  ['irade',[3],'g'],['güç',[3],'g'],['cesaret',[3],'g'],['karar',[3],'g'],['özgüven',[3],'g'],['kontrol',[3],'g'],['başla',[3],'g'],['harekete',[3],'g'],['amaç',[3],'g'],['kullan',[3],'g'],['ilerle',[3],'g'],
  ['anlayış',[4],'s'],['anlamak',[4],'s'],['anlayabil',[4],'s'],['kalp',[4],'s'],['kapsay',[4],'s'],['göğüs',[4],'s'],['bütünsel',[4],'s'],
  ['sevgi',[4],'g'],['şefkat',[4],'g'],['affet',[4],'g'],['merhamet',[4],'g'],['nezaket',[4],'g'],['kabul',[4],'g'],['şükran',[4],'g'],['paylaş',[4],'g'],['kırgın',[4],'g'],['hakikat',[4],'s'],
@@ -386,7 +391,7 @@ function planText(words,R){
   P.rows.forEach(r=>{
     const b=blockInfo(r.c,R), tag=r.role==='top'?'bir üst çakra, burada bırak':(r.c===P.emph?'ana vurgu':'');
     L.push(`  ${r.c}. ${b.ch.n} · ${r.min} dk${r.c===7?' (meditasyon, en az 15)':''} · ${b.ch.bija} · ${b.ch.renk}${tag?' · '+tag:''}`);
-    if(r.role==='top') L.push(`     Mantra/pranayama ile bitir: ${b.ch.bija} mantrası; ${b.pr.join(', ')}`);
+    if(r.role==='top') L.push(r.c===7?'     Sessiz meditasyonla bitir (en az 15 dk).':`     Mantra/pranayama ile bitir: ${b.ch.bija} mantrası; ${b.pr.join(', ')}`);
     else L.push(`     Hareket: ${b.mv.join('; ')}`,`     Pranayama/mudra/bandha: ${b.pr.join(', ')}`);
   });
   L.push(`  Toplam: ${P.total} dk${P.warn?' · '+P.warn:''}`);
@@ -527,7 +532,7 @@ function reportText(R,hits){
   L.push('',`NEFES YOKLAMASI (o an): ${svaraLine()}`);
   L.push('',`ÖĞRENCİNİN NİYET CÜMLESİ: ${niyetText?'“'+niyetText+'”':'(yazmadı)'}`);
   if(niyetText){
-    if(hits.length) hits.forEach(h=>L.push(`  ${h.i+1}. ${h.c.n} · ${h.c.bija} sesi ← ${h.words.join(', ')}`));
+    if(hits.length) hits.forEach(h=>L.push(`  ${h.i+1}. ${h.c.n} · ${h.i===6?'sessizlik':h.c.bija+' sesi'} ←${h.words.join(', ')}`));
     else L.push('  Çakra eşleşmesi bulunamadı, cümleyi elle değerlendir.');
   }
   niyetNotes(niyetText).forEach(x=>L.push('  Not: '+x));
@@ -643,7 +648,7 @@ function renderNP(){
     h+=`<div class="pb" style="--c:${c.col}"><div class="top"><b style="color:${c.col}">${c.sym} ${r.c}. ${c.n} · ${c.tr}</b>
       <span class="stp"><button onclick="npStep(${r.c},-3)">−</button><b>${r.min} dk</b><button onclick="npStep(${r.c},3)">+</button></span></div>
       <p class="mini">${c.bija} · ${c.renk}${NP.R.rows[r.c-1].st!=='bal'?' · testte: '+stTxt[NP.R.rows[r.c-1].st].toLowerCase():''}</p>`;
-    if(top) h+=`<p class="mini"><b>Bir üst çakra, burada bırak.</b> ${c.bija} mantrası ile ${b.pr.join(', ')} ile bitir.${r.c===7?' 7. çakrada en az 15 dk meditasyon.':''}</p>`;
+    if(top) h+=`<p class="mini"><b>Bir üst çakra, burada bırak.</b> ${r.c===7?'Sessiz meditasyonla bitir; 7. çakrada en az 15 dk.':`${c.bija} mantrası ile ${b.pr.join(', ')} ile bitir.`}</p>`;
     else{
       h+=`<p style="font-size:14px;line-height:1.6"><b>Hareket:</b> ${b.mv.join(' · ')}</p><p style="font-size:14px;line-height:1.6"><b>Pranayama / mudra / bandha:</b> ${b.pr.join(' · ')}</p>`;
       h+=r.c===P.emph?`<p class="mini">★ ana vurgu</p>`:`<button class="sm" onclick="npEmph(${r.c})">Vurgu yap</button>`;
