@@ -539,33 +539,33 @@ const EL_ADV={
  Hava:{low:'göğsü ve nefesi aç',high:'kendine dön, yere indir'},
  Akasha:{low:'ses, boşluk ve sessizlikle aç',high:'bedene ve yere indir'}
 };
-/* Element akışları: Sinan'ın "Elementler Üzerine Akışlar" (45 dk) ders planlarından özet */
+/* Element akışları: Sinan'ın "Elementler Üzerine Akışlar" planlarından kısaltıldı; her akış en fazla 25 dk.
+   Pratik süresi her gün, ara vermeden. Akasha: 100 gün, her gün bütün elementler sırayla (kesintisiz). */
 const ELFLOW={
  Toprak:{sk:'Prithvi',gun:40,tema:'köklenme · güven · sabır',niyet:'Ben buradayım, güvendeyim.',akis:[
-  ['Açılış · 5 dk','Tadasana, ayak tabanlarını hisset · ayak masajı'],['Isıtma · 8 dk','Cat-Cow · Balasana (alın yerde)'],
-  ['Güçlenme · 20 dk','Malasana · Uttanasana · Virabhadrasana I · Vrksasana · Prasarita Padottanasana'],
-  ['Soğuma · 8 dk','Baddha Konasana · Balasana · Bacaklar duvarda'],['Kapanış · 4 dk','Savasana, her nefeste biraz daha ağırlaş']]},
+  ['Açılış · 3 dk','Tadasana, ayak tabanlarını hisset'],['Isınma · 4 dk','Cat-Cow · Balasana (alın yerde)'],
+  ['Ana bölüm · 12 dk','Malasana · Virabhadrasana I · Vrksasana · Uttanasana'],
+  ['Soğuma · 3 dk','Baddha Konasana · Bacaklar duvarda'],['Kapanış · 3 dk','Savasana, her nefeste biraz daha ağırlaş']]},
  Su:{sk:'Apas',gun:18,tema:'akış · kabul · duygular · esneklik',niyet:'Akıyorum, direnmeyi bırakıyorum.',akis:[
-  ['Açılış · 5 dk','Oturarak kalça daireleri · Yin kelebek'],['Isıtma · 8 dk','Akışkan Surya Namaskar (3 yavaş tur, duraksız)'],
-  ['Güçlenme · 20 dk','Kertenkele · Kertenkele bükülme · Skandasana · Gomukhasana · Güvercin'],
-  ['Soğuma · 7 dk','Sırtüstü bükülme · Ananda Balasana'],['Kapanış · 3 dk','Savasana, nehrin denize ulaşması gibi']]},
+  ['Açılış · 3 dk','Oturarak kalça daireleri'],['Isınma · 4 dk','Akışkan Surya Namaskar (2 yavaş tur, duraksız)'],
+  ['Ana bölüm · 12 dk','Kertenkele · Skandasana · Güvercin (iki taraf)'],
+  ['Soğuma · 3 dk','Sırtüstü bükülme · Ananda Balasana'],['Kapanış · 3 dk','Savasana, nehrin denize ulaşması gibi']]},
  Ateş:{sk:'Agni',gun:21,tema:'güç · irade · dönüşüm',niyet:'Bu güç zaten bendeydi.',akis:[
-  ['Açılış · 5 dk','Sukhasana\'da Kapalabhati · oturarak bükülme'],['Isıtma · 10 dk','Surya Namaskar A (3 tur) · B (2 tur)'],
-  ['Güçlenme · 20 dk','Virabhadrasana II · Utthita Parsvakonasana · Navasana · Phalakasana · Vasisthasana'],
-  ['Soğuma · 7 dk','Setu Bandhasana · Supta Matsyendrasana'],['Kapanış · 3 dk','Savasana, ısının bedene yayılması']]},
+  ['Açılış · 3 dk',"Sukhasana'da Kapalabhati"],['Isınma · 5 dk','Surya Namaskar A (2 tur) · B (1 tur)'],
+  ['Ana bölüm · 11 dk','Virabhadrasana II · Navasana · Phalakasana · Vasisthasana'],
+  ['Soğuma · 3 dk','Setu Bandhasana · Supta Matsyendrasana'],['Kapanış · 3 dk','Savasana, ısının bedene yayılması']]},
  Hava:{sk:'Vayu',gun:21,tema:'nefes · hafiflik · genişleme',niyet:'Açıyorum, genişliyorum.',akis:[
-  ['Açılış · 5 dk','Nadi Shodhana · oturarak yan esneme'],['Isıtma · 8 dk','Nefesle Cat-Cow · İğne deliği (omuz)'],
-  ['Güçlenme · 20 dk','Vrksasana · Garudasana · Trikonasana · Viparita Virabhadrasana · Ustrasana'],
-  ['Soğuma · 7 dk','Matsyasana · Supta Baddha Konasana · Viparita Karani'],['Kapanış · 3 dk','Savasana, her nefeste hafifle']]},
- Akasha:{sk:'Akasha',gun:100,tema:'boşluk · sessizlik · alan',niyet:'Niyet yok; sadece sessizlik.',akis:[
-  ['Açılış · 7 dk','Sessiz oturuş · Trataka'],['Isıtma · 8 dk','Çok yavaş Surya Namaskar (her pozda 3-5 nefes)'],
-  ['Farkındalık · 20 dk','Tadasana · Virabhadrasana III · Padmasana/Sukhasana, Chin Mudra (baş aşağı duruşlar yeni başlayanda yok; yerine Viparita Karani)'],
-  ['Soğuma · 5 dk','Supta Baddha Konasana · Yoga Nidra başlangıcı'],['Kapanış · 5 dk','Uzun Savasana']]}
+  ['Açılış · 3 dk','Nadi Shodhana'],['Isınma · 4 dk','Nefesle Cat-Cow · İğne deliği (omuz)'],
+  ['Ana bölüm · 12 dk','Vrksasana · Garudasana · Trikonasana · Ustrasana'],
+  ['Soğuma · 3 dk','Matsyasana · Viparita Karani'],['Kapanış · 3 dk','Savasana, her nefeste hafifle']]},
+ Akasha:{sk:'Akasha',gun:100,tum:true,tema:'bütün elementler · boşluk · sessizlik',niyet:'Niyet yok; sadece sessizlik.',akis:[
+  ['Toprak · 4 dk','Tadasana · Malasana'],['Su · 4 dk','Kalça daireleri · Kertenkele'],
+  ['Ateş · 4 dk','Kapalabhati · Navasana'],['Hava · 4 dk','Nadi Shodhana · Bhujangasana'],
+  ['Akasha · 6 dk','Sessiz oturuş, Chin Mudra'],['Kapanış · 3 dk','Savasana']]}
 };
 // Taşkın element o elementin akışıyla değil, dengeleyen elementin akışıyla yatıştırılır (EL_ADV yönlerine göre)
 const EL_BAL={Toprak:'Su',Su:'Toprak',Ateş:'Su',Hava:'Toprak',Akasha:'Toprak'};
-// Pratik süresi (Sinan): her gün, ara vermeden. Akasha 100 gün.
-function dayLine(F){ return F.gun?`${F.gun} gün, her gün, ara vermeden`:'gün sayısını sen belirle, her gün, ara vermeden'; }
+function dayLine(F){ return F.tum?`${F.gun} gün, her gün bütün elementler sırayla, kesintisiz`:`${F.gun} gün, her gün, ara vermeden`; }
 function studyMode(){ return deneyim?(DENEYIM[deneyim].el?'element':'cakra'):null; }
 function elementPlan(R){
   const act=R.rows.slice(0,5).filter(r=>r.st!=='bal').sort((a,b)=>b.abs-a.abs).slice(0,2);
@@ -630,7 +630,7 @@ function reportText(R,hits){
   niyetNotes(niyetText).forEach(x=>L.push('  Not: '+x));
   if(studyMode()!=='cakra'){
     const EP=elementPlan(R);
-    L.push('','ELEMENT AKIŞI (45 dk, Elementler Üzerine Akışlar)');
+    L.push('','ELEMENT AKIŞI (en fazla 25 dk)');
     if(!EP.length) L.push('  Elementler dengede: niyet cümlesine en yakın elementin akışı ya da genel denge akışı.');
     EP.forEach((e,k)=>{ L.push(`  ${k?'İkinci':'Önerilen'}: ${e.flow} akışı (${e.F.sk}) · ${e.why}`);
       if(!k){ L.push(`     Pratik: ${dayLine(e.F)}`); e.F.akis.forEach(a=>L.push(`     ${a[0]}: ${a[1]}`)); L.push(`     Kapanış niyeti: ${e.F.niyet}`); } });
@@ -673,7 +673,7 @@ function reportHTML(R,hits){
   const modeCard=`<div class="card"><div class="label">Çalışma türü</div>
     <p class="q-text" style="font-size:1.4rem;margin-bottom:.4rem">${mode==='element'?'🌿 Element akışı':mode==='cakra'?'🪷 Çakra çalışması':'Pratik deneyimi bilinmiyor'}</p>
     <p class="mini">${esc(modeLine())}</p></div>`;
-  const elCard=mode==='cakra'?'':`<div class="card"><div class="label">Element akışı · 45 dk</div>
+  const elCard=mode==='cakra'?'':`<div class="card"><div class="label">Element akışı · en fazla 25 dk</div>
     ${EP.length?EP.map((e,k)=>`<div class="trow"><div class="top"><b>${k?'İkinci':'Önerilen'}: ${e.flow} akışı <span class="mini">(${e.F.sk} · ${e.F.tema})</span></b></div><p class="mini">${e.why}</p>${k?'':`<p class="pill" style="margin-top:.5rem">🗓️ ${dayLine(e.F)}</p>`}
       ${k?'':`<ul style="list-style:none;margin-top:.5rem">${e.F.akis.map(a=>`<li style="font-size:14px;line-height:1.6;padding:3px 0"><b>${a[0]}</b> · ${a[1]}</li>`).join('')}</ul><div class="mantra" style="font-size:1.1rem">${e.F.niyet}</div>`}</div>`).join('')
       :'<p class="mini">Elementler dengede. Niyet cümlesine en yakın elementin akışı ya da genel bir denge akışı uygun.</p>'}</div>`;
