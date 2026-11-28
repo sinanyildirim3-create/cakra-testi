@@ -136,16 +136,14 @@ textarea.ny:focus{outline:none;border-color:var(--text)}
 .pb{border-left:4px solid var(--c);padding:2px 0 2px 12px;margin:14px 0}
 
 /* ───── Sahne: elementlerin dengede olduğu sakin vadi (toprak tepeler, su göl, ateş güneş, hava sis, akasha gök) ───── */
-body{background:#e9ecf1}
+body{background:#e7e2ee}
 body::before{display:none}
-.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.scene svg{width:100%;height:100%;display:block}
-.scene .mist{animation:drift 46s ease-in-out infinite alternate}
-.scene .mist2{animation:drift 62s ease-in-out infinite alternate-reverse}
-.scene .glow{animation:breathe 9s ease-in-out infinite;transform-origin:800px 560px}
-@keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
-@keyframes breathe{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.scene .mist,.scene .mist2,.scene .glow{animation:none}}
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#e7e2ee}
+.scene .bg{position:absolute;inset:-3%;background:url(img/00_vadi.webp) 43% 60%/cover no-repeat;animation:breathe 40s ease-in-out infinite alternate}
+@media (max-aspect-ratio:3/4){.scene .bg{background-image:url(img/00_vadi_m.webp);background-position:50% 60%}}
+.scene .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,242,250,.10) 0%,rgba(246,242,250,0) 45%,rgba(40,44,60,.10) 100%)}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.05) translateY(-1%)}}
+@media (prefers-reduced-motion:reduce){.scene .bg{animation:none}}
 .card{background:rgba(255,255,255,.80);border-color:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 40px rgba(40,52,70,.10)}
 .eyebrow{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .hero p,.meta{color:#4f5868}
@@ -157,68 +155,17 @@ body::before{display:none}
 </style>
 </head>
 <body>
-<div class="scene" aria-hidden="true">
-<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#bfcadf"/><stop offset=".38" stop-color="#dde2ec"/><stop offset=".62" stop-color="#f1ece6"/><stop offset=".76" stop-color="#f7eee2"/>
-    </linearGradient>
-    <radialGradient id="sun" cx="800" cy="560" r="330" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff7e8"/><stop offset=".18" stop-color="#fbe9cf" stop-opacity=".9"/><stop offset=".55" stop-color="#f3dcc6" stop-opacity=".35"/><stop offset="1" stop-color="#f3dcc6" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c2d4"/><stop offset="1" stop-color="#d9dde6"/></linearGradient>
-    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93a2b8"/><stop offset="1" stop-color="#b6c0ce"/></linearGradient>
-    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74897f"/><stop offset="1" stop-color="#8c9c92"/></linearGradient>
-    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55695f"/><stop offset="1" stop-color="#46584f"/></linearGradient>
-    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6dbe3"/><stop offset=".35" stop-color="#b3c0cd"/><stop offset="1" stop-color="#8197a8"/></linearGradient>
-    <filter id="soft" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
-    <filter id="haze" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="22"/></filter>
-  </defs>
-  <!-- Akasha: açık gök -->
-  <rect width="1600" height="1000" fill="url(#sky)"/>
-  <!-- Ateş: doğan güneşin sakin ışığı -->
-  <circle class="glow" cx="800" cy="560" r="330" fill="url(#sun)"/>
-  <circle cx="800" cy="560" r="52" fill="#fff4e2" opacity=".92"/>
-  <!-- Hava: kuşlar -->
-  <g fill="none" stroke="#6f7c90" stroke-width="2" stroke-linecap="round" opacity=".45">
-    <path d="M1060 190 q9 -8 18 0 q9 -8 18 0"/><path d="M1104 214 q7 -6 14 0 q7 -6 14 0"/><path d="M520 160 q8 -7 16 0 q8 -7 16 0"/>
-  </g>
-  <!-- Toprak: uzak ve orta dağlar -->
-  <path filter="url(#soft)" fill="url(#far)" d="M0 610 L110 548 L215 584 L350 478 L470 548 L566 506 L684 438 L796 530 L902 474 L1016 552 L1134 446 L1252 524 L1366 484 L1484 550 L1600 506 L1600 720 L0 720Z"/>
-  <ellipse class="mist2" cx="800" cy="640" rx="980" ry="40" fill="#fff" opacity=".55" filter="url(#haze)"/>
-  <path fill="url(#mid)" d="M0 668 C120 610 220 650 322 600 C424 552 522 636 640 608 C724 588 766 628 822 646 C904 606 984 568 1084 606 C1184 646 1262 590 1382 616 C1482 640 1542 626 1600 606 L1600 780 L0 780Z"/>
-  <!-- Hava: vadideki sis -->
-  <ellipse class="mist" cx="780" cy="712" rx="1000" ry="46" fill="#fff" opacity=".6" filter="url(#haze)"/>
-  <path fill="url(#hill)" d="M0 712 C140 674 262 708 382 736 C462 754 522 770 566 782 L0 782Z"/>
-  <path fill="url(#hill)" d="M1600 702 C1462 672 1332 708 1222 740 C1142 762 1082 776 1040 784 L1600 784Z"/>
-  <!-- Su: göl ve güneşin yansıması -->
-  <rect y="776" width="1600" height="224" fill="url(#lake)"/>
-  <g fill="#fff3df">
-    <ellipse cx="800" cy="790" rx="70" ry="3.5" opacity=".75"/><ellipse cx="800" cy="806" rx="54" ry="3" opacity=".6"/>
-    <ellipse cx="800" cy="824" rx="40" ry="2.6" opacity=".5"/><ellipse cx="800" cy="846" rx="30" ry="2.2" opacity=".38"/>
-    <ellipse cx="800" cy="872" rx="22" ry="2" opacity=".28"/><ellipse cx="800" cy="902" rx="14" ry="1.8" opacity=".2"/>
-  </g>
-  <g stroke="#fff" stroke-width="1.5" opacity=".28" fill="none">
-    <path d="M520 840 h120"/><path d="M980 858 h150"/><path d="M380 900 h90"/><path d="M1120 930 h110"/><path d="M640 950 h80"/>
-  </g>
-  <!-- Toprak: ön kıyılar -->
-  <path fill="url(#near)" d="M0 1000 L0 884 C170 868 330 902 470 946 C548 970 600 990 628 1000Z"/>
-  <path fill="url(#near)" d="M1600 1000 L1600 872 C1440 860 1290 896 1160 940 C1084 966 1028 988 1000 1000Z"/>
-  <g stroke="#3f5048" stroke-width="2" stroke-linecap="round" opacity=".55">
-    <path d="M120 960 l-6 -46"/><path d="M134 962 l4 -58"/><path d="M148 964 l10 -40"/><path d="M1452 952 l-8 -50"/><path d="M1468 954 l2 -62"/><path d="M1482 956 l9 -42"/>
-  </g>
-</svg>
-</div>
+<div class="scene" aria-hidden="true"><div class="bg"></div><div class="veil"></div></div>
 <div class="wrap">
 
 <!-- HERO -->
 <section id="hero" class="hero">
   <div class="eyebrow">✦ Sinan YILDIRIM · Online Yoga</div>
   <h1>Çakraların<br><em>bugün ne söylüyor?</em></h1>
-  <p>14 kısa soru, bir nefes anı, pratiğine dair bir soru ve bir niyet cümlesi. Son günlerde nasılsın, onu soruyoruz; çünkü insan değişir. Cevapların Sinan'a ulaşır, ona göre sana özel bir ders hazırlanır.</p>
+  <p>Bir an dur. Acele etmeden, son günlerde içinde neler olup bittiğine bak. Doğru ya da yanlış cevap yok; olanı fark etmen yeterli. Cevapların Sinan'a ulaşır, ona göre sana özel bir ders hazırlanır.</p>
   <div class="dots" id="hero-dots"></div>
   <button class="btn" onclick="startQuiz()">Başlayalım →</button>
-  <p class="meta">yaklaşık 3 dakika · doğru ya da yanlış cevap yok · ilk aklına gelen en doğrusu</p>
+  <p class="meta">14 küçük soru · bir nefes · bir niyet · yaklaşık 3 dakika</p>
 </section>
 
 <!-- QUIZ -->
@@ -297,16 +244,16 @@ const CH = [
 const Q = [
  // Her çakra için iki soru: biri bedende/elementte nasıl hissettiği, biri hayatta nasıl yaşadığı.
  // Sol uç (1) = içe çekilmiş, sağ uç (7) = taşkın, orta (4) = denge. İki uç da "kötü" değil; yargısız, gündelik dille.
- {c:0,s:'🦶',t:'Yürürken, otururken bedeninin ağırlığını, ayaklarının yere bastığını ne kadar hissediyorsun?',lo:'Hissetmiyorum, havada gibiyim',hi:'Çok ağır, yerimden kıpırdamak zor'},
+ {c:0,s:'⛰️',t:'Yürürken, otururken bedeninin ağırlığını, ayaklarının yere bastığını ne kadar hissediyorsun?',lo:'Hissetmiyorum, havada gibiyim',hi:'Çok ağır, yerimden kıpırdamak zor'},
  {c:0,s:'🏠',t:'Evin, düzenin, geçimin… Hayatının temeli sana nasıl geliyor?',lo:'Kaygan, güvende hissetmiyorum',hi:'Sıkı tutuyorum, hiçbir şey değişmesin istiyorum'},
  {c:1,s:'🌊',t:'Duyguların bu aralar nasıl akıyor?',lo:'Durgun, bir şey hissetmiyorum',hi:'Dalga dalga, bazen beni de alıp götürüyor'},
- {c:1,s:'🎨',t:'Keyfe, oyuna, bir şey yaratmaya kendine ne kadar yer açıyorsun?',lo:'Yer açamıyorum, kendime izin vermiyorum',hi:'Kendimi bırakıyorum, ölçüyü kaçırıyorum'},
+ {c:1,s:'🎨',t:'Neşeye, oyuna, bir şey yaratmaya hayatında ne kadar yer var?',lo:'Yer açamıyorum, kendime izin vermiyorum',hi:'Kendimi bırakıyorum, ölçüyü kaçırıyorum'},
  {c:2,s:'🔥',t:'Bir şeye karar verip başlamak için içindeki ateş nasıl?',lo:'Kıvılcım az, başlamak zor geliyor',hi:'Hep yanıyor, durmak zor geliyor'},
- {c:2,s:'🛡️',t:'Kendi isteğinle başkalarınınki karşılaştığında ne oluyor?',lo:'Geri çekiliyorum, "hayır" diyemiyorum',hi:'Benim dediğim olsun istiyorum, çabuk kızıyorum'},
- {c:3,s:'💚',t:'Sevgi verip alırken kalbin nasıl?',lo:'Kapalı, yakınlaşmak zor',hi:'Ardına kadar açık, kendimi unutuyorum'},
- {c:3,s:'🕊️',t:'Seni kıran bir şeyle aranda bu aralar ne var?',lo:'Hâlâ taşıyorum, bırakamıyorum',hi:'Hemen geçiyorum, kırıldığımı bile fark etmiyorum'},
+ {c:2,s:'🛡️',t:'Biri senden içine sinmeyen bir şey istediğinde ne yapıyorsun?',lo:'Kabul ediyorum, "hayır" diyemiyorum',hi:'Hemen karşı çıkıyorum, kolayca kızıyorum'},
+ {c:3,s:'💚',t:'Sevdiklerinle birlikteyken kalbin nasıl?',lo:'Kapalı, kendimi geri tutuyorum',hi:'Kendimi unutacak kadar açılıp veriyorum'},
+ {c:3,s:'🕊️',t:'Seni kıran bir şey olduğunda nasıl bir tutum alıyorsun?',lo:'İçimde uzun süre taşıyorum',hi:'Hemen geçiştiriyorum, kırıldığımı bile görmüyorum'},
  {c:4,s:'🗣️',t:'İçinden geçeni söyleyebiliyor musun?',lo:'Yutuyorum, boğazımda kalıyor',hi:'Hemen söylüyorum, sonra "keşke demeseydim" oluyor'},
- {c:4,s:'🫧',t:'Kendi alanınla başkalarınınki arasındaki sınır nasıl?',lo:'Başkaları alanıma kolayca giriyor',hi:'Ben başkalarının alanına taşıyorum, her işe yetişiyorum'},
+ {c:4,s:'🫧',t:'Seninle başkaları arasındaki sınırı nasıl yaşıyorsun?',lo:'Başkaları alanıma kolayca giriyor',hi:'Ben başkalarının alanına taşıyorum, her işe yetişiyorum'},
  {c:5,s:'🔮',t:'İç sesini, sezgini duyabiliyor musun?',lo:'Duyamıyorum, kafam karışık',hi:'Her şeyde bir anlam, bir işaret arıyorum'},
  {c:5,s:'🎞️',t:'Zihnin bu aralar nasıl?',lo:'Bulanık, net göremiyorum',hi:'Hiç durmuyor, film gibi akıyor'},
  {c:6,s:'🌌',t:'Hayatın büyük resmiyle, bir anlamla bağın nasıl?',lo:'Kopuk, anlamını göremiyorum',hi:'Hep yukarılardayım, gündelik hayata inmek zor'},
@@ -340,7 +287,7 @@ function render(){
     <div class="ends"><span>1 · ${q.lo}</span><span>${q.hi} · 7</span></div>
     <input type="range" id="sl" min="1" max="7" step="1" value="${v}" aria-label="${q.t}">
     <div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
-    <div class="read" id="read">${ans[cur]===null ? 'Kaydırarak ya da dokunarak seç. Ortası (4) dengede demek.' : MEAN(q,v)}</div>
+    <div class="read" id="read">${ans[cur]===null ? 'Düşünme, hisset. İlk gelen cevap en içten olanı. Ortası (4) dengede demek.' : MEAN(q,v)}</div>
   </div>`;
   const sl = $('sl');
   paint(sl, c.col);
@@ -371,7 +318,7 @@ function showBreath(){
   r.innerHTML=`<div class="card" style="margin-top:1rem">
     <span class="q-sym">🌬️</span>
     <p class="when">Şu an · isteğe bağlı</p>
-    <p class="q-text">Bir an dur. Nefes şu anda hangi burun deliğinden daha rahat akıyor?</p>
+    <p class="q-text">Gözlerini bir an kapat. Nefes şu anda hangi burun deliğinden daha rahat akıyor?</p>
     <p class="mini" style="margin-bottom:1rem">Bir parmağınla önce bir burun deliğini, sonra ötekini hafifçe kapat; hangi taraftan nefes daha kolay geçiyor? Nefes gün içinde taraf değiştirir; bu yalnızca bu anın kaydı.</p>
     <div class="opts">${Object.entries(SVARA).map(([k,v])=>`<button type="button" class="opt${svara===k?' on':''}" data-k="${k}">${v.t}<small>${v.d}</small></button>`).join('')}</div>
   </div>
@@ -398,7 +345,7 @@ function showPractice(){
     <span class="q-sym">🌿</span>
     <p class="when">Pratiğin</p>
     <p class="q-text">Ne zamandır yoga yapıyorsun?</p>
-    <p class="mini" style="margin-bottom:1rem">Ders senin yerinden başlasın diye soruyoruz. Her başlangıç güzel bir başlangıç.</p>
+    <p class="mini" style="margin-bottom:1rem">Ders tam bulunduğun yerden başlasın diye soruyoruz. Her başlangıç kutsal bir başlangıç.</p>
     <div class="opts">${Object.entries(DENEYIM).map(([k,v])=>`<button type="button" class="opt${deneyim===k?' on':''}" data-k="${k}">${v.t}<small>${v.d}</small></button>`).join('')}</div>
   </div>
   <div class="nav"><button class="btn ghost back" onclick="showBreath()">← Geri</button>
@@ -413,12 +360,12 @@ function breathBack(){ $('result').classList.add('hidden'); $('result').innerHTM
    [kök, [çakra no], güven]  güven: 's' = derslerde/defterde geçen, 'g' = tahmin (Sinan onaylar/değiştirir)
    Kök, kelimenin başıyla eşleşir. Çakra no: 1 Muladhara … 7 Sahasrara */
 const LEX = [
- ['kültür',[1],'s'],['aile',[1],'s'],['yerim',[1],'s'],['varlık',[1],'s'],['sorumluluk',[1],'s'],['vazife',[1],'s'],['kader',[1],'s'],['darma',[1],'s'],['dharma',[1],'s'],['hizmet',[1],'s'],['yağ',[1],'s'],['biriktir',[1],'s'],['sağlık',[1],'s'],['kök',[1],'s'],
+ ['kültür',[1],'s'],['korku',[1],'g'],['kaygı',[1],'g'],['aile',[1],'s'],['yerim',[1],'s'],['varlık',[1],'s'],['sorumluluk',[1],'s'],['vazife',[1],'s'],['kader',[1],'s'],['darma',[1],'s'],['dharma',[1],'s'],['hizmet',[1],'s'],['yağ',[1],'s'],['biriktir',[1],'s'],['sağlık',[1],'s'],['kök',[1],'s'],
  ['varlığ',[1],'s'],['sağlığ',[1],'s'],['sorumluluğ',[1],'s'],['kalb',[4],'s'],['göğs',[4],'s'],['karn',[3],'s'],['yaşadığ',[2],'s'],['gerçeğ',[5],'g'],['amac',[3],'g'],['güc',[3],'g'],
  ['güven',[1],'g'],['temel',[1],'g'],['sağlam',[1],'g'],['bolluk',[1],'g'],['maddi',[1],'g'],['yol',[1],'g'],
  ['ilişki',[2],'s'],['arzu',[2],'s'],['niyet',[2],'s'],['iste',[2],'s'],['yük',[2],'s'],['olay',[2],'s'],['yaşadık',[2],'s'],['deneyim',[2],'s'],['bağlantı',[2],'s'],['hafıza',[2],'s'],['hatıra',[2],'s'],['anılar',[2],'s'],['zihin',[2],'s'],['doğru',[2],'s'],['yanlış',[2],'s'],
  ['duygu',[2],'g'],['keyif',[2],'g'],['haz',[2],'g'],['yaratıc',[2],'g'],['akış',[2],'g'],['neşe',[2],'g'],['oyun',[2],'g'],['tutku',[2],'g'],
- ['kendi',[3],'s'],['ego',[3],'s'],['benlik',[3],'s'],['enerji',[3],'s'],['aktar',[3],'s'],['eylem',[3],'s'],['kurtul',[3],'s'],['disiplin',[3],'s'],['sahip',[3],'s'],['karın',[3],'s'],['eğlen',[3],'s'],
+ ['kendi',[3],'s'],['değer',[3],'g'],['ego',[3],'s'],['benlik',[3],'s'],['enerji',[3],'s'],['aktar',[3],'s'],['eylem',[3],'s'],['kurtul',[3],'s'],['disiplin',[3],'s'],['sahip',[3],'s'],['karın',[3],'s'],['eğlen',[3],'s'],
  ['irade',[3],'g'],['güç',[3],'g'],['cesaret',[3],'g'],['karar',[3],'g'],['özgüven',[3],'g'],['kontrol',[3],'g'],['başla',[3],'g'],['harekete',[3],'g'],['amaç',[3],'g'],['kullan',[3],'g'],['ilerle',[3],'g'],
  ['anlayış',[4],'s'],['anlamak',[4],'s'],['anlayabil',[4],'s'],['kalp',[4],'s'],['kapsay',[4],'s'],['göğüs',[4],'s'],['bütünsel',[4],'s'],
  ['sevgi',[4],'g'],['şefkat',[4],'g'],['affet',[4],'g'],['merhamet',[4],'g'],['nezaket',[4],'g'],['kabul',[4],'g'],['şükran',[4],'g'],['paylaş',[4],'g'],['kırgın',[4],'g'],['hakikat',[4],'s'],
@@ -432,9 +379,11 @@ const STOP=new Set(['ve','ile','bir','için','de','da','ki','bu','şu','ama','ol
 function tokenize(t){ return (t||'').toLocaleLowerCase('tr').split(/[^a-zçğıöşüâîû]+/).filter(w=>w.length>2&&!STOP.has(w)); }
 function initialAssign(text){
   const toks=tokenize(text), aile=toks.some(w=>w.startsWith('aile'));
-  return toks.map(w=>{
+  return toks.map((w,i)=>{
     // derste: "aile ilişkisi" geçiyorsa ilişki kök çakraya (1) alınır; diğer ilişkiler Svadhisthana (2)
     if(aile&&w.startsWith('ilişki')) return {w,ch:[1],cf:'s'};
+    // "kendime güvenmek" = özgüven → Manipura (3); "güven" tek başına kök (1)
+    if(w.startsWith('güven')&&i>0&&toks[i-1].startsWith('kendi')) return {w,ch:[3],cf:'g'};
     const m=LEX.find(e=>w.startsWith(e[0])); return {w,ch:m?[...m[1]]:[],cf:m?m[2]:null};
   });
 }
@@ -497,7 +446,8 @@ function planText(words,R){
   return L;
 }
 
-const EXAMPLES=['Aile kültüründe yerimi bulmak.','Teslimiyet ile sınırlarımı fark etmek.','Eğlenceli ve kapsayıcı olmak.'];
+// İnsanların en çok dönüşüm aradığı üç alan: öz-değer, ilişkiler ve sınırlar, korku ve teslimiyet
+const EXAMPLES=['Kendi değerimi hissetmek ve kendime güvenmek.','İlişkilerimde sınırlarımı sevgiyle koruyabilmek.','Korkularımı fark edip hayata teslim olabilmek.'];
 const TEACHER = false; // öğrenci kendi sonucunu görmez; rapor yalnızca sana giden linkte açılır
 let niyetText='';
 
@@ -542,8 +492,8 @@ function showNiyet(){
   const r=$('result'); r.classList.remove('hidden');
   r.innerHTML=`<div class="card" style="margin-top:1rem">
     <span class="q-sym">🌱</span>
-    <p class="q-text">Bu dönem için kendine bir niyet cümlesi yaz.</p>
-    <p class="mini" style="margin-bottom:1rem">Tek bir cümle yeter. Ne yaşamak, neyi fark etmek, nasıl olmak istiyorsun? İstersen aşağıdaki örneklerden birine dokun, sonra kendine göre değiştir.</p>
+    <p class="q-text">Kalbinden gelen bir niyet yaz.</p>
+    <p class="mini" style="margin-bottom:1rem">Tek bir cümle yeter. Neyi fark etmek, neye dönüşmek istiyorsun? Olmayanı değil, olmasını istediğini yaz. İstersen bir örneğe dokun, sonra kendi sözlerinle değiştir.</p>
     <div class="chips">${EXAMPLES.map(e=>`<button type="button" class="chip">${e}</button>`).join('')}</div>
     <textarea class="ny" id="niyet" maxlength="140" placeholder="Niyetim…"></textarea>
   </div>
@@ -591,29 +541,31 @@ const EL_ADV={
 };
 /* Element akışları: Sinan'ın "Elementler Üzerine Akışlar" (45 dk) ders planlarından özet */
 const ELFLOW={
- Toprak:{sk:'Prithvi',tema:'köklenme · güven · sabır',niyet:'Ben buradayım, güvendeyim.',akis:[
+ Toprak:{sk:'Prithvi',gun:40,tema:'köklenme · güven · sabır',niyet:'Ben buradayım, güvendeyim.',akis:[
   ['Açılış · 5 dk','Tadasana, ayak tabanlarını hisset · ayak masajı'],['Isıtma · 8 dk','Cat-Cow · Balasana (alın yerde)'],
   ['Güçlenme · 20 dk','Malasana · Uttanasana · Virabhadrasana I · Vrksasana · Prasarita Padottanasana'],
   ['Soğuma · 8 dk','Baddha Konasana · Balasana · Bacaklar duvarda'],['Kapanış · 4 dk','Savasana, her nefeste biraz daha ağırlaş']]},
- Su:{sk:'Apas',tema:'akış · kabul · duygular · esneklik',niyet:'Akıyorum, direnmeyi bırakıyorum.',akis:[
+ Su:{sk:'Apas',gun:18,tema:'akış · kabul · duygular · esneklik',niyet:'Akıyorum, direnmeyi bırakıyorum.',akis:[
   ['Açılış · 5 dk','Oturarak kalça daireleri · Yin kelebek'],['Isıtma · 8 dk','Akışkan Surya Namaskar (3 yavaş tur, duraksız)'],
   ['Güçlenme · 20 dk','Kertenkele · Kertenkele bükülme · Skandasana · Gomukhasana · Güvercin'],
   ['Soğuma · 7 dk','Sırtüstü bükülme · Ananda Balasana'],['Kapanış · 3 dk','Savasana, nehrin denize ulaşması gibi']]},
- Ateş:{sk:'Agni',tema:'güç · irade · dönüşüm',niyet:'Bu güç zaten bendeydi.',akis:[
+ Ateş:{sk:'Agni',gun:21,tema:'güç · irade · dönüşüm',niyet:'Bu güç zaten bendeydi.',akis:[
   ['Açılış · 5 dk','Sukhasana\'da Kapalabhati · oturarak bükülme'],['Isıtma · 10 dk','Surya Namaskar A (3 tur) · B (2 tur)'],
   ['Güçlenme · 20 dk','Virabhadrasana II · Utthita Parsvakonasana · Navasana · Phalakasana · Vasisthasana'],
   ['Soğuma · 7 dk','Setu Bandhasana · Supta Matsyendrasana'],['Kapanış · 3 dk','Savasana, ısının bedene yayılması']]},
- Hava:{sk:'Vayu',tema:'nefes · hafiflik · genişleme',niyet:'Açıyorum, genişliyorum.',akis:[
+ Hava:{sk:'Vayu',gun:21,tema:'nefes · hafiflik · genişleme',niyet:'Açıyorum, genişliyorum.',akis:[
   ['Açılış · 5 dk','Nadi Shodhana · oturarak yan esneme'],['Isıtma · 8 dk','Nefesle Cat-Cow · İğne deliği (omuz)'],
   ['Güçlenme · 20 dk','Vrksasana · Garudasana · Trikonasana · Viparita Virabhadrasana · Ustrasana'],
   ['Soğuma · 7 dk','Matsyasana · Supta Baddha Konasana · Viparita Karani'],['Kapanış · 3 dk','Savasana, her nefeste hafifle']]},
- Akasha:{sk:'Akasha',tema:'boşluk · sessizlik · alan',niyet:'Niyet yok; sadece sessizlik.',akis:[
+ Akasha:{sk:'Akasha',gun:100,tema:'boşluk · sessizlik · alan',niyet:'Niyet yok; sadece sessizlik.',akis:[
   ['Açılış · 7 dk','Sessiz oturuş · Trataka'],['Isıtma · 8 dk','Çok yavaş Surya Namaskar (her pozda 3-5 nefes)'],
   ['Farkındalık · 20 dk','Tadasana · Virabhadrasana III · Padmasana/Sukhasana, Chin Mudra (baş aşağı duruşlar yeni başlayanda yok; yerine Viparita Karani)'],
   ['Soğuma · 5 dk','Supta Baddha Konasana · Yoga Nidra başlangıcı'],['Kapanış · 5 dk','Uzun Savasana']]}
 };
 // Taşkın element o elementin akışıyla değil, dengeleyen elementin akışıyla yatıştırılır (EL_ADV yönlerine göre)
 const EL_BAL={Toprak:'Su',Su:'Toprak',Ateş:'Su',Hava:'Toprak',Akasha:'Toprak'};
+// Pratik süresi (Sinan): her gün, ara vermeden. Akasha 100 gün.
+function dayLine(F){ return F.gun?`${F.gun} gün, her gün, ara vermeden`:'gün sayısını sen belirle, her gün, ara vermeden'; }
 function studyMode(){ return deneyim?(DENEYIM[deneyim].el?'element':'cakra'):null; }
 function elementPlan(R){
   const act=R.rows.slice(0,5).filter(r=>r.st!=='bal').sort((a,b)=>b.abs-a.abs).slice(0,2);
@@ -681,7 +633,7 @@ function reportText(R,hits){
     L.push('','ELEMENT AKIŞI (45 dk, Elementler Üzerine Akışlar)');
     if(!EP.length) L.push('  Elementler dengede: niyet cümlesine en yakın elementin akışı ya da genel denge akışı.');
     EP.forEach((e,k)=>{ L.push(`  ${k?'İkinci':'Önerilen'}: ${e.flow} akışı (${e.F.sk}) · ${e.why}`);
-      if(!k){ e.F.akis.forEach(a=>L.push(`     ${a[0]}: ${a[1]}`)); L.push(`     Kapanış niyeti: ${e.F.niyet}`); } });
+      if(!k){ L.push(`     Pratik: ${dayLine(e.F)}`); e.F.akis.forEach(a=>L.push(`     ${a[0]}: ${a[1]}`)); L.push(`     Kapanış niyeti: ${e.F.niyet}`); } });
   }
   L.push('',studyMode()==='element'?'ÇAKRA DERS PLANI (ileride, ~6 aylık pratikten sonra)':'DERS PLANI'+(niyetText&&hits.length?' (niyet cümlesinden)':' (testin odağından)'));
   planText((niyetText&&hits.length)?initialAssign(niyetText):testWords(R),R).forEach(x=>L.push(x));
@@ -722,7 +674,7 @@ function reportHTML(R,hits){
     <p class="q-text" style="font-size:1.4rem;margin-bottom:.4rem">${mode==='element'?'🌿 Element akışı':mode==='cakra'?'🪷 Çakra çalışması':'Pratik deneyimi bilinmiyor'}</p>
     <p class="mini">${esc(modeLine())}</p></div>`;
   const elCard=mode==='cakra'?'':`<div class="card"><div class="label">Element akışı · 45 dk</div>
-    ${EP.length?EP.map((e,k)=>`<div class="trow"><div class="top"><b>${k?'İkinci':'Önerilen'}: ${e.flow} akışı <span class="mini">(${e.F.sk} · ${e.F.tema})</span></b></div><p class="mini">${e.why}</p>
+    ${EP.length?EP.map((e,k)=>`<div class="trow"><div class="top"><b>${k?'İkinci':'Önerilen'}: ${e.flow} akışı <span class="mini">(${e.F.sk} · ${e.F.tema})</span></b></div><p class="mini">${e.why}</p>${k?'':`<p class="pill" style="margin-top:.5rem">🗓️ ${dayLine(e.F)}</p>`}
       ${k?'':`<ul style="list-style:none;margin-top:.5rem">${e.F.akis.map(a=>`<li style="font-size:14px;line-height:1.6;padding:3px 0"><b>${a[0]}</b> · ${a[1]}</li>`).join('')}</ul><div class="mantra" style="font-size:1.1rem">${e.F.niyet}</div>`}</div>`).join('')
       :'<p class="mini">Elementler dengede. Niyet cümlesine en yakın elementin akışı ya da genel bir denge akışı uygun.</p>'}</div>`;
   return `<div class="teacher"><div class="tag">Hoca görünümü · öğrenci bunu görmez</div>
@@ -749,8 +701,8 @@ function finish(){
   const r=$('result');
   r.innerHTML=`${TEACHER?reportHTML(R,hits):''}
   <div class="card form-card" id="formcard" style="margin-top:1rem">
-    <h3>Cevapların hazır 🤍</h3>
-    <p>Bilgilerini bırak. Sinan cevaplarına göre sana özel bir ders hazırlayıp seninle iletişime geçsin.</p>
+    <h3>Yolun ilk adımı atıldı 🤍</h3>
+    <p>Kendine bu birkaç dakikayı ayırdığın için teşekkürler. Bilgilerini bırak; Sinan cevaplarına göre sana özel bir ders hazırlayıp seninle iletişime geçsin.</p>
     <form id="form" novalidate>
       <input type="text" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="row">
@@ -893,7 +845,7 @@ function done(v,text,ok){
   const dm=`https://ig.me/m/${CONFIG.INSTAGRAM}`, short=shortText(v);
   const card=$('formcard');
   if(ok){
-    card.innerHTML=`<div class="thanks"><span style="font-size:3rem">🤍</span><h3></h3><p>Cevapların Sinan'a ulaştı. Sana özel hazırlanan ders önerisiyle en kısa sürede iletişime geçecek.</p>
+    card.innerHTML=`<div class="thanks"><span style="font-size:3rem">🤍</span><h3></h3><p>Cevapların Sinan'a ulaştı. Şimdilik yapman gereken hiçbir şey yok; bugün kendine biraz nazik ol. Sinan sana özel dersle en kısa sürede yazacak.</p>
       <a class="btn" href="${dm}" target="_blank" rel="noopener">Instagram'dan da yaz →</a></div>`;
     card.querySelector('h3').textContent=`Teşekkürler ${v.ad}`;
   } else {
