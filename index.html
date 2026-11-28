@@ -126,6 +126,14 @@ textarea.ny:focus{outline:none;border-color:var(--text)}
 .trow .top{display:flex;justify-content:space-between;gap:10px}
 .pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:100px;border:1px solid var(--border);margin:2px 4px 2px 0}
 .mini{font-size:13px;color:var(--muted);line-height:1.6}
+.cps{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.cp{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--c);background:#fff;color:var(--c);font:500 14px var(--sans);cursor:pointer}
+.cp.on{background:var(--c);color:#fff}
+.stp{display:flex;gap:6px;align-items:center}
+.stp button{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:#fff;font:500 16px var(--sans);cursor:pointer}
+.sm{font:12px var(--sans);padding:3px 10px;border-radius:100px;border:1px solid var(--border);background:#fff;cursor:pointer}
+.warn{font-size:13px;color:#b03a2e;line-height:1.5;margin:6px 0}
+.pb{border-left:4px solid var(--c);padding:2px 0 2px 12px;margin:14px 0}
 </style>
 </head>
 <body>
@@ -199,7 +207,7 @@ const CH = [
   asLow:['Matsyasana (Balık)','Sarvangasana (Omuz duruşu, deneyimliysen)','Simhasana (Aslan)','Bhramari (arı vızıltısı) nefesi','Yüksek sesle OM / şarkı söyleme'],
   asHigh:['Viparita Karani (Bacaklar duvarda)','Nadi Shodhana (nefes dengeleme)','Balasana (Çocuk)','5 dakika sessizlik (Mauna)'],
   niyetLow:'Gerçeğimi nazikçe söylüyorum.',niyetHigh:'Önce dinliyorum.'},
- {n:'Ajna',renk:"İndigo",pr:["Rudra Bandha", "Maha Bandha", "Prana Mudra", "Chandra Bhedana", "Surya Bhedana", "Anuloma Viloma", "Simha Pranayama", "Ujjayi", "Sambhavi Mudra"],tr:'Üçüncü Göz',col:'#4B3F9E',sym:'🟣',el:'Zihin',bija:'OM',
+ {n:'Ajna',renk:"İndigo",pr:["Rudra Bandha", "Maha Bandha", "Prana Mudra", "Chandra Bhedana", "Surya Bhedana", "Anuloma Viloma", "Simha Pranayama", "Ujjayi", "Sambhavi Mudra"],tr:'Üçüncü Göz',col:'#4B3F9E',sym:'🟣',el:'Zihin',bija:'UM',
   low:'Sezgi ve netlik zayıf: kafa karışıklığı, iç sesi duyamama, hayal kurmakta zorlanma.',
   high:'Zihin fazla çalışıyor: aşırı analiz, durmayan düşünce filmi, huzursuzluk.',
   asLow:['Balasana, alın yere yaslı (alın yerde)','Prasarita Padottanasana (baş aşağı, geniş bacak)','Trataka (mum bakışı)','Nadi Shodhana (nefes dengeleme)'],
@@ -298,26 +306,94 @@ function showBreath(){
 function breathBack(){ $('result').classList.add('hidden'); $('result').innerHTML=''; $('quiz').classList.remove('hidden'); render(); }
 
 
-/* ───────── NİYET CÜMLESİ → ÇAKRA ───────── */
-// Kelime köklerini kendi derslerine göre düzenleyebilirsin. Sıra: Muladhara … Sahasrara
-const KW = [
- ['aile','kök','güven','yerim','toprak','aidiyet','sağlam','temel','bolluk','maddi'],
- ['duygu','keyif','haz','yaratıc','akış','akıyor','akmak','yaşadık','deneyim','neşe','oyun','arzu','istek','tutku','sevinç'],
- ['irade','güç','cesaret','karar','özgüven','kontrol','eğlen','hayır','başla','harekete','amaç'],
- ['sevgi','kalp','şefkat','affet','kapsay','merhamet','nezaket','kabul','şükran','kırgın','paylaş'],
- ['söyle','ifade','sesim','konuş','gerçeğ','dürüst','teslim','dinle','şarkı','anlat'],
- ['fark','sezgi','netlik','görebil','vizyon','bilgelik','anlayış','katkı','sınırlarım','hayal','kavra'],
- ['bütün','birlik','evren','boşluk','ışık','ilahi','bilinç','varlık','sonsuz','anlam','sessizlik','huzur']
+/* ───────── NİYET CÜMLESİ → ÇAKRA (Çetin Çetintaş ders notları + Sinan'ın defteri) ─────────
+   [kök, [çakra no], güven]  güven: 's' = derslerde/defterde geçen, 'g' = tahmin (Sinan onaylar/değiştirir)
+   Kök, kelimenin başıyla eşleşir. Çakra no: 1 Muladhara … 7 Sahasrara */
+const LEX = [
+ ['kültür',[1],'s'],['aile',[1],'s'],['yerim',[1],'s'],['varlık',[1],'s'],['sorumluluk',[1],'s'],['vazife',[1],'s'],['kader',[1],'s'],['darma',[1],'s'],['dharma',[1],'s'],['hizmet',[1],'s'],['yağ',[1],'s'],['biriktir',[1],'s'],['sağlık',[1],'s'],['kök',[1],'s'],
+ ['varlığ',[1],'s'],['sağlığ',[1],'s'],['sorumluluğ',[1],'s'],['kalb',[4],'s'],['göğs',[4],'s'],['karn',[3],'s'],['yaşadığ',[2],'s'],['gerçeğ',[5],'g'],['amac',[3],'g'],['güc',[3],'g'],
+ ['güven',[1],'g'],['temel',[1],'g'],['sağlam',[1],'g'],['bolluk',[1],'g'],['maddi',[1],'g'],['yol',[1],'g'],
+ ['ilişki',[2],'s'],['arzu',[2],'s'],['niyet',[2],'s'],['iste',[2],'s'],['yük',[2],'s'],['olay',[2],'s'],['yaşadık',[2],'s'],['deneyim',[2],'s'],['bağlantı',[2],'s'],['hafıza',[2],'s'],['hatıra',[2],'s'],['anılar',[2],'s'],['zihin',[2],'s'],['doğru',[2],'s'],['yanlış',[2],'s'],
+ ['duygu',[2],'g'],['keyif',[2],'g'],['haz',[2],'g'],['yaratıc',[2],'g'],['akış',[2],'g'],['neşe',[2],'g'],['oyun',[2],'g'],['tutku',[2],'g'],
+ ['kendi',[3],'s'],['ego',[3],'s'],['benlik',[3],'s'],['enerji',[3],'s'],['aktar',[3],'s'],['eylem',[3],'s'],['kurtul',[3],'s'],['disiplin',[3],'s'],['sahip',[3],'s'],['karın',[3],'s'],['eğlen',[3],'g'],
+ ['irade',[3],'g'],['güç',[3],'g'],['cesaret',[3],'g'],['karar',[3],'g'],['özgüven',[3],'g'],['kontrol',[3],'g'],['başla',[3],'g'],['harekete',[3],'g'],['amaç',[3],'g'],['kullan',[3],'g'],['ilerle',[3],'g'],
+ ['anlayış',[4],'s'],['anlamak',[4],'s'],['anlayabil',[4],'s'],['kalp',[4],'s'],['kapsay',[4],'s'],['göğüs',[4],'s'],['bütünsel',[4],'s'],
+ ['sevgi',[4],'g'],['şefkat',[4],'g'],['affet',[4],'g'],['merhamet',[4],'g'],['nezaket',[4],'g'],['kabul',[4],'g'],['şükran',[4],'g'],['paylaş',[4],'g'],['kırgın',[4],'g'],['hakikat',[4],'s'],
+ ['büyü',[5],'s'],['alan',[5],'s'],['fazla',[5],'s'],['ifade',[5],'s'],['sınır',[5],'s'],['manevi',[5],'s'],
+ ['söyle',[5],'g'],['sesim',[5],'g'],['konuş',[5],'g'],['dürüst',[5],'g'],['dinle',[5],'g'],['şarkı',[5],'g'],['anlat',[5],'g'],['gerçek',[5],'g'],['omuz',[5],'g'],
+ ['teslim',[1],'g'], // derste: yaşama/darmaya teslimiyet 1 · bütün varoluşa 4 · sonsuza 7. Bağlama göre sen seç.
+ ['fark',[6],'s'],['görebil',[6],'s'],['görmek',[6],'s'],['katkı',[6],'s'],['göz',[6],'s'],['lens',[6],'s'],['sezgi',[6],'g'],['netlik',[6],'g'],['vizyon',[6],'g'],['bilgelik',[6],'g'],['hayal',[6],'g'],
+ ['ilahi',[7],'s'],['bilinç',[7],'s'],['saç',[7],'s'],['meditasyon',[7],'g'],['birlik',[7],'g'],['evren',[7],'g'],['boşluk',[7],'g'],['sonsuz',[7],'g'],['huzur',[7],'g'],['sessizlik',[7],'g']
 ];
-function analyzeNiyet(text){
-  const tokens=(text||'').toLocaleLowerCase('tr').split(/[^a-zçğıöşüâîû]+/).filter(Boolean);
-  const hits=[];
-  KW.forEach((stems,i)=>{
-    const w=[...new Set(tokens.filter(t=>stems.some(s=>t.includes(s))))];
-    if(w.length) hits.push({i,c:CH[i],words:w});
+const STOP=new Set(['ve','ile','bir','için','de','da','ki','bu','şu','ama','olarak','gibi','ya','ise','her','daha','ben','bana','etmek','olmak','edecek','olan','olanla','edebilmek','karşı']);
+function tokenize(t){ return (t||'').toLocaleLowerCase('tr').split(/[^a-zçğıöşüâîû]+/).filter(w=>w.length>2&&!STOP.has(w)); }
+function initialAssign(text){
+  const toks=tokenize(text), aile=toks.some(w=>w.startsWith('aile'));
+  return toks.map(w=>{
+    // derste: "aile ilişkisi" geçiyorsa ilişki kök çakraya (1) alınır; diğer ilişkiler Svadhisthana (2)
+    if(aile&&w.startsWith('ilişki')) return {w,ch:[1],cf:'s'};
+    const m=LEX.find(e=>w.startsWith(e[0])); return {w,ch:m?[...m[1]]:[],cf:m?m[2]:null};
   });
-  return hits;
 }
+function analyzeNiyet(text){
+  const by={}; initialAssign(text).forEach(x=>x.ch.forEach(c=>{(by[c-1]=by[c-1]||[]).push(x.w);}));
+  return Object.keys(by).map(i=>({i:+i,c:CH[+i],words:by[i]}));
+}
+function niyetQuality(text){
+  const t=(text||'').trim(), out=[]; if(!t) return out;
+  const last=t.toLocaleLowerCase('tr').split(/[^a-zçğıöşüâîû]+/).filter(Boolean).pop()||'';
+  if(!/(mak|mek)$/.test(last)) out.push('Cümle bir eylemle (…mak/…mek) bitmiyor. Ders niyeti olumlu ve sonuca götüren bir ifade olmalı (örn. fark etmek, anlamak, kurtulmak).');
+  if(/(değil|yok|istemiyorum|yapamıyorum|olmasın|olmasa)/.test(t.toLocaleLowerCase('tr'))) out.push('Olumsuz ifade var. Dersin niyeti "düzeltmek istediğimiz hal" olarak olumlu yazılmalı.');
+  return out;
+}
+/* ───────── DERS PLANI: dakikalar, sıra, bir üst çakra ─────────
+   Kurallar (derslerden): en alttan başla · her çakra için en az 6 dk, 3'ün katları · bir üst çakrada bitir ·
+   ders toplamı yaklaşık 30-40 dk (21 dk altına düşme) · 7. çakrada en az 15 dk meditasyon · vurgulanan çakraya daha fazla süre */
+function buildPlan(words,opt){
+  opt=opt||{};
+  const cnt={}; words.forEach(x=>x.ch.forEach(c=>{cnt[c]=(cnt[c]||0)+1;}));
+  const act=Object.keys(cnt).map(Number).filter(c=>cnt[c]>0).sort((a,b)=>a-b);
+  if(!act.length) return null;
+  const mx=Math.max(...act), top=mx<7?mx+1:null;
+  const list=[...act]; if(top) list.push(top);
+  // Derste: kelime sayısı önemli değil. Vurgu yoksa niyet çakraları eşit (12 dk); vurgulanan çakra 15 dk.
+  // Tek çakra ise ders o çakraya ayrılır (~27 dk) ve bir üst çakrada 6 dk bırakılır. 1 birim = 3 dk.
+  const emph=(opt.emph&&act.includes(opt.emph))?opt.emph:null;
+  const topU=top?(top===7?5:2):0, base=act.length===1?Math.max(2,11-topU):4;
+  const units={};
+  act.forEach(c=>{ units[c]=(c===7?Math.max(5,base):base)+(c===emph&&act.length>1?1:0); });
+  if(top) units[top]=topU;
+  const rows=list.map(c=>({c,n:cnt[c]||0,role:c===top?'top':'niyet',min:(opt.min&&opt.min[c]!=null)?opt.min[c]:units[c]*3}));
+  const total=rows.reduce((a,r)=>a+r.min,0);
+  const only7=act.length===1&&act[0]===7;
+  const warn=(total<21&&!only7)?'Ders kısa (21 dk altı). Süreleri artır.':total>40?'Ders uzun (40 dk üstü). Çakra dersi 30-40 dk arası ideal.':'';
+  return {rows,emph,top,total,warn};
+}
+function testWords(R){
+  const act=R.rows.filter(r=>r.st!=='bal').sort((a,b)=>b.abs-a.abs).slice(0,2);
+  return act.map((r,k)=>({w:r.c.n,ch:[r.i+1],cf:'t'}));
+}
+function blockInfo(c,R){
+  const ch=CH[c-1], r=R.rows[c-1], hi=r.st==='high';
+  const mv=(r.st==='mix'?[...ch.asLow.slice(0,2),...ch.asHigh.slice(0,1)]:(hi?ch.asHigh:ch.asLow)).slice(0,3);
+  return {ch,r,mv,pr:ch.pr.slice(0,3)};
+}
+function planText(words,R){
+  const P=buildPlan(words,{}), L=[];
+  if(!P){ L.push('  Kelimelerden çakra çıkmadı. Planı elle kur.'); return L; }
+  L.push('  Kelime → çakra: '+words.filter(x=>x.ch.length).map(x=>`${x.w} → ${x.ch.join('+')}${x.cf==='g'?'?':''}`).join(' · '));
+  L.push('  (? = tahmini eşleşme, sen onayla/değiştir)');
+  P.rows.forEach(r=>{
+    const b=blockInfo(r.c,R), tag=r.role==='top'?'bir üst çakra, burada bırak':(r.c===P.emph?'ana vurgu':'');
+    L.push(`  ${r.c}. ${b.ch.n} · ${r.min} dk${r.c===7?' (meditasyon, en az 15)':''} · ${b.ch.bija} · ${b.ch.renk}${tag?' · '+tag:''}`);
+    if(r.role==='top') L.push(`     Mantra/pranayama ile bitir: ${b.ch.bija} mantrası; ${b.pr.join(', ')}`);
+    else L.push(`     Hareket: ${b.mv.join('; ')}`,`     Pranayama/mudra/bandha: ${b.pr.join(', ')}`);
+  });
+  L.push(`  Toplam: ${P.total} dk${P.warn?' · '+P.warn:''}`);
+  L.push('  Sıra: en alttan başla. Isınma yok, hareketleri iki tarafa tekrarla, kronometre kullan. Şavasana: konu bitsin istiyorsan yap, gün boyu devam etsin istiyorsan oturuşla bitir.');
+  return L;
+}
+
 const EXAMPLES=['Aile kültüründe yerimi bulmak.','Teslimiyet ile sınırlarımı fark etmek.','Eğlenceli ve kapsayıcı olmak.'];
 const TEACHER = false; // öğrenci kendi sonucunu görmez; rapor yalnızca sana giden linkte açılır
 let niyetText='';
@@ -454,9 +530,12 @@ function reportText(R,hits){
     if(hits.length) hits.forEach(h=>L.push(`  ${h.i+1}. ${h.c.n} · ${h.c.bija} sesi ← ${h.words.join(', ')}`));
     else L.push('  Çakra eşleşmesi bulunamadı, cümleyi elle değerlendir.');
   }
-  L.push('','Ders iskeleti: açılış niyeti + bija sesi · 2-3 hareket · 1 pranayama · mantra · meditasyon');
+  niyetNotes(niyetText).forEach(x=>L.push('  Not: '+x));
+  L.push('','DERS PLANI'+(niyetText&&hits.length?' (niyet cümlesinden)':' (testin odağından)'));
+  planText((niyetText&&hits.length)?initialAssign(niyetText):testWords(R),R).forEach(x=>L.push(x));
   return L.join('\n');
 }
+function niyetNotes(t){ return niyetQuality(t); }
 function radar(rows){
   const cx=150,cy=140,R0=95,pt=(k,v)=>{const a=-Math.PI/2+k*2*Math.PI/5;return [+(cx+Math.cos(a)*v).toFixed(1),+(cy+Math.sin(a)*v).toFixed(1)];};
   const ring=f=>`<polygon points="${[0,1,2,3,4].map(k=>pt(k,R0*f).join(',')).join(' ')}" fill="none" stroke="#d9d0c4" stroke-width="1"${f<1?' stroke-dasharray="3 3"':''}/>`;
@@ -484,10 +563,8 @@ function reportHTML(R,hits){
     <h3>Pranayama · mudra · bandha</h3><p>${c.pr.join(' · ')}</p>
     ${dreamHints(r).length?`<h3>Rüyalarda fark edilebilecek</h3><ul>${dreamHints(r).map(x=>`<li>${x}</li>`).join('')}</ul><p class="mini" style="margin-top:.3rem">Anlam değil, dikkat: imgeyi görürse anlamını öğrenci verir.</p>`:''}
     <div class="mantra">${p.niyet}</div></div>`;}).join('') || '';
-  const ny = niyetText ? `<div class="card"><div class="label">Öğrencinin niyet cümlesi</div>
-    <p class="q-text" style="font-size:1.15rem;margin-bottom:1rem">“${niyetText.replace(/</g,'&lt;')}”</p>
-    ${hits.length? hits.map(h=>`<div class="trow"><span class="pill" style="border-color:${h.c.col};color:${h.c.col}">${h.i+1}. ${h.c.n} · ${h.c.bija}</span> <span class="mini">← ${h.words.join(', ')}</span></div>`).join('')
-      : '<p class="mini">Çakra eşleşmesi bulunamadı, cümleyi elle değerlendir.</p>'}</div>` : `<div class="card"><div class="label">Niyet cümlesi</div><p class="mini">Yazmadı.</p></div>`;
+  const ny = (niyetText ? `<div class="card"><div class="label">Öğrencinin niyet cümlesi</div>
+    <p class="q-text" style="font-size:1.15rem;margin-bottom:.6rem">“${esc(niyetText)}”</p>${niyetQuality(niyetText).map(x=>`<p class="warn">${esc(x)}</p>`).join('')}</div>` : '') + '<div id="np"></div>';
   return `<div class="teacher"><div class="tag">Hoca görünümü · öğrenci bunu görmez</div>
     <div class="card" style="background:#18130e;color:#fff;border:none"><div class="label" style="color:#cbbfae">Ders odağı</div>
       <p class="q-text" style="margin-bottom:.6rem">${P.primary?P.primary.c.n+(P.secondary?' + '+P.secondary.c.n:''):'Genel denge'}</p><p style="font-size:14px;line-height:1.6;color:#e6dfd6">${P.note}</p></div>
@@ -537,6 +614,46 @@ function finish(){
 
 function again(){ cur=0; ans=Array(Q.length).fill(null); lastResult=null; niyetText=''; svara=null; $('result').classList.add('hidden'); $('result').innerHTML=''; $('quiz').classList.remove('hidden'); render(); window.scrollTo(0,0); }
 
+/* ───────── PLANLAYICI (hoca raporunda: kelime başına çakra seç, dakikaları ayarla) ───────── */
+let NP={words:[],emph:null,min:{},R:null,fromTest:false};
+function initNiyetPlan(R){
+  NP.R=R; NP.emph=null; NP.min={};
+  const w=initialAssign(niyetText);
+  NP.fromTest=!(niyetText&&w.some(x=>x.ch.length));
+  NP.words=NP.fromTest?testWords(R):w;
+  renderNP();
+}
+function npToggle(wi,c){ const a=NP.words[wi].ch,k=a.indexOf(c); if(k<0)a.push(c); else a.splice(k,1); NP.words[wi].cf='s'; NP.min={}; if(NP.emph&&!NP.words.some(x=>x.ch.includes(NP.emph))) NP.emph=null; NP.fromTest=false; renderNP(); }
+function npEmph(c){ NP.emph=c; NP.min={}; renderNP(); }
+function npStep(c,d){ const P=buildPlan(NP.words,{emph:NP.emph,min:NP.min}); const r=P.rows.find(x=>x.c===c); NP.min[c]=Math.max(c===7?15:6,r.min+d); renderNP(); }
+function renderNP(){
+  const el=document.getElementById('np'); if(!el) return;
+  const R=NP.R, P=buildPlan(NP.words,{emph:NP.emph,min:NP.min});
+  let h='';
+  if(!NP.fromTest) h+=`<div class="card"><div class="label">Kelime kelime çakra</div>
+    <p class="mini" style="margin-bottom:.4rem">Her kelimenin çakrasını sen belirle (1 Muladhara … 7 Sahasrara). Dolu daire = seçili. Soru işareti = tahmini eşleşme.</p>
+    ${NP.words.map((x,wi)=>`<div class="trow"><div class="top"><b>${esc(x.w)}</b><span class="mini">${x.cf==='g'?'tahmini':x.ch.length?'':'eşleşmedi'}</span></div>
+    <div class="cps">${CH.map((c,ci)=>`<button class="cp${x.ch.includes(ci+1)?' on':''}" style="--c:${c.col}" onclick="npToggle(${wi},${ci+1})">${ci+1}</button>`).join('')}</div></div>`).join('')}</div>`;
+  if(!P){ el.innerHTML=h+'<div class="card"><p class="mini">Hiçbir çakra seçilmedi.</p></div>'; return; }
+  h+=`<div class="card"><div class="label">Ders planı${NP.fromTest?' (testin odağından, niyet yok)':''}</div>
+    <p class="q-text" style="font-size:1.5rem;margin-bottom:.3rem">${P.total} dk</p>${P.warn?`<p class="warn">${P.warn}</p>`:''}
+    <p class="mini">En alttan başla, bir üst çakrada bırak. Her çakra en az 6 dk (3'ün katları). ${P.emph?'':'Vurgu seçilmedi: niyet çakraları eşit süre. Cümledeki anahtar kelimenin çakrasına "Vurgu yap" de.'}</p>`;
+  P.rows.forEach(r=>{
+    const b=blockInfo(r.c,R), top=r.role==='top', c=b.ch;
+    h+=`<div class="pb" style="--c:${c.col}"><div class="top"><b style="color:${c.col}">${c.sym} ${r.c}. ${c.n} · ${c.tr}</b>
+      <span class="stp"><button onclick="npStep(${r.c},-3)">−</button><b>${r.min} dk</b><button onclick="npStep(${r.c},3)">+</button></span></div>
+      <p class="mini">${c.bija} · ${c.renk}${NP.R.rows[r.c-1].st!=='bal'?' · testte: '+stTxt[NP.R.rows[r.c-1].st].toLowerCase():''}</p>`;
+    if(top) h+=`<p class="mini"><b>Bir üst çakra, burada bırak.</b> ${c.bija} mantrası ile ${b.pr.join(', ')} ile bitir.${r.c===7?' 7. çakrada en az 15 dk meditasyon.':''}</p>`;
+    else{
+      h+=`<p style="font-size:14px;line-height:1.6"><b>Hareket:</b> ${b.mv.join(' · ')}</p><p style="font-size:14px;line-height:1.6"><b>Pranayama / mudra / bandha:</b> ${b.pr.join(' · ')}</p>`;
+      h+=r.c===P.emph?`<p class="mini">★ ana vurgu</p>`:`<button class="sm" onclick="npEmph(${r.c})">Vurgu yap</button>`;
+    }
+    h+='</div>';
+  });
+  h+=`<p class="mini" style="margin-top:1rem">Isınma yok: hareketleri iki tarafa tekrarlayarak ısınılır. Kronometre kullan. Şavasana: konu burada bitsin istiyorsan yap, konu gün boyu devam etsin istiyorsan oturuşla bitir. Hareketleri Çakralar kitabında kelimeyle eşleştirerek seç.</p></div>`;
+  el.innerHTML=h;
+}
+
 /* ───────── SONUÇ LİNKİ (yalnızca Sinan'a gider) ───────── */
 const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -550,7 +667,7 @@ function openReport(){
     ans=d.a.split('').map(Number); niyetText=String(d.n||'').slice(0,140); svara=Object.prototype.hasOwnProperty.call(SVARA,d.s)?d.s:null;
     const R=compute(), hits=analyzeNiyet(niyetText), p=d.p||[];
     w.innerHTML=`<div class="card" style="margin-top:1rem"><div class="label">Test sahibi</div><p class="q-text" style="font-size:1.4rem;margin:0 0 .3rem">${esc(p[0]||'')} ${esc(p[1]||'')}</p><p class="mini">${esc(p[2]||'')}</p></div>`+reportHTML(R,hits);
-    window.scrollTo(0,0);
+    initNiyetPlan(R); window.scrollTo(0,0);
   };
   if(!CONFIG.HOCA_PIN){ show(); return; }
   w.innerHTML=`<div class="card" style="margin-top:3rem;text-align:center"><div class="label">Hoca görünümü</div>
