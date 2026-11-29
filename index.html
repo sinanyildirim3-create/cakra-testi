@@ -220,19 +220,19 @@ const CH = [
   asLow:['Ustrasana (Deve)','Bhujangasana (Kobra)','Anjaneyasana (Alçak hamle, geri bükülüm)','Setu Bandhasana (Köprü)','Matsyasana (Balık)'],
   asHigh:['Garudasana (Kartal) · kendine sarılma','Vrksasana (Ağaç)','Sukhasana, ellerin kendi kalbinde','Balasana (Çocuk)'],
   niyetLow:'Açıyorum, genişliyorum.',niyetHigh:'Önce kendi kalbime de yer açıyorum.'},
- {n:'Vishuddha',renk:"Mavi",pr:["Kali Mudra", "Prana Mudra", "Anuloma Viloma", "Kechari Mudra", "Nadi Pranayama + mantra", "Chandra Bhedana", "Surya Bhedana", "Ujjayi", "Jalandhara Bandha", "Simha Pranayama"],tr:'Boğaz',col:'#2980B9',sym:'🔵',el:'Akasha',bija:'HAM',
+ {n:'Vishuddha',renk:"Mavi",pr:["Kali Mudra", "Prana Mudra", "Anuloma Viloma", "Kechari Mudra", "Nadi Pranayama + mantra", "Chandra Bhedana", "Surya Bhedana", "Ujjayi", "Jalandhara Bandha", "Simha Pranayama"],tr:'Boğaz',col:'#2980B9',sym:'🔵',el:'',bija:'HAM',
   low:'Söylemek istediğini yutma, ses ve ifade tıkanıklığı, boğazda düğüm.',
   high:'Fazla ifade: filtresiz konuşma, susamama, dinlemekte zorlanma.',
   asLow:['Matsyasana (Balık)','Sarvangasana (Omuz duruşu, deneyimliysen)','Simhasana (Aslan)','Bhramari (arı vızıltısı) nefesi','Yüksek sesle OM / şarkı söyleme'],
   asHigh:['Viparita Karani (Bacaklar duvarda)','Nadi Shodhana (nefes dengeleme)','Balasana (Çocuk)','5 dakika sessizlik (Mauna)'],
   niyetLow:'Gerçeğimi nazikçe söylüyorum.',niyetHigh:'Önce dinliyorum.'},
- {n:'Ajna',renk:"İndigo",pr:["Rudra Bandha", "Maha Bandha", "Prana Mudra", "Chandra Bhedana", "Surya Bhedana", "Anuloma Viloma", "Simha Pranayama", "Ujjayi", "Sambhavi Mudra"],tr:'Üçüncü Göz',col:'#4B3F9E',sym:'🟣',el:'Zihin',bija:'OM',
+ {n:'Ajna',renk:"İndigo",pr:["Rudra Bandha", "Maha Bandha", "Prana Mudra", "Chandra Bhedana", "Surya Bhedana", "Anuloma Viloma", "Simha Pranayama", "Ujjayi", "Sambhavi Mudra"],tr:'Üçüncü Göz',col:'#4B3F9E',sym:'🟣',el:'',bija:'OM',
   low:'Sezgi ve netlik zayıf: kafa karışıklığı, iç sesi duyamama, hayal kurmakta zorlanma.',
   high:'Zihin fazla çalışıyor: aşırı analiz, durmayan düşünce filmi, huzursuzluk.',
   asLow:['Balasana, alın yere yaslı (alın yerde)','Prasarita Padottanasana (baş aşağı, geniş bacak)','Trataka (mum bakışı)','Nadi Shodhana (nefes dengeleme)'],
   asHigh:['Malasana (Çömelme)','Tadasana (Dağ)','Vrksasana (Ağaç)','Beden taraması · dikkati ayaklara indir'],
   niyetLow:'İç sesime kulak veriyorum.',niyetHigh:'Zihnim dinleniyor, bedenime dönüyorum.'},
- {n:'Sahasrara',renk:"Mor",pr:["Meditasyon (sessiz oturuş, en az 15 dk)"],tr:'Taç',col:'#8E44AD',sym:'🟪',el:'Saf bilinç',bija:'Sessizlik',
+ {n:'Sahasrara',renk:"Mor",pr:["Meditasyon (sessiz oturuş, en az 15 dk)"],tr:'Taç',col:'#8E44AD',sym:'🟪',el:'',bija:'Sessizlik',
   // Ṣaṭ-Cakra-Nirūpaṇa (Purnananda, Woodroffe çevirisi): bin yapraklı lotus, kendine ait bija sesi yok, sesin ötesi. Renk Sinan'ın tercihiyle mor.
   low:'Anlam ve bağlantı hissi uzak: kopukluk, huzursuz zihin, sessizlikte kalamama.',
   high:'Gerçeklikten kopuş: hep başka yerde olma, bedeni unutma, yere basamama.',
@@ -356,10 +356,28 @@ function showPractice(){
 function breathBack(){ $('result').classList.add('hidden'); $('result').innerHTML=''; $('quiz').classList.remove('hidden'); render(); }
 
 
+/* ───────── AKIŞ HAZIRLAMA REHBERİ (AKIS_HAZIRLAMA_REHBERI.md · Sinan'ın notları) ─────────
+   Her çakra: olumlama ve tutmalarda sorulacak soru. Dersin omurgası, sıralama ve güvenlik notları planın altında. */
+const KART=[
+ {ol:'Güvendeyim',soru:'Beni ne taşıyor?'},
+ {ol:'Yaratıcıyım',soru:'Kendime neyi yaratma izni veriyorum?'},
+ {ol:'Güçlüyüm',soru:'Gücümü nerede kullanıyorum?'},
+ {ol:'Seviliyorum',soru:'Neyi sevgiyle bırakabilirim?'},
+ {ol:'Kendimi ifade ediyorum',soru:'Ne söylemek istiyorum?'},
+ {ol:'Bağlıyım',soru:'Şu an neyi görüyorum?'},
+ {ol:'İlahiyim',soru:'(sessizlik)'}
+];
+const DERS_OMURGA={
+ acilis:'Oturuş, çevredeki sesler, beden-zihin taraması → 4 derin nefes → avuçlar birleşik niyet → 3 OM (verişte) → Om Śrīṁ Gurubhyo Namaḥ ×3 → avuçları ovuştur, gözlere dokun',
+ kapanis:'Reiki aktarımı (başta duyurulur) → 1 Om, 3 Shanti → isteğe bağlı Lokāḥ samastāḥ sukhino bhavantu → gözlere dokunuş',
+ sira:'Kökten taca, blok blok; her blokta o çakranın sorusunu sor. Açılan, yükselen hareket alışta; eğilen, kapanan verişte. Tutma: akışta 5–10 nefes. Önce güç, sonra esneme ve yayma. Karşı pozlar: geriye eğilme → çocuk; ters → köprü, dizler göğse. Sayılı tekrar, son turda pozda kal.',
+ guvenlik:'Migren: hümleme ve nefes tutma yok · Yüksek tansiyon, kalp: Surya Bhedana, ters pozlar, yoğun sallama dikkatle · Bel: Dhanurasana ve geriye eğilme sınırlı · Boyun: Halasana yok · Hamilelik: yüzüstü, ters ve derin burgu yok. Pratik tıbbi tedavinin yerini tutmaz.'
+};
+
 /* ───────── KİTAP: YogaKioo 280 saat (Çetin Çetintaş), Bölüm II–IV özeti · YALNIZCA SİNAN · YAYINLANMAZ ─────────
    7'li sistem. as = kitabın çakraya özgü asanaları (Bölüm IV, "kesin"); pr = pratik; med = çakra meditasyonu imgesi;
    fazla / az = slider yönüne göre "olası tema" (enerji yorumu, tıbbi değerlendirme değil). */
-let KITAP=null;const KITAP_ENC={s:"KofuK7HvpoiuAuGPxwaHhA==",i:"BY1qyLtkBx06hQGg",n:600000,c:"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"};
+let KITAP=null;const KITAP_ENC={s:"sePnDa8jrBHu/MmS7HL7VA==",i:"8dND7Z9QpbWzsukG",n:600000,c:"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"};
 // Slider yönüne göre olası tema (4 = denge; üstü fazla çalışma, altı az çalışma)
 function themeLine(r){
   const K=KITAP&&KITAP[r.i]; if(!K) return '';
@@ -470,10 +488,12 @@ function planText(words,R){
       if(b.K&&b.kas.length) L.push(`     Pratik (kitap): ${b.K.pr}`);
       L.push(`     Pranayama/mudra/bandha: ${b.pr.join(', ')}`);
     }
+    L.push(`     Olumlama: ${KART[r.c-1].ol} · Tutma sorusu: ${KART[r.c-1].soru}`);
     if(b.K) L.push(`     Meditasyon: ${b.K.med} · ${b.K.ses}`);
     if(b.K&&b.r.st!=='bal') L.push(`     ${b.tema}`);
   });
   L.push(`  Toplam: ${P.total} dk${P.warn?' · '+P.warn:''}`);
+  L.push(`  Açılış: ${DERS_OMURGA.acilis}`,`  Kapanış: ${DERS_OMURGA.kapanis}`,`  Sıralama: ${DERS_OMURGA.sira}`,`  Güvenlik: ${DERS_OMURGA.guvenlik}`);
   L.push('  Sıra: en alttan başla. Isınma yok, hareketleri iki tarafa tekrarla, kronometre kullan. Şavasana: konu bitsin istiyorsan yap, gün boyu devam etsin istiyorsan oturuşla bitir.');
   return L;
 }
@@ -596,11 +616,16 @@ const ELFLOW={
   ['Akasha · 6 dk','Sessiz oturuş, Chin Mudra'],['Kapanış · 3 dk','Savasana']]}
 };
 // Taşkın element o elementin akışıyla değil, dengeleyen elementin akışıyla yatıştırılır (EL_ADV yönlerine göre)
+// Karar (Sinan, 30 Kasım): element sonucu yalnızca Toprak, Su, Ateş, Hava (çakra 1-4). Çakra 5-7 için element etiketi gösterilmez.
+// Dört element de dengedeyse Akasha akışı (100 gün, bütün elementler sırayla) önerilir.
+const EL_IDX=[0,1,2,3];
+const elRowsOf=R=>EL_IDX.map(i=>R.rows[i]);
 const EL_BAL={Toprak:'Su',Su:'Toprak',Ateş:'Su',Hava:'Toprak',Akasha:'Toprak'};
 function dayLine(F){ return F.tum?`${F.gun} gün, her gün bütün elementler sırayla, kesintisiz`:`${F.gun} gün, her gün, ara vermeden`; }
 function studyMode(){ return deneyim?(DENEYIM[deneyim].el?'element':'cakra'):null; }
 function elementPlan(R){
-  const act=R.rows.slice(0,5).filter(r=>r.st!=='bal').sort((a,b)=>b.abs-a.abs).slice(0,2);
+  const act=elRowsOf(R).filter(r=>r.st!=='bal').sort((a,b)=>b.abs-a.abs).slice(0,2);
+  if(!act.length) return [{r:null,el:'Akasha',flow:'Akasha',why:'Dört element dengede: bütün elementleri sırayla çalışan Akasha akışı.',F:ELFLOW.Akasha}];
   return act.map(r=>{
     const el=r.c.el, flow=r.st==='high'?EL_BAL[el]:el;
     const why=r.st==='high'?`${el} taşkın: ${EL_ADV[el].high}. Bu yüzden ${flow} akışı.`
@@ -616,7 +641,7 @@ function modeLine(){
 }
 function elAdvice(r){ const a=EL_ADV[r.c.el]; return r.st==='high'?a.high:r.st==='low'?a.low:r.st==='mix'?a.low+' / '+a.high:''; }
 function elementSentence(R){
-  const g=s=>R.rows.slice(0,5).filter(r=>r.st===s).map(r=>r.c.el).join(', ');
+  const g=s=>elRowsOf(R).filter(r=>r.st===s).map(r=>r.c.el).join(', ');
   const p=[['Eksik','low'],['Fazla','high'],['Karışık','mix']].map(([t,s])=>g(s)&&`${t}: ${g(s)}`).filter(Boolean);
   return p.length ? p.join(' · ')+(g('bal')?` · Dengede: ${g('bal')}`:'') : 'Elementler dengeye yakın.';
 }
@@ -641,14 +666,13 @@ function reportText(R,hits){
   L.push(`ÇALIŞMA TÜRÜ: ${studyMode()==='element'?'ELEMENT AKIŞI':studyMode()==='cakra'?'ÇAKRA ÇALIŞMASI':'? (sor)'}`,`  ${modeLine()}`,'');
   L.push(`Denge skoru: ${R.balance}/100`,'','ÇAKRA DURUMU (4 = denge, − içe çekilmiş, + taşkın, karışık = hem eksik hem taşkın)');
   R.rows.forEach(r=>L.push(`  ${r.i+1}. ${r.c.n} (${r.c.tr}): ${r.dev>0?'+':''}${r.dev} · ${stTxt[r.st]}`+(r.st!=='bal'?`\n       ${themeLine(r)}`:'')));
-  L.push('','ELEMENT DAĞILIMI (çakra 1-5 = Toprak, Su, Ateş, Hava, Akasha)');
+  L.push('','ELEMENT DAĞILIMI (1 Toprak, 2 Su, 3 Ateş, 4 Hava)');
   L.push('  '+elementSentence(R));
-  R.rows.slice(0,5).filter(r=>r.st!=='bal').forEach(r=>L.push(`  ${r.c.el}: ${elAdvice(r)}`));
-  L.push(`  Zihin (Ajna): ${stTxt[R.rows[5].st]} · Bilinç (Sahasrara): ${stTxt[R.rows[6].st]}`);
+  elRowsOf(R).filter(r=>r.st!=='bal').forEach(r=>L.push(`  ${r.c.el}: ${elAdvice(r)}`));
   L.push('','DERS ODAĞI: '+(P.primary?`${P.primary.c.n}${P.secondary?' + '+P.secondary.c.n:''}`:'genel denge')+' · '+P.note);
   [P.primary,P.secondary].filter(Boolean).forEach((r,k)=>{
     const p=plan(r), c=r.c;
-    L.push('',`${k?'İKİNCİ':'ÖNCELİKLİ'}: ${c.n} (${c.tr}) · ${c.el} · ${stTxt[r.st]}`);
+    L.push('',`${k?'İKİNCİ':'ÖNCELİKLİ'}: ${c.n} (${c.tr}) · ${c.el?c.el+' · ':''}${stTxt[r.st]}`);
     L.push(`  Ne var: ${p.why}`,`  Ne yapılmalı: ${p.how}`);
     L.push(`  Bija: ${c.bija} · Renk: ${c.renk}`,`  Asanalar: ${p.asana.join('; ')}`,`  Pranayama / mudra / bandha: ${c.pr.join(', ')}`,`  Önerilen niyet: ${p.niyet}`);
     const dh=dreamHints(r); if(dh.length) L.push(`  Rüyalarda fark edilebilecek: ${dh.join('; ')}`);
@@ -673,11 +697,13 @@ function reportText(R,hits){
 }
 function niyetNotes(t){ return niyetQuality(t); }
 function radar(rows){
-  const cx=150,cy=140,R0=95,pt=(k,v)=>{const a=-Math.PI/2+k*2*Math.PI/5;return [+(cx+Math.cos(a)*v).toFixed(1),+(cy+Math.sin(a)*v).toFixed(1)];};
-  const ring=f=>`<polygon points="${[0,1,2,3,4].map(k=>pt(k,R0*f).join(',')).join(' ')}" fill="none" stroke="#d9d0c4" stroke-width="1"${f<1?' stroke-dasharray="3 3"':''}/>`;
-  const axes=[0,1,2,3,4].map(k=>{const p=pt(k,R0);return `<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="#e6dfd6"/>`;}).join('');
-  const vals=rows.slice(0,5).map((r,k)=>pt(k,Math.min(1,r.abs/3)*R0));
-  const dots=rows.slice(0,5).map((r,k)=>{const p=vals[k],l=pt(k,R0+26),sg=r.st==='mix'?'±':r.st==='high'?'+':r.st==='low'?'−':'';
+  const N=EL_IDX.length, K=[...Array(N).keys()];
+  const cx=150,cy=140,R0=95,pt=(k,v)=>{const a=-Math.PI/2+k*2*Math.PI/N;return [+(cx+Math.cos(a)*v).toFixed(1),+(cy+Math.sin(a)*v).toFixed(1)];};
+  const ring=f=>`<polygon points="${K.map(k=>pt(k,R0*f).join(',')).join(' ')}" fill="none" stroke="#d9d0c4" stroke-width="1"${f<1?' stroke-dasharray="3 3"':''}/>`;
+  const axes=K.map(k=>{const p=pt(k,R0);return `<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="#e6dfd6"/>`;}).join('');
+  const er=EL_IDX.map(i=>rows[i]);
+  const vals=er.map((r,k)=>pt(k,Math.min(1,r.abs/3)*R0));
+  const dots=er.map((r,k)=>{const p=vals[k],l=pt(k,R0+26),sg=r.st==='mix'?'±':r.st==='high'?'+':r.st==='low'?'−':'';
     return `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${r.c.col}"/><text x="${l[0]}" y="${l[1]}" text-anchor="middle" font-size="12" font-family="Outfit,sans-serif" fill="#18130e">${r.c.el} ${sg}</text>`;}).join('');
   return `<svg viewBox="0 0 300 290" style="width:100%;max-width:320px" role="img" aria-label="Element dağılımı">${ring(1/3)}${ring(2/3)}${ring(1)}${axes}<polygon points="${vals.map(p=>p.join(',')).join(' ')}" fill="#8E44AD" fill-opacity=".15" stroke="#8E44AD" stroke-width="2"/>${dots}</svg>`;
 }
@@ -686,15 +712,15 @@ function reportHTML(R,hits){
   const rowsH=R.rows.map(r=>{
     const w=Math.min(50,Math.abs(r.dev)/3*50), left=r.dev<0?50-w:50;
     const bar=r.st==='mix'?`<b style="left:15%;width:70%;background:${r.c.col};opacity:.35"></b>`:`<b style="left:${left}%;width:${w}%;background:${r.c.col}"></b>`;
-    return `<div class="trow"><div class="top"><span><b>${r.i+1}. ${r.c.n}</b> <span class="mini">${r.c.tr} · ${r.c.el}</span></span><span style="color:${r.c.col};font-weight:500">${stTxt[r.st]}${r.st==='mix'?'':' · '+(r.dev>0?'+':'')+r.dev}</span></div>
+    return `<div class="trow"><div class="top"><span><b>${r.i+1}. ${r.c.n}</b> <span class="mini">${r.c.tr}${r.c.el?' · '+r.c.el:''}</span></span><span style="color:${r.c.col};font-weight:500">${stTxt[r.st]}${r.st==='mix'?'':' · '+(r.dev>0?'+':'')+r.dev}</span></div>
     <div class="bar">${bar}<i></i></div></div>`;}).join('');
-  const elRows=R.rows.slice(0,5).filter(r=>r.st!=='bal').map(r=>`<div class="trow"><span class="pill" style="border-color:${r.c.col};color:${r.c.col}">${r.c.el} · ${stTxt[r.st]}</span> <span class="mini">${elAdvice(r)}</span></div>`).join('');
+  const elRows=elRowsOf(R).filter(r=>r.st!=='bal').map(r=>`<div class="trow"><span class="pill" style="border-color:${r.c.col};color:${r.c.col}">${r.c.el} · ${stTxt[r.st]}</span> <span class="mini">${elAdvice(r)}</span></div>`).join('');
   const detail=[P.primary,P.secondary].filter(Boolean).map((r,k)=>{const p=plan(r),c=r.c;return `<div class="card focus" style="background:${c.col}0d;border-color:${c.col}44;color:${c.col}">
     <div class="label">${k?'İkinci odak':'Öncelikli odak'}</div>
     <h3 style="margin-top:0">${c.sym} ${c.n} · ${c.tr} · ${stTxt[r.st]}</h3>
     <p>${p.why}</p>
     <h3>Ne yapılmalı</h3><p>${p.how}</p>
-    <h3>Ses ve renk</h3><p><b>${c.bija}</b> · ${c.renk} · element: ${c.el}</p>
+    <h3>Ses ve renk</h3><p><b>${c.bija}</b> · ${c.renk}${c.el?' · element: '+c.el:''}</p>
     <h3>Asanalar</h3><ul>${p.asana.map(a=>`<li>${a}</li>`).join('')}</ul>
     <h3>Pranayama · mudra · bandha</h3><p>${c.pr.join(' · ')}</p>
     ${dreamHints(r).length?`<h3>Rüyalarda fark edilebilecek</h3><ul>${dreamHints(r).map(x=>`<li>${x}</li>`).join('')}</ul><p class="mini" style="margin-top:.3rem">Anlam değil, dikkat: imgeyi görürse anlamını öğrenci verir.</p>`:''}
@@ -716,8 +742,7 @@ function reportHTML(R,hits){
     ${elCard}
     <div class="card score"><b>${R.balance}</b><small>denge skoru / 100</small></div>
     <div class="card" style="text-align:center"><div class="label" style="text-align:left">Element dağılımı (merkeze yakın = dengeli)</div>${radar(R.rows)}
-      <p class="mini" style="margin:.4rem 0 .8rem">${elementSentence(R)}</p><div style="text-align:left">${elRows}</div>
-      <p class="mini" style="text-align:left;margin-top:.6rem">Zihin (Ajna): ${stTxt[R.rows[5].st]} · Bilinç (Sahasrara): ${stTxt[R.rows[6].st]}</p></div>
+      <p class="mini" style="margin:.4rem 0 .8rem">${elementSentence(R)}</p><div style="text-align:left">${elRows}</div></div>
     <div class="card" style="text-align:center"><div class="label" style="text-align:left">Çakra haritası</div>${map(R.rows)}</div>
     <div class="card"><div class="label">Nefes yoklaması (o an)</div><p class="mini">${svaraLine()}</p></div>
     <div class="card"><div class="label">Çakra çakra sapma (ortadaki çizgi = denge)</div>${rowsH}</div>
@@ -797,11 +822,16 @@ function renderNP(){
       h+=`<p style="font-size:14px;line-height:1.6"><b>Asana${b.K?' (kitap)':''}:</b> ${b.kas.length?b.kas.join(' · '):(b.K?b.K.pr:'')}</p>${b.K&&b.kas.length?`<p class="mini">${b.K.pr}</p>`:''}<p style="font-size:14px;line-height:1.6"><b>Pranayama / mudra / bandha:</b> ${b.pr.join(' · ')}</p>`;
       h+=r.c===P.emph?`<p class="mini">★ ana vurgu</p>`:`<button class="sm" onclick="npEmph(${r.c})">Vurgu yap</button>`;
     }
+    h+=`<p style="font-size:14px;line-height:1.6;margin-top:.4rem"><b>Olumlama:</b> ${KART[r.c-1].ol} · <b>Tutma sorusu:</b> <i>${KART[r.c-1].soru}</i></p>`;
     if(b.K) h+=`<p style="font-size:14px;line-height:1.6;margin-top:.4rem"><b>Meditasyon:</b> ${b.K.med} · <i>${b.K.ses}</i></p>`;
     if(b.K&&b.r.st!=='bal') h+=`<p class="mini">${b.tema}</p>`;
     h+='</div>';
   });
-  h+=`<p class="mini" style="margin-top:1rem">Isınma yok: hareketleri iki tarafa tekrarlayarak ısınılır. Kronometre kullan. Şavasana: konu burada bitsin istiyorsan yap, konu gün boyu devam etsin istiyorsan oturuşla bitir. Asanaları kitaptaki ifadesiyle niyet kelimesini eşleştirerek seç.</p></div>`;
+  h+=`<p class="mini" style="margin-top:1rem">Isınma yok: hareketleri iki tarafa tekrarlayarak ısınılır. Kronometre kullan. Şavasana: konu burada bitsin istiyorsan yap, konu gün boyu devam etsin istiyorsan oturuşla bitir. Asanaları kitaptaki ifadesiyle niyet kelimesini eşleştirerek seç.</p>
+    <div class="trow" style="margin-top:.6rem"><b>Açılış</b><p class="mini">${DERS_OMURGA.acilis}</p></div>
+    <div class="trow"><b>Kapanış</b><p class="mini">${DERS_OMURGA.kapanis}</p></div>
+    <div class="trow"><b>Sıralama</b><p class="mini">${DERS_OMURGA.sira}</p></div>
+    <div class="trow"><b>Güvenlik</b><p class="mini">${DERS_OMURGA.guvenlik}</p></div></div>`;
   el.innerHTML=h;
 }
 
