@@ -190,7 +190,7 @@ const CONFIG = {
   WEB3FORMS_KEY: "",   // web3forms.com'dan e-posta ile alınan anahtar → sonuçlar e-postana düşer
   NTFY_TOPIC: "sinan-cakra-2f5d40",      // ntfy uygulamasında seçtiğin tahmin edilmesi zor bir ad → telefona bildirim düşer
   INSTAGRAM: "sinan.yildirimmm",
-  HOCA_PIN: "om108",   // sonuç linkini açarken sorulan şifre. İstediğin gibi değiştir ("" yaparsan sorulmaz)
+  HOCA_PIN: "",   // sonuç linkini açarken sorulan şifre. İstediğin gibi değiştir ("" yaparsan sorulmaz)
   WHATSAPP: "905451399998"         // örn: "905321234567" (başında + ve boşluk olmadan). Boşsa WhatsApp düğmesi çıkmaz
 };
 
@@ -356,25 +356,48 @@ function showPractice(){
 function breathBack(){ $('result').classList.add('hidden'); $('result').innerHTML=''; $('quiz').classList.remove('hidden'); render(); }
 
 
-/* ───────── NİYET CÜMLESİ → ÇAKRA (Çetin Çetintaş ders notları + Sinan'ın defteri) ─────────
-   [kök, [çakra no], güven]  güven: 's' = derslerde/defterde geçen, 'g' = tahmin (Sinan onaylar/değiştirir)
-   Kök, kelimenin başıyla eşleşir. Çakra no: 1 Muladhara … 7 Sahasrara */
+/* ───────── KİTAP: YogaKioo 280 saat (Çetin Çetintaş), Bölüm II–IV özeti · YALNIZCA SİNAN · YAYINLANMAZ ─────────
+   7'li sistem. as = kitabın çakraya özgü asanaları (Bölüm IV, "kesin"); pr = pratik; med = çakra meditasyonu imgesi;
+   fazla / az = slider yönüne göre "olası tema" (enerji yorumu, tıbbi değerlendirme değil). */
+let KITAP=null;const KITAP_ENC={s:"KofuK7HvpoiuAuGPxwaHhA==",i:"BY1qyLtkBx06hQGg",n:600000,c:"3JyqPPg1j4V+XojQgs3RWpC+ljyyqEZVZoO87i1yKdugxyK7PbC8vzUgoID02rkjj4Jo+NXzC9+UBOMr3NTlGD2cq+rLzSikUzHCIIv/xKojtSmtZmTBX9j8PPZwzzNHYVxN2zY+MLCXy908Gj+OvxwEWzVhzW/nX8GtqLmu7uSY6SwMmoOXXGf/7FEftyDebRCNBH8yjo91oTbvbSjzQtdWBTpTMa/njAqkXopmmW3mDzjvG0vLqRgXj7EyvhbTBQH5ICXucD5GINor8yfYKsSmTftbOFcz+NiyB9TZgudp+LL4lhcUHU2Huy7+wI0dfSEPHrybmmUrakl0l/kMATZGYFnjTcQ0JZwCT/VxUG88w62YzcG991Wl4gvfEUssyntE42sSlEHCDcUZxgvw5c5a1bJIe7ZKUNJFEE2WTOhiR9smqmWxQcc/hLG1w+cml8UjyWm0Zg5gjYSfgxixwEHVWzRhZNh8LCrh7tWoM+0jQcdfFzxyDDx4uywaS/2cRy+ucz1PEo1Y6y4aREDF1WY2khnYzjC+6ynwHXD8Bpqk8koFE3X2ugBdweAfDyF67ekUov+Ioc7ceWB4HxjjDvxkGvQ4hJsYBU9aCWx09xy1OyGBZvD5BBvIDU8x9TpZb3FsH+PMTLgKweuVnZHLsBD2NC7lQ8v5QQjJgYX9Lt7R17oubzE6MRXKMNYO+zblPVgQRp3gpp+NO70bOWsxI/WUiXwxI5FsMYSYNDRqkbA21hxTxN6gVu4KTfor4t9c57LuySjOHVhmJgh8VK8Tm1NwQ8z/+/ZWCO3UWUNklC+VtAYkRb7wml9+e+jkXoN3ksYA3CQ8hkzpIMjq2iD+vN7HKHk+dsmjkCZg7DAjCj+Kb6lhzCryi49btHW8hGzfabS5NZZGJGbekk5LZthBjylteJK8Mi1RdRd+0mWNFVH7zv5+MBsJDpV7nS7svY/yCOHrmN7ykPVtEKe6Sl7wiJ/eTKvGzlbTF+byNHiLLK+ie6gAAbEx1A8HI3GDIoK14/vKuthTrga5lxRZSS1+3rJ+2SNfFrGt99yHkvRCQeIzrufZPhm4+esSScNM3FnKFimPQtE0Yq9GXGCxWBQ8NxHjWSeqdueSdAe3h5DmdVn7rj3BWfRx1EALw2gfnWOJJxFF5zvRB+oejILfnWuZl49f5PLi8DmLag5eRSVz8x4Jt+30eX+GbvhWJCZr1iAFaUoeFzyn0B6+M1fdw127r90e7rPxND/fLT6exNsCSYpCwpR29TwNl+PzO24nmwVChtqb9g9ufx2FwKmmRbaU/P0rXVptIvMUgW+33PEKPIAAAgEoq5a+0Aa2RA0Xs80tl1vr2ABEQbqCAaQyXOaxCg/zrNd7+pRqAteWQ1O61HXNzjcQwA7JhdgRbT0w6znWAQ+T7fTes8l4zgwNs35uZ7CHxCr+Hk2N4jh/U0kqX+YBDs74GTtPHxUFxskgShre2HPwpFyfpAZq1n68ObjPA5EbEtfAcIz/JT7aqrY+2KhtIJOy1btlk9/k+j2G6ApQi+yxNLba7xj4FsgIsdZ/3g+OhEUXJUcN6+Lw9yZR4RRJusWDH36fdCejC+k5CSB40GLcSjE+mazXQh9N+ptTe2fhf0W3JXndAuEhWA0yIbvyQSrlnBeIF/RyPiKX6ULodkj3+ziUhFFM3EVRKkTWrzUv6dq+tJNp/gB4Wolk+HkLTe5b+X1IDXZXvqk6F+YmT56/vHIo65/85XU0SL5WmTF3/D1lCDdYZz5voOVYGkhpPy10l87iYzZnLVBYyQwMqf14D2SDC3RFdJqHO5RlA3wp6UwdPAvUjlrUoOwEIGLG4WvrH5+/EYv9dFqn5Oj+uWLy0L7fU4opUKivl2E18onRQSy+C+yYyJ4tW1XJP83gGTfHl5M3+jNrAajAJAPGMJRQkw7mRofbL8i0d2tDnMTpbWEJiGMFSu9fVtOFgjBsBOKGNi+ezc9RHAGmpgRTFqRf5THeXASS1tv2/HqU8IEfnUMEEZ2SHCYfUMxDVMUdaO9Fzz6o3Cgblr6qN+4H1UQsJrLl2zQUWVXFJRgMUqyeCQsnJaM5BuAxh99ij8xWIzx0hDKzQf1xlo4q5/MksV5Xe+rta053k4ROl8wjvFlhBGT3kprnkpHgLIktybSLl9s0vwajZf3vXCypbYFp8MWK+kyQhLBBVvBl8ic1r9gOkQPbI9w+AKvfyTp70EYD7hMtwRpJNlCiY+7eR40SgfjzU1ISW7OTgtObOye00QzMwYMBZ9OnfSocs99EUWx0ef9SdbyvUB1TBr9afX5KOelDJNR/ZWQr35wHZOzPQB2qK/rCimqbahrp39ArITmBkWT3/H72CBRZPKBmvxJnohLtnj2o73yJ6jyEAPFFuJPcHOL4x0wxvgx6SX+sk/XtyXhf8AwiTUW2MLd2MIGUuQ1ZPwOEyHfzv5+0K9ljWa6Myj70CfOV8WT7LtvCg6kIWcHnc4f75dJD312hyVPxGvOpALikPQZ6mpOTwl1l0wClj3YsD7SGheKxEUB0cEWjqMtSXj70ElntFT9SSytJ7s81jaqVKeeIqNRzfLr/4T2WRXPw3Ua+/k2ltTMWpujQdy+jnG6wxQk2YEDYzrTVOf0EqOiG6dABy0UinRBY52gYKJRop8eqNZGlXf/07ZOlKjN33uA6qZ4r9Yqmj1uJlmGQiDPNAVc5Rzk4GPYmkiRJoNheDHTLvGAqdNsp36keEoxz6nGtGWXaY2NZ7/8gkoMckSRJW5hiYuFA/LCG0p3X34m6dNU9a8YKL9/japSfZ6339WSp94oxOpK+TCRXHBbAZwJcrawSuJx5ovSccoWo3kFgBJkhZB81XCzbGzNGH/A4ad8b+At1ipOzEer7lpsNIozrKq4Gk5sKmboeGKX9xLqwZAPnaUvDf8yqXYceBZsHAf4WE1yblXC76t7GbASmJaxKmIKrpFHBcbwUDmohzwYWwTjY3G6E8EWh4WBGCb29SRCZpDpbU9Ziz/0vCVbWjLYQO+KikvFFVwFIpVDkvR2kBtrTYJMlIXtpzOlxU69O/7Cs3LdBs9AWbxuGX2ytlnPOdjVYxX3ZrWdZDabySCIrCqO3yjTUjJ9jlSmJdj/np5dAcBivijw5+cVxw1pyRpnB7l00LrYHjtokBeCjH+u07HFDTbvYEXbT0ZWTT3ldxnfRuiMQT3Mpjv27hi2QUeJi9paAxFASR/5VDec2MyGL8PUxodcpGGl9LoANAODcra149lBSmdYp5N0FLmUYl8Qv02eUFg5MDuDUV1us/CeGwLshXzxyVxTKXVUk0oVCkeWVv8u3qWnDOXe7mGpNe2GaQMu8/cnnwv2qezcVNYPin9lxYsnW2aTvBsdn+e6Hi+cLgzo5T+KuC5+I8ohTZ6C66RqYfrvGwxBPqK0lbWCGHN/uE5yASsEOAy/Fcev0OtKaxd3roICP+XSn2gL8Jg/SN1YK5bq3+uioL2qZq1wBMMaaSocS3/unZAr0MYvpScBj+wEpfpql81mfgX0qtpZ7Foh+qYbi4GvXECUXG9NOChbzO4wAuCCODvxFDMmlk8KAnx8gapW1HCHXKr6iolR4eWQaUzS9E9dG5K4sfj5PfI8iQMHr693F2o76evQwCdVOjFcM33RIvKpUsZmxe1WL97xWNmhwOTF8c+KRwFujcsjXtbF6PmnTNlO1rUcmPje4TqtDfnhtpEvGWjx+CtnpW2KfIsvf4XX2XGnHWcERPeYcNbe4PG3kzGQhGbuBr5fpxY5kUzSTQi8l/Ee3Icz7l2k94xMFEsK+IFUA12aSzl9+OUiIKoQFAFRYwl9cYbqIH0ibp9ULszRXUxt/qbPshDM3PSv0KsLCQV89ifXWC4N0v4cj2SrBxFcaV6pyvX4zLskqpcg/vtMOISiL4kvwmVQiU62RLDibMnwvORGEpgKCuKkb/f8Kj9HJsGdg4/svjxRFMGJlevI9mm2FwUKjXuLh34aE7ywl/Ra0lDlnrZyE6fD8Tg833HjHAXYCsq/P7G+pdOqAP8bb5yYdlz2QB6GBULzkiLfvssfxErQNUYM0mE/edByM8suRHfM++PbX2Px4Am7SUf8OFFHjPXSdrj/c9W8i8lc08uAKfVEkGRev9BQKW262FS04ORF+QBRuVWPZ7oswzsDG/qfGnkqOHWqHls39uTsHNbeWtTL9Hz7amJ5QAD13ON1tOKlMNXeM+wu+cnqqJWybMIJzhRnX+9j/UJkkdxXB8RxNiRlsCGWT/pCF9Za707bmWMqNn2ZNZBw+7ntrOhGksLI6YS2SAEj2v97HAX+2/lJ1ekJ8oK57r51N8pyKrhd9hCA1TYFO68th+mj1DGGeTzk+0laEzlBSGFKdmHIfVzX9RAqcDxDrEgf5kJlfFL+tpJqKIw5dNY4F3nHGl/ZutNAHjYTcU787t8NUHDhAhS6hPROSzxAuPMxfx1KCRNP/QhWpOaV0WqEBy1WFB8906vnqC6vOpM76a8/YoCx/4yzD7IGwh3AEZbuH+mIJoABmHZJV0AuZmqMdVAYDcn50Yy+ftvg3JU1oACrLD2hoGWGG7Kwg1v3MQ7yoQuPfsFfOo3mBvilPCUWCoUft3H7v8cMsF61bEqOdI9AdxwYhYf81rkDwpIV9focDgGYSLU1VbGLq/uVrSYL7dC2MEvbJcOcL3qFw6jWUQaMlBSjkcNW0oQzm++DbxaOQSjRjNG0ByhFW9A3F/BeCcm/jPgWDSLmHMu3Ltw1F1T6P+DVybCfFxzjDkNvI3v0O+7iZYvLoi+rxAMxuWwHmSgZXADm+MO5ddCZqb0W70GxpDcC9TTBvHgmTbuUmP86i"};
+// Slider yönüne göre olası tema (4 = denge; üstü fazla çalışma, altı az çalışma)
+function themeLine(r){
+  const K=KITAP&&KITAP[r.i]; if(!K) return '';
+  if(r.st==='high') return 'Fazla çalışma · olası tema: '+K.fazla.join(', ');
+  if(r.st==='low') return 'Az çalışma · olası tema: '+K.az.join(', ');
+  if(r.st==='mix') return 'Karışık · olası tema: '+K.fazla.slice(0,2).concat(K.az.slice(0,2)).join(', ');
+  return 'Dengede';
+}
+
+/* ───────── NİYET CÜMLESİ → ÇAKRA (Çetin Çetintaş ders notları + Sinan'ın defteri + YogaKioo kitabı, 7'li sistem) ─────────
+   [kök, [çakra no], güven]  güven: 's' = derste/defterde/kitapta geçen, 'g' = tahmin (Sinan onaylar/değiştirir)
+   Kök, kelimenin başıyla eşleşir; "=" ile başlayan kök yalnızca tam kelimeyle eşleşir (ev, eş, ses, bağ gibi kısa kelimeler için).
+   Çakra no: 1 Muladhara … 7 Sahasrara. Derste açıkça söylenen eşleme kitaptaki ipucuyla çelişirse ders esas alınır:
+   anlamak=4 (kitapta 6), zihin=2 (kitapta 6), hizmet=1 (kitapta 7), teslimiyet bağlama göre (kitapta 7). */
 const LEX = [
- ['kültür',[1],'s'],['korku',[1],'g'],['kaygı',[1],'g'],['aile',[1],'s'],['yerim',[1],'s'],['varlık',[1],'s'],['sorumluluk',[1],'s'],['vazife',[1],'s'],['kader',[1],'s'],['darma',[1],'s'],['dharma',[1],'s'],['hizmet',[1],'s'],['yağ',[1],'s'],['biriktir',[1],'s'],['sağlık',[1],'s'],['kök',[1],'s'],
- ['varlığ',[1],'s'],['sağlığ',[1],'s'],['sorumluluğ',[1],'s'],['kalb',[4],'s'],['göğs',[4],'s'],['karn',[3],'s'],['yaşadığ',[2],'s'],['gerçeğ',[5],'g'],['amac',[3],'g'],['güc',[3],'g'],
- ['güven',[1],'g'],['temel',[1],'g'],['sağlam',[1],'g'],['bolluk',[1],'g'],['maddi',[1],'g'],['yol',[1],'g'],
- ['ilişki',[2],'s'],['arzu',[2],'s'],['niyet',[2],'s'],['iste',[2],'s'],['yük',[2],'s'],['olay',[2],'s'],['yaşadık',[2],'s'],['deneyim',[2],'s'],['bağlantı',[2],'s'],['hafıza',[2],'s'],['hatıra',[2],'s'],['anılar',[2],'s'],['zihin',[2],'s'],['doğru',[2],'s'],['yanlış',[2],'s'],
- ['duygu',[2],'g'],['keyif',[2],'g'],['haz',[2],'g'],['yaratıc',[2],'g'],['akış',[2],'g'],['neşe',[2],'g'],['oyun',[2],'g'],['tutku',[2],'g'],
+ ['kültür',[1],'s'],['korku',[1],'s'],['kaygı',[1],'g'],['aile',[1],'s'],['yerim',[1],'s'],['varlık',[1],'s'],['sorumluluk',[1],'s'],['vazife',[1],'s'],['kader',[1],'s'],['darma',[1],'s'],['dharma',[1],'s'],['hizmet',[1],'s'],['yağ',[1],'s'],['biriktir',[1],'s'],['sağlık',[1],'s'],['kök',[1],'s'],
+ ['varlığ',[1],'s'],['sağlığ',[1],'s'],['sorumluluğ',[1],'s'],['kalb',[4],'s'],['göğs',[4],'s'],['karn',[3],'s'],['yaşadığ',[2],'s'],['gerçeğ',[6],'s'],['amac',[3],'g'],['güc',[3],'s'],
+ ['güven',[1],'s'],['aidiyet',[1],'s'],['para',[1],'s'],['beden',[1],'s'],['=ev',[1],'s'],['=evim',[1],'s'],['=evimi',[1],'s'],['=evimde',[1],'s'],['=evime',[1],'s'],['=evde',[1],'s'],['=evin',[1],'s'],['=evimiz',[1],'s'],['=evimizi',[1],'s'],
+ ['temel',[1],'g'],['sağlam',[1],'g'],['bolluk',[1],'g'],['maddi',[1],'g'],['yol',[1],'g'],
+ ['ilişki',[2],'s'],['arzu',[2],'s'],['niyet',[2],'s'],['iste',[2],'s'],['yük',[2],'s'],['olay',[2],'s'],['yaşadık',[2],'s'],['deneyim',[2],'s'],['bağlantı',[2],'s'],['bağımlı',[2],'s'],['hafıza',[2],'s'],['hatıra',[2],'s'],['anılar',[2],'s'],['zihin',[2],'s'],['doğru',[2],'s'],['yanlış',[2],'s'],
+ ['duygu',[2],'s'],['hayal',[2],'s'],['yaratıc',[2],'s'],['alışkan',[2],'s'],['düşünce',[2],'s'],['aşk',[2],'s'],['kıskan',[2],'s'],['=eş',[2],'s'],['=eşim',[2],'s'],['=eşimle',[2],'s'],['=eşime',[2],'s'],['=eşimi',[2],'s'],['=eşimin',[2],'s'],['=eşimden',[2],'s'],['=eşler',[2],'s'],
+ ['keyif',[2],'g'],['haz',[2],'g'],['akış',[2],'g'],['neşe',[2],'g'],['oyun',[2],'g'],['tutku',[2],'g'],
  ['kendi',[3],'s'],['değer',[3],'g'],['ego',[3],'s'],['benlik',[3],'s'],['enerji',[3],'s'],['aktar',[3],'s'],['eylem',[3],'s'],['kurtul',[3],'s'],['disiplin',[3],'s'],['sahip',[3],'s'],['karın',[3],'s'],['eğlen',[3],'s'],
- ['irade',[3],'g'],['güç',[3],'g'],['cesaret',[3],'g'],['karar',[3],'g'],['özgüven',[3],'g'],['kontrol',[3],'g'],['başla',[3],'g'],['harekete',[3],'g'],['amaç',[3],'g'],['kullan',[3],'g'],['ilerle',[3],'g'],
- ['anlayış',[4],'s'],['anlamak',[4],'s'],['anlayabil',[4],'s'],['kalp',[4],'s'],['kapsay',[4],'s'],['göğüs',[4],'s'],['bütünsel',[4],'s'],
- ['sevgi',[4],'g'],['şefkat',[4],'g'],['affet',[4],'g'],['merhamet',[4],'g'],['nezaket',[4],'g'],['kabul',[4],'g'],['şükran',[4],'g'],['paylaş',[4],'g'],['kırgın',[4],'g'],['hakikat',[4],'s'],
+ ['irade',[3],'s'],['güç',[3],'s'],['karar',[3],'s'],['özgüven',[3],'s'],['başarı',[3],'s'],['görün',[3],'s'],['oruç',[3],'s'],['oruc',[3],'s'],['yemek',[3],'s'],['yemeğ',[3],'s'],['lider',[3],'s'],
+ ['cesaret',[3],'g'],['kontrol',[3],'g'],['başla',[3],'g'],['harekete',[3],'g'],['amaç',[3],'g'],['kullan',[3],'g'],['ilerle',[3],'g'],
+ ['anlayış',[4],'s'],['anlamak',[4],'s'],['anlayabil',[4],'s'],['kalp',[4],'s'],['kapsay',[4],'s'],['göğüs',[4],'s'],['bütünsel',[4],'s'],['hakikat',[4],'s'],
+ ['sevgi',[4],'s'],['şefkat',[4],'s'],['hoşgörü',[4],'s'],['affet',[4],'s'],['merhamet',[4],'s'],['kabul',[4],'s'],['denge',[4],'s'],['huzur',[4],'s'],['=bağ',[4],'s'],['=bağı',[4],'s'],['=bağımı',[4],'s'],
+ ['nezaket',[4],'g'],['şükran',[4],'g'],['paylaş',[4],'g'],['kırgın',[4],'g'],
  ['büyü',[5],'s'],['alan',[5],'s'],['fazla',[5],'s'],['ifade',[5],'s'],['sınır',[5],'s'],['manevi',[5],'s'],
- ['söyle',[5],'g'],['sesim',[5],'g'],['konuş',[5],'g'],['dürüst',[5],'g'],['dinle',[5],'g'],['şarkı',[5],'g'],['anlat',[5],'g'],['gerçek',[5],'g'],['omuz',[5],'g'],
- ['teslim',[1],'g'], // derste: yaşama/darmaya teslimiyet 1 · bütün varoluşa 4 · sonsuza 7. Bağlama göre sen seç.
- ['fark',[6],'s'],['görebil',[6],'s'],['görmek',[6],'s'],['katkı',[6],'s'],['göz',[6],'s'],['lens',[6],'s'],['sezgi',[6],'g'],['netlik',[6],'g'],['vizyon',[6],'g'],['bilgelik',[6],'g'],['hayal',[6],'g'],
- ['ilahi',[7],'s'],['bilinç',[7],'s'],['saç',[7],'s'],['meditasyon',[7],'g'],['birlik',[7],'g'],['evren',[7],'g'],['boşluk',[7],'g'],['sonsuz',[7],'g'],['huzur',[7],'g'],['sessizlik',[7],'g']
+ ['iletişim',[5],'s'],['söz',[5],'s'],['konuş',[5],'s'],['anlat',[5],'s'],['yazma',[5],'s'],['yazab',[5],'s'],['genişle',[5],'s'],['öğret',[5],'s'],['sesim',[5],'s'],['=ses',[5],'s'],['=sesi',[5],'s'],['=sesimi',[5],'s'],['=sesimle',[5],'s'],['=sesini',[5],'s'],
+ ['söyle',[5],'g'],['dürüst',[5],'g'],['dinle',[5],'g'],['şarkı',[5],'g'],['omuz',[5],'g'],
+ ['teslim',[1],'g'], // derste: yaşama/darmaya teslimiyet 1 · bütün varoluşa 4 · sonsuza 7 (kitap ipucu: 7). Bağlama göre sen seç.
+ ['fark',[6],'s'],['görebil',[6],'s'],['görmek',[6],'s'],['katkı',[6],'s'],['göz',[6],'s'],['lens',[6],'s'],
+ ['sezgi',[6],'s'],['netlik',[6],'s'],['vizyon',[6],'s'],['inanç',[6],'s'],['inanc',[6],'s'],['rüya',[6],'s'],['gerçek',[6],'s'],['bilgelik',[6],'g'],
+ ['ilahi',[7],'s'],['bilinç',[7],'s'],['saç',[7],'s'],['birlik',[7],'s'],['evren',[7],'s'],['aydınlan',[7],'s'],['ruh',[7],'s'],['tamlı',[7],'s'],['ölüm',[7],'s'],['doğum',[7],'s'],
+ ['meditasyon',[7],'g'],['boşluk',[7],'g'],['sonsuz',[7],'g'],['sessizlik',[7],'g']
 ];
+const lexFind=w=>LEX.find(e=>e[0][0]==='='?w===e[0].slice(1):w.startsWith(e[0]));
 const STOP=new Set(['ve','ile','bir','için','de','da','ki','bu','şu','ama','olarak','gibi','ya','ise','her','daha','ben','bana','etmek','olmak','edecek','olan','olanla','edebilmek','karşı']);
 function tokenize(t){ return (t||'').toLocaleLowerCase('tr').split(/[^a-zçğıöşüâîû]+/).filter(w=>w.length>2&&!STOP.has(w)); }
 function initialAssign(text){
@@ -384,7 +407,9 @@ function initialAssign(text){
     if(aile&&w.startsWith('ilişki')) return {w,ch:[1],cf:'s'};
     // "kendime güvenmek" = özgüven → Manipura (3); "güven" tek başına kök (1)
     if(w.startsWith('güven')&&i>0&&toks[i-1].startsWith('kendi')) return {w,ch:[3],cf:'g'};
-    const m=LEX.find(e=>w.startsWith(e[0])); return {w,ch:m?[...m[1]]:[],cf:m?m[2]:null};
+    // "hayatta kalmak" = varoluş, hayatta kalma → kök (1)
+    if(w==='hayatta'&&toks[i+1]&&toks[i+1].startsWith('kal')) return {w,ch:[1],cf:'s'};
+    const m=lexFind(w); return {w,ch:m?[...m[1]]:[],cf:m?m[2]:null};
   });
 }
 function analyzeNiyet(text){
@@ -428,7 +453,8 @@ function testWords(R){
 function blockInfo(c,R){
   const ch=CH[c-1], r=R.rows[c-1], hi=r.st==='high';
   const mv=(r.st==='mix'?[...ch.asLow.slice(0,2),...ch.asHigh.slice(0,1)]:(hi?ch.asHigh:ch.asLow)).slice(0,3);
-  return {ch,r,mv,pr:ch.pr.slice(0,3)};
+  const K=(KITAP&&KITAP[c-1])||null;
+  return {ch,r,mv,pr:ch.pr.slice(0,3),K,kas:K?K.as.slice(0,5):mv,tema:themeLine(r)};
 }
 function planText(words,R){
   const P=buildPlan(words,{}), L=[];
@@ -439,7 +465,13 @@ function planText(words,R){
     const b=blockInfo(r.c,R), tag=r.role==='top'?'bir üst çakra, burada bırak':(r.c===P.emph?'ana vurgu':'');
     L.push(`  ${r.c}. ${b.ch.n} · ${r.min} dk${r.c===7?' (meditasyon, en az 15)':''} · ${b.ch.bija} · ${b.ch.renk}${tag?' · '+tag:''}`);
     if(r.role==='top') L.push(r.c===7?'     Sessiz meditasyonla bitir (en az 15 dk).':`     Mantra/pranayama ile bitir: ${b.ch.bija} mantrası; ${b.pr.join(', ')}`);
-    else L.push(`     Hareket: ${b.mv.join('; ')}`,`     Pranayama/mudra/bandha: ${b.pr.join(', ')}`);
+    else{
+      L.push(`     Asana${b.K?' (kitap)':''}: ${b.kas.length?b.kas.join('; '):(b.K?b.K.pr:'')}`);
+      if(b.K&&b.kas.length) L.push(`     Pratik (kitap): ${b.K.pr}`);
+      L.push(`     Pranayama/mudra/bandha: ${b.pr.join(', ')}`);
+    }
+    if(b.K) L.push(`     Meditasyon: ${b.K.med} · ${b.K.ses}`);
+    if(b.K&&b.r.st!=='bal') L.push(`     ${b.tema}`);
   });
   L.push(`  Toplam: ${P.total} dk${P.warn?' · '+P.warn:''}`);
   L.push('  Sıra: en alttan başla. Isınma yok, hareketleri iki tarafa tekrarla, kronometre kullan. Şavasana: konu bitsin istiyorsan yap, gün boyu devam etsin istiyorsan oturuşla bitir.');
@@ -608,7 +640,7 @@ function reportText(R,hits){
   const L=[], P=focusPlan(R,hits);
   L.push(`ÇALIŞMA TÜRÜ: ${studyMode()==='element'?'ELEMENT AKIŞI':studyMode()==='cakra'?'ÇAKRA ÇALIŞMASI':'? (sor)'}`,`  ${modeLine()}`,'');
   L.push(`Denge skoru: ${R.balance}/100`,'','ÇAKRA DURUMU (4 = denge, − içe çekilmiş, + taşkın, karışık = hem eksik hem taşkın)');
-  R.rows.forEach(r=>L.push(`  ${r.i+1}. ${r.c.n} (${r.c.tr}): ${r.dev>0?'+':''}${r.dev} · ${stTxt[r.st]}`));
+  R.rows.forEach(r=>L.push(`  ${r.i+1}. ${r.c.n} (${r.c.tr}): ${r.dev>0?'+':''}${r.dev} · ${stTxt[r.st]}`+(r.st!=='bal'?`\n       ${themeLine(r)}`:'')));
   L.push('','ELEMENT DAĞILIMI (çakra 1-5 = Toprak, Su, Ateş, Hava, Akasha)');
   L.push('  '+elementSentence(R));
   R.rows.slice(0,5).filter(r=>r.st!=='bal').forEach(r=>L.push(`  ${r.c.el}: ${elAdvice(r)}`));
@@ -689,6 +721,9 @@ function reportHTML(R,hits){
     <div class="card" style="text-align:center"><div class="label" style="text-align:left">Çakra haritası</div>${map(R.rows)}</div>
     <div class="card"><div class="label">Nefes yoklaması (o an)</div><p class="mini">${svaraLine()}</p></div>
     <div class="card"><div class="label">Çakra çakra sapma (ortadaki çizgi = denge)</div>${rowsH}</div>
+    ${KITAP?`<div class="card"><div class="label">Fazla / az çalışma · olası temalar (kitap)</div>
+      ${R.rows.map(r=>`<div class="trow"><b style="color:${r.c.col}">${r.i+1}. ${r.c.n}</b> <span class="mini">· ${themeLine(r)}</span></div>`).join('')}
+      <p class="mini" style="margin-top:.6rem">Slider 4 = denge; üstü fazla, altı az çalışma. Enerji yorumudur, tıbbi değerlendirme değildir.</p></div>`:''}
     ${detail}${ny}
     <p class="mini" style="text-align:center;margin-bottom:1rem">Ders iskeleti: açılış niyeti + bija sesi · 2-3 hareket · 1 pranayama · mantra · meditasyon</p></div>`;
 }
@@ -759,13 +794,30 @@ function renderNP(){
       <p class="mini">${c.bija} · ${c.renk}${NP.R.rows[r.c-1].st!=='bal'?' · testte: '+stTxt[NP.R.rows[r.c-1].st].toLowerCase():''}</p>`;
     if(top) h+=`<p class="mini"><b>Bir üst çakra, burada bırak.</b> ${r.c===7?'Sessiz meditasyonla bitir; 7. çakrada en az 15 dk.':`${c.bija} mantrası ile ${b.pr.join(', ')} ile bitir.`}</p>`;
     else{
-      h+=`<p style="font-size:14px;line-height:1.6"><b>Hareket:</b> ${b.mv.join(' · ')}</p><p style="font-size:14px;line-height:1.6"><b>Pranayama / mudra / bandha:</b> ${b.pr.join(' · ')}</p>`;
+      h+=`<p style="font-size:14px;line-height:1.6"><b>Asana${b.K?' (kitap)':''}:</b> ${b.kas.length?b.kas.join(' · '):(b.K?b.K.pr:'')}</p>${b.K&&b.kas.length?`<p class="mini">${b.K.pr}</p>`:''}<p style="font-size:14px;line-height:1.6"><b>Pranayama / mudra / bandha:</b> ${b.pr.join(' · ')}</p>`;
       h+=r.c===P.emph?`<p class="mini">★ ana vurgu</p>`:`<button class="sm" onclick="npEmph(${r.c})">Vurgu yap</button>`;
     }
+    if(b.K) h+=`<p style="font-size:14px;line-height:1.6;margin-top:.4rem"><b>Meditasyon:</b> ${b.K.med} · <i>${b.K.ses}</i></p>`;
+    if(b.K&&b.r.st!=='bal') h+=`<p class="mini">${b.tema}</p>`;
     h+='</div>';
   });
-  h+=`<p class="mini" style="margin-top:1rem">Isınma yok: hareketleri iki tarafa tekrarlayarak ısınılır. Kronometre kullan. Şavasana: konu burada bitsin istiyorsan yap, konu gün boyu devam etsin istiyorsan oturuşla bitir. Hareketleri Çakralar kitabında kelimeyle eşleştirerek seç.</p></div>`;
+  h+=`<p class="mini" style="margin-top:1rem">Isınma yok: hareketleri iki tarafa tekrarlayarak ısınılır. Kronometre kullan. Şavasana: konu burada bitsin istiyorsan yap, konu gün boyu devam etsin istiyorsan oturuşla bitir. Asanaları kitaptaki ifadesiyle niyet kelimesini eşleştirerek seç.</p></div>`;
   el.innerHTML=h;
+}
+
+/* ───────── KİTAP KİLİDİ ─────────
+   Yerel sürümde KITAP düz durur ve şifre CONFIG.HOCA_PIN ile karşılaştırılır.
+   Yayın sürümünde (yayin_hazirla.mjs) KITAP şifreli KITAP_ENC'e dönüşür, HOCA_PIN kaynaktan silinir;
+   doğru şifre kitabı çözer (PBKDF2-SHA256 + AES-GCM), yanlış şifre çözemez. */
+async function unlockKitap(pin){
+  if(typeof KITAP_ENC==='undefined') return pin===CONFIG.HOCA_PIN;
+  try{
+    const d=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d(KITAP_ENC.s),iterations:KITAP_ENC.n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d(KITAP_ENC.i)},key,d(KITAP_ENC.c));
+    KITAP=JSON.parse(new TextDecoder().decode(pt)); return true;
+  }catch(e){ return false; }
 }
 
 /* ───────── SONUÇ LİNKİ (yalnızca Sinan'a gider) ───────── */
@@ -783,12 +835,12 @@ function openReport(){
     w.innerHTML=`<div class="card" style="margin-top:1rem"><div class="label">Test sahibi</div><p class="q-text" style="font-size:1.4rem;margin:0 0 .3rem">${esc(p[0]||'')} ${esc(p[1]||'')}</p><p class="mini">${esc(p[2]||'')}</p></div>`+reportHTML(R,hits);
     initNiyetPlan(R); window.scrollTo(0,0);
   };
-  if(!CONFIG.HOCA_PIN){ show(); return; }
+  if(!CONFIG.HOCA_PIN&&typeof KITAP_ENC==='undefined'){ show(); return; }
   w.innerHTML=`<div class="card" style="margin-top:3rem;text-align:center"><div class="label">Hoca görünümü</div>
     <p class="mini" style="margin-bottom:1rem">Sonucu görmek için şifreyi gir.</p>
     <input id="pin" type="password" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--border);font:16px var(--sans);text-align:center;margin-bottom:12px" autocomplete="off">
     <div class="err" id="perr"></div><button class="btn" id="pgo" style="width:100%;justify-content:center">Aç</button></div>`;
-  const go=()=>{ if(document.getElementById('pin').value===CONFIG.HOCA_PIN) show(); else document.getElementById('perr').textContent='Şifre yanlış.'; };
+  const go=async()=>{ const ok=await unlockKitap(document.getElementById('pin').value); if(ok) show(); else document.getElementById('perr').textContent='Şifre yanlış.'; };
   document.getElementById('pgo').onclick=go;
   document.getElementById('pin').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
 }
