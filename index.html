@@ -188,7 +188,7 @@ body::before{display:none}
 <script>
 /* ───────── AYARLAR (Sinan burayı doldurur) ───────── */
 const CONFIG = {
-  WEB3FORMS_KEY: "",   // web3forms.com'dan e-posta ile alınan anahtar → sonuçlar e-postana düşer
+  WEB3FORMS_KEY: "d249d6c3-9bde-450c-898f-17920f2d94ae",   // web3forms.com'dan e-posta ile alınan anahtar → sonuçlar e-postana düşer
   NTFY_TOPIC: "sinan-cakra-2f5d40",      // ntfy uygulamasında seçtiğin tahmin edilmesi zor bir ad → telefona bildirim düşer
   INSTAGRAM: "sinan.yildirimmm",
   HOCA_PIN: "",   // sonuç linkini açarken sorulan şifre. İstediğin gibi değiştir ("" yaparsan sorulmaz)
@@ -825,6 +825,12 @@ function finish(){
       <label class="f"><span>Telefon</span><input id="tel" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
       <label class="f"><span>Instagram</span><input id="ig" placeholder="@kullaniciadi"></label>
       <label class="f"><span>E-posta</span><input id="mail" type="email" autocomplete="email"></label>
+      <p class="hint">Sana nasıl ulaşayım?</p>
+      <div class="radio"><label><input type="radio" name="tercih" value="WhatsApp" checked> WhatsApp</label><label><input type="radio" name="tercih" value="Instagram"> Instagram</label><label><input type="radio" name="tercih" value="Telefon"> Telefon</label><label><input type="radio" name="tercih" value="E-posta"> E-posta</label></div>
+      <label class="f"><span>Yaş aralığın</span><select id="yas" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--border);font:16px var(--sans);background:transparent;color:inherit"><option value="">Seç</option><option>18–29</option><option>30–44</option><option>45–59</option><option>60+</option></select></label>
+      <label class="consent"><input type="checkbox" id="deneme"><span>Ücretsiz 20 dakikalık bir tanışma görüşmesi istiyorum.</span></label>
+      <label class="f"><span>Bilmem gereken bir sağlık durumu var mı? <small>(isteğe bağlı: hamilelik, tansiyon, bel/boyun, yakın zamanda ameliyat…)</small></span><textarea id="saglik" rows="2" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--border);font:16px var(--sans);background:transparent;color:inherit;resize:vertical"></textarea></label>
+      <label class="consent" id="saglikok-w" style="display:none"><input type="checkbox" id="saglikok"><span>Sağlık bilgimin yalnızca derslerimin güvenle planlanması için Sinan tarafından kullanılmasına açık rıza veriyorum.</span></label>
       <div class="radio"><label><input type="radio" name="tur" value="İlk test" checked> İlk kez çözüyorum</label><label><input type="radio" name="tur" value="Tekrar test"> Pratik sonrası tekrar çözüyorum</label></div>
       <label class="consent"><input type="checkbox" id="ok"><span>Bilgilerimin Sinan tarafından benimle iletişime geçmek amacıyla kullanılmasını kabul ediyorum.</span></label>
       <div class="err" id="err" role="alert"></div>
@@ -835,6 +841,7 @@ function finish(){
   <div style="text-align:center"><button class="btn ghost" onclick="again()">Baştan başla</button></div>
   <div class="sig"><i>SY</i><div><b>Sinan YILDIRIM</b><small>Yoga Öğretmeni · Reiki Practitioner · Flamenco</small></div></div>`;
   $('form').addEventListener('submit', submitForm);
+  $('saglik').addEventListener('input',()=>{ $('saglikok-w').style.display=$('saglik').value.trim()?'':'none'; });
   window.scrollTo(0,0);
 }
 
@@ -926,15 +933,16 @@ async function unlockKitap(pin){
 const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
-function reportLink(v){ return location.href.split('#')[0].split('?')[0]+'#r='+b64e({a:ans.join(''),n:niyetText,s:svara,x:deneyim,p:[v.ad,v.soyad,v.tur]}); }
+function reportLink(v){ return location.href.split('#')[0].split('?')[0]+'#r='+b64e({a:ans.join(''),n:niyetText,s:svara,x:deneyim,p:[v.ad,v.soyad,v.tur],c:[v.tel,v.ig,v.mail,v.tercih,v.yas,v.deneme?1:0,v.saglik?1:0]}); }
 function openReport(){
   let d; try{ d=b64d(location.hash.slice(3)); }catch(e){ return; }
   if(!d||!/^[1-7]{14}$/.test(d.a||'')) return;
   const w=document.querySelector('.wrap');
   const show=()=>{
     ans=d.a.split('').map(Number); niyetText=String(d.n||'').slice(0,140); svara=Object.prototype.hasOwnProperty.call(SVARA,d.s)?d.s:null; deneyim=Object.prototype.hasOwnProperty.call(DENEYIM,d.x)?d.x:null;
-    const R=compute(), hits=analyzeNiyet(niyetText), p=d.p||[];
-    w.innerHTML=`<div class="card" style="margin-top:1rem"><div class="label">Test sahibi</div><p class="q-text" style="font-size:1.4rem;margin:0 0 .3rem">${esc(p[0]||'')} ${esc(p[1]||'')}</p><p class="mini">${esc(p[2]||'')}</p></div>`+reportHTML(R,hits);
+    const R=compute(), hits=analyzeNiyet(niyetText), p=d.p||[], c=d.c||[];
+    const ci=[c[0]&&`Telefon: ${esc(c[0])}`,c[1]&&`Instagram: ${esc(c[1])}`,c[2]&&`E-posta: ${esc(c[2])}`,c[3]&&`Tercih: ${esc(c[3])}`,c[4]&&`Yaş: ${esc(c[4])}`,c[5]?'<b>Tanışma görüşmesi istiyor</b>':'',c[6]?'Sağlık notu var (e-postada)':''].filter(Boolean).join('<br>');
+    w.innerHTML=`<div class="card" style="margin-top:1rem"><div class="label">Test sahibi</div><p class="q-text" style="font-size:1.4rem;margin:0 0 .3rem">${esc(p[0]||'')} ${esc(p[1]||'')}</p><p class="mini">${esc(p[2]||'')}</p>${ci?`<p class="mini" style="margin-top:.6rem;line-height:1.7">${ci}</p>`:''}</div>`+reportHTML(R,hits);
     initNiyetPlan(R); window.scrollTo(0,0);
   };
   if(!CONFIG.HOCA_PIN&&typeof KITAP_ENC==='undefined'){ show(); return; }
@@ -954,6 +962,7 @@ function summary(v){
     `${v.tur.toUpperCase()} · yeni çakra testi`,
     `Ad Soyad: ${v.ad} ${v.soyad}`,
     `Telefon: ${v.tel||'-'}`,`Instagram: ${v.ig||'-'}`,`E-posta: ${v.mail||'-'}`,
+    `Tercih: ${v.tercih||'-'}`,`Yaş: ${v.yas||'-'}`,`Tanışma görüşmesi: ${v.deneme?'EVET':'hayır'}`,`Sağlık notu: ${v.saglik||'-'}`,
     `Pratik: ${deneyim?DENEYIM[deneyim].t:'-'}`,
     `Sonuç linki (şifre gerekir): ${reportLink(v)}`,
     '', reportText(R,hits)
@@ -963,13 +972,15 @@ function summary(v){
 async function submitForm(e){
   e.preventDefault();
   const v={ad:$('ad').value.trim(),soyad:$('soyad').value.trim(),tel:$('tel').value.trim(),ig:$('ig').value.trim(),mail:$('mail').value.trim(),
-    tur:(document.querySelector('input[name=tur]:checked')||{}).value||'İlk test'};
+    tur:(document.querySelector('input[name=tur]:checked')||{}).value||'İlk test',
+    tercih:(document.querySelector('input[name=tercih]:checked')||{}).value||'',yas:$('yas').value,deneme:$('deneme').checked,saglik:$('saglik').value.trim().slice(0,500)};
   const err=$('err');
   if(e.target.botcheck.value) return;
   if(!v.ad||!v.soyad){err.textContent='Lütfen ad ve soyadını yaz.';return;}
   if(!v.tel&&!v.ig&&!v.mail){err.textContent='Telefon, Instagram ya da e-postadan en az birini yaz.';return;}
   if(v.mail&&!/^\S+@\S+\.\S+$/.test(v.mail)){err.textContent='E-posta adresi geçerli görünmüyor.';return;}
   if(!$('ok').checked){err.textContent='Devam etmek için onay kutusunu işaretle.';return;}
+  if(v.saglik&&!$('saglikok').checked){err.textContent='Sağlık bilgisini paylaşmak için açık rıza kutusunu işaretle ya da alanı boş bırak.';return;}
   err.textContent='';
   const btn=$('send'); btn.disabled=true; btn.textContent='Gönderiliyor…';
   const text=summary(v), f=lastResult.focus, jobs=[];
@@ -981,7 +992,7 @@ async function submitForm(e){
   }
   if(CONFIG.NTFY_TOPIC){
     // Telefona kısa uyarı gider; bildirime dokununca sonuç linki açılır. Basit GET: tarayıcı ön kontrolü (CORS) gerektirmez.
-    const u=`https://ntfy.sh/${encodeURIComponent(CONFIG.NTFY_TOPIC)}/publish?title=${encodeURIComponent('Yeni cakra testi')}&click=${encodeURIComponent(reportLink(v))}&message=${encodeURIComponent(v.ad+' '+v.soyad+' · '+v.tur)}`;
+    const u=`https://ntfy.sh/${encodeURIComponent(CONFIG.NTFY_TOPIC)}/publish?title=${encodeURIComponent('Yeni cakra testi')}&click=${encodeURIComponent(reportLink(v))}&message=${encodeURIComponent([v.ad+' '+v.soyad+' · '+v.tur, [v.tel,v.ig,v.mail].filter(Boolean).join(' / '), [v.tercih&&('tercih: '+v.tercih), v.yas&&('yaş '+v.yas), v.deneme&&'TANIŞMA İSTİYOR', v.saglik&&'sağlık notu var'].filter(Boolean).join(' · ')].filter(Boolean).join('\n'))}`;
     jobs.push(fetch(u,{mode:'no-cors'}));
   }
   let ok=false;
@@ -992,7 +1003,7 @@ async function submitForm(e){
 function shortText(v){
   let t=`Çakra testi (${v.tur}) · ${v.ad} ${v.soyad}`+(deneyim?` · pratik: ${DENEYIM[deneyim].t}`:'');
   if(niyetText) t+=` · niyet: ${niyetText.slice(0,140)}`;
-  const c=[v.tel&&`tel ${v.tel}`,v.ig&&`ig ${v.ig}`,v.mail].filter(Boolean).join(' / ');
+  const c=[v.tel&&`tel ${v.tel}`,v.ig&&`ig ${v.ig}`,v.mail,v.yas&&`yaş ${v.yas}`,v.deneme&&'tanışma görüşmesi istiyorum'].filter(Boolean).join(' / ');
   return t+(c?` · ${c}`:'')+`\nSonuç: ${reportLink(v)}`;
 }
 function done(v,text,ok){
